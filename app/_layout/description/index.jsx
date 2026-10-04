@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Balancer from 'react-wrap-balancer';
 
@@ -9,10 +9,10 @@ import { ParallaxFade, ParallaxReveal } from '@/components';
 
 export function Description() {
   return (
-    <article className='container relative py-20 md:py-24 lg:py-32'>
-      <div className='grid grid-cols-1 gap-0 lg:grid-cols-[50%_50%]'>
+    <article className='container relative py-16 md:py-20 lg:py-24'>
+      <div className='grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:items-center lg:gap-16'>
         {/* LEFT — IMAGE */}
-        <div className='lg:pr-10 xl:pr-14'>
+        <div className='w-full'>
           <ParallaxFade>
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
@@ -25,13 +25,17 @@ export function Description() {
               className='
                 group
                 relative
-                min-h-[420px]
+                mx-auto
+                aspect-[4/5]
+                max-h-[440px]
                 w-full
+                max-w-[360px]
                 overflow-hidden
                 rounded-2xl
                 bg-black/5
-                md:min-h-[540px]
-                lg:min-h-[620px]
+                md:max-h-[500px]
+                md:max-w-[400px]
+                lg:ml-0
               '
             >
               <img
@@ -55,11 +59,11 @@ export function Description() {
         </div>
 
         {/* RIGHT — CONTENT */}
-        <div className='mt-12 flex flex-col lg:mt-0 lg:pl-10 xl:pl-14'>
+        <div className='flex flex-col lg:py-8'>
           {/* SECTION LABEL */}
           <ParallaxFade>
             <p className='mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-black/40'>
-              A little about me
+              Fashion design · Research · Education
             </p>
           </ParallaxFade>
 
@@ -67,17 +71,16 @@ export function Description() {
           <ParallaxFade>
             <h2
               className='
-                max-w-3xl
+                max-w-2xl
                 overflow-visible
                 py-[0.08em]
-                text-[clamp(3rem,5vw,4rem)]
-                uppercase
-                leading-none
-                tracking-[-0.04em]
+                text-[clamp(2.75rem,4.5vw,4rem)]
+                leading-[0.98]
+                tracking-[-0.03em]
                 text-black
               '
             >
-              <ParallaxReveal paragraph='So, Who am I' />
+              <ParallaxReveal paragraph='Fashion, culture & craft' />
             </h2>
           </ParallaxFade>
 
@@ -86,44 +89,39 @@ export function Description() {
             <Balancer
               as='p'
               className='
-                mt-9
-                max-w-lg
-                text-[14px]
+                mt-7
+                max-w-xl
+                text-[15px]
                 font-normal
-                leading-[1.8]
-                text-black/60
-                md:mt-11
+                leading-[1.75]
+                text-black/70
+                md:mt-8
               '
             >
-              My creative practice is rooted in a curiosity about fashion,
-              culture, materials, and the ways in which clothing can communicate
-              ideas and identity. I am interested in exploring how traditional
-              influences, contemporary aesthetics, and thoughtful design
-              processes can come together to create meaningful visual
-              expressions.
+              I am a fashion designer, researcher and educator exploring how
+              clothing connects identity, culture and material. My practice
+              brings traditional influences into conversation with contemporary
+              design.
               <br />
               <br />
-              Alongside design, I value research and education as important
-              parts of the creative process. My work explores textiles, surface
-              qualities, craftsmanship, cultural references, and evolving
-              approaches to contemporary fashion. Through teaching and research,
-              I enjoy encouraging experimentation, critical thinking, and a
-              deeper understanding of design.
+              Through textiles, surface design and craftsmanship, I develop
+              thoughtful visual work while encouraging experimentation and
+              critical thinking in the classroom.
             </Balancer>
           </ParallaxFade>
 
           {/* BOTTOM AREA */}
-          <div className='mt-12 border-t border-black/10 pt-8 md:mt-14 md:pt-9'>
+          <div className='mt-9 flex flex-col gap-6 border-t border-black/10 pt-6 sm:flex-row sm:items-end sm:justify-between md:mt-11'>
             {/* SUPPORTING TEXT */}
             <ParallaxFade>
               <div>
                 <span className='mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-black/60'>
-                  Discover more
+                  More about my work
                 </span>
 
-                <p className='max-w-[250px] text-[10px] leading-[1.65] text-black/50'>
-                  Explore my background, creative journey, and approach to
-                  fashion design.
+                <p className='max-w-[280px] text-xs leading-[1.65] text-black/55'>
+                  Read about my background, creative journey and approach to
+                  design.
                 </p>
               </div>
             </ParallaxFade>
@@ -138,7 +136,7 @@ export function Description() {
                 delay: 0.15,
                 ease: 'easeOut',
               }}
-              className='mt-7 flex w-full justify-center'
+              className='flex shrink-0 justify-start'
             >
               <Link
                 href='/about'
@@ -149,20 +147,24 @@ export function Description() {
                   gap-3
                   rounded-full
                   border
-                  border-black/30
-                  px-5
+                  border-border/60
+                  px-4
                   py-2.5
                   text-[10px]
                   uppercase
                   tracking-[0.18em]
-                  text-black
-                  transition-all
+                  transition-colors
                   duration-300
-                  hover:bg-black
-                  hover:text-white
+                  hover:bg-foreground
+                  hover:text-background
                 '
               >
                 <span>About Me</span>
+                <ArrowRight
+                  size={13}
+                  strokeWidth={1.5}
+                  className='transition-transform duration-300 group-hover:-translate-x-1'
+                />
               </Link>
             </motion.div>
           </div>

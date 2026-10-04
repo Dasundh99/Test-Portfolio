@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI × Fashion Design</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+
+:root{
+    --paper:#f7f4ee;
+    --white:#fffdfa;
+    --ink:#1c1b19;
+    --muted:#77736c;
+    --line:#dcd7ce;
+
+    --lavender:#b7aec8;
+    --rose:#d8b9b5;
+    --sage:#b9c5b2;
+    --blue:#c5d4df;
+    --sand:#ded2c1;
+
+    --serif:'Playfair Display', Georgia, serif;
+    --sans:'DM Sans', Arial, sans-serif;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#111;
+    font-family:var(--sans);
+    overflow:hidden;
+    color:var(--ink);
+}
+
+/* =========================
+   PRESENTATION
+========================= */
+
+.presentation{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    background:var(--paper);
+}
+
+.slide{
+    position:absolute;
+    inset:0;
+
+    padding:5vh 6vw;
+
+    opacity:0;
+    visibility:hidden;
+
+    transform:translateY(25px);
+
+    transition:
+        opacity .65s ease,
+        transform .65s ease,
+        visibility .65s;
+}
+
+.slide.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.slide::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(rgba(30,30,30,.025) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(30,30,30,.025) 1px,transparent 1px);
+
+    background-size:55px 55px;
+
+    pointer-events:none;
+}
+
+/* =========================
+   COMMON
+========================= */
+
+.content{
+    position:relative;
+    z-index:2;
+    height:100%;
+}
+
+.kicker{
+    font-size:11px;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:18px;
+}
+
+.title{
+    font-size:clamp(48px,7vw,105px);
+    line-height:.9;
+    letter-spacing:-.055em;
+    font-weight:500;
+}
+
+.title em{
+    font-family:var(--serif);
+    font-weight:400;
+}
+
+.subtitle{
+    margin-top:25px;
+    max-width:520px;
+
+    font-size:15px;
+    line-height:1.7;
+    color:var(--muted);
+}
+
+.number{
+    position:absolute;
+    top:35px;
+    right:6vw;
+
+    font-size:11px;
+    letter-spacing:.2em;
+    color:var(--muted);
+}
+
+.small-label{
+    font-size:9px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--muted);
+}
+
+/* =========================
+   AI CHIP
+========================= */
+
+.ai-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.65);
+
+    padding:8px 12px;
+
+    font-size:9px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+}
+
+.ai-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--lavender);
+
+    box-shadow:0 0 0 5px rgba(183,174,200,.15);
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        box-shadow:0 0 0 9px rgba(183,174,200,0);
+    }
+}
+
+/* =========================
+   SLIDE 1
+========================= */
+
+.hero-layout{
+    display:grid;
+    grid-template-columns:45% 55%;
+    height:100%;
+    align-items:center;
+}
+
+.hero-copy{
+    padding-bottom:30px;
+}
+
+.hero-copy .ai-chip{
+    margin-bottom:30px;
+}
+
+.hero-visual{
+    height:100%;
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* fashion studio board */
+
+.studio-board{
+    width:min(560px,90%);
+    height:72%;
+
+    background:#efebe3;
+
+    border:1px solid #d9d2c7;
+
+    position:relative;
+
+    box-shadow:
+        20px 25px 70px rgba(0,0,0,.08);
+
+    transform:rotate(1deg);
+}
+
+.studio-board::before{
+    content:"FASHION / AI LAB";
+    position:absolute;
+    top:20px;
+    left:25px;
+
+    font-size:9px;
+    letter-spacing:.2em;
+    color:#858078;
+}
+
+/* mannequin */
+
+.mannequin{
+    position:absolute;
+
+    left:16%;
+    top:16%;
+
+    width:170px;
+    height:410px;
+}
+
+/* head */
+
+.mannequin .head{
+    position:absolute;
+
+    width:42px;
+    height:52px;
+
+    left:64px;
+    top:0;
+
+    border:2px solid #272522;
+
+    border-radius:48% 48% 45% 45%;
+}
+
+/* neck */
+
+.mannequin .neck{
+    position:absolute;
+
+    width:22px;
+    height:32px;
+
+    left:74px;
+    top:45px;
+
+    border-left:2px solid #272522;
+    border-right:2px solid #272522;
+}
+
+/* torso */
+
+.mannequin .torso{
+    position:absolute;
+
+    left:35px;
+    top:65px;
+
+    width:100px;
+    height:180px;
+
+    background:var(--rose);
+
+    clip-path:polygon(
+        28% 0,
+        72% 0,
+        100% 30%,
+        82% 100%,
+        18% 100%,
+        0 30%
+    );
+
+    border:2px solid #272522;
+}
+
+/* arms */
+
+.mannequin .arm{
+    position:absolute;
+
+    width:15px;
+    height:155px;
+
+    top:75px;
+
+    border:2px solid #272522;
+
+    border-radius:20px;
+}
+
+.arm.left{
+    left:23px;
+    transform:rotate(10deg);
+}
+
+.arm.right{
+    right:23px;
+    transform:rotate(-10deg);
+}
+
+/* legs */
+
+.leg{
+    position:absolute;
+
+    top:238px;
+
+    width:35px;
+    height:170px;
+
+    border:2px solid #272522;
+
+    border-radius:18px 18px 5px 5px;
+}
+
+.leg.left{
+    left:50px;
+    transform:rotate(3deg);
+}
+
+.leg.right{
+    right:50px;
+    transform:rotate(-3deg);
+}
+
+/* sketch lines */
+
+.sketch-line{
+    position:absolute;
+
+    width:170px;
+    height:90px;
+
+    border-top:1px solid #aaa29a;
+    border-radius:50%;
+}
+
+.line-one{
+    right:12%;
+    top:28%;
+    transform:rotate(-20deg);
+}
+
+.line-two{
+    right:10%;
+    top:40%;
+    transform:rotate(18deg);
+}
+
+.sketch-text{
+    position:absolute;
+
+    right:30px;
+    bottom:30px;
+
+    font-family:var(--serif);
+    font-style:italic;
+
+    font-size:22px;
+}
+
+/* AI panel */
+
+.ai-generation{
+    position:absolute;
+
+    right:-35px;
+    bottom:35px;
+
+    width:250px;
+
+    background:rgba(255,253,250,.95);
+
+    border:1px solid var(--line);
+
+    padding:18px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+.prompt{
+    font-size:11px;
+    color:#65615b;
+
+    border-bottom:1px solid var(--line);
+
+    padding-bottom:12px;
+
+    margin-bottom:14px;
+}
+
+.generate-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.generate{
+    padding:8px 12px;
+
+    background:var(--ink);
+    color:white;
+
+    font-size:8px;
+    letter-spacing:.15em;
+}
+
+/* generated mini designs */
+
+.generated{
+    display:flex;
+    gap:8px;
+    margin-top:14px;
+}
+
+.mini-design{
+    flex:1;
+    height:75px;
+
+    background:#eee9df;
+
+    position:relative;
+}
+
+.mini-design:nth-child(2){
+    background:#e4ddea;
+}
+
+.mini-design:nth-child(3){
+    background:#e0e8dc;
+}
+
+.mini-dress{
+    position:absolute;
+
+    width:28px;
+    height:55px;
+
+    left:50%;
+    top:10px;
+
+    transform:translateX(-50%);
+
+    background:#272522;
+
+    clip-path:polygon(
+        35% 0,
+        65% 0,
+        80% 25%,
+        100% 100%,
+        0 100%,
+        20% 25%
+    );
+}
+
+/* =========================
+   SLIDE 2
+========================= */
+
+.workflow-layout{
+    display:grid;
+
+    grid-template-columns:30% 70%;
+
+    height:100%;
+
+    align-items:center;
+}
+
+.workflow-intro{
+    padding-right:50px;
+}
+
+.workflow-intro h2{
+    font-size:clamp(42px,5vw,75px);
+
+    line-height:.95;
+
+    letter-spacing:-.05em;
+}
+
+.workflow-intro h2 span{
+    font-family:var(--serif);
+    font-weight:400;
+}
+
+.workflow{
+    position:relative;
+
+    height:430px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+}
+
+.workflow-line{
+    position:absolute;
+
+    left:6%;
+    right:6%;
+
+    top:50%;
+
+    height:1px;
+
+    background:#c8c2b9;
+}
+
+.workflow-step{
+    position:relative;
+
+    z-index:2;
+
+    width:145px;
+
+    text-align:center;
+}
+
+.step-circle{
+    width:95px;
+    height:95px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    border:1px solid #c8c2b9;
+
+    background:var(--paper);
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    transition:.3s;
+}
+
+.workflow-step:hover .step-circle{
+    transform:scale(1.08);
+}
+
+.step-number{
+    position:absolute;
+
+    top:-10px;
+    right:0;
+
+    font-size:8px;
+
+    background:var(--ink);
+    color:#fff;
+
+    padding:5px 7px;
+}
+
+.step-name{
+    margin-top:18px;
+
+    font-size:12px;
+
+    font-weight:500;
+}
+
+.step-description{
+    margin-top:7px;
+
+    font-size:9px;
+
+    line-height:1.5;
+
+    color:var(--muted);
+}
+
+/* sketch icon */
+
+.sketch-icon{
+    width:55px;
+    height:65px;
+
+    position:relative;
+}
+
+.sketch-icon::before{
+    content:"";
+
+    position:absolute;
+
+    width:25px;
+    height:30px;
+
+    left:15px;
+    top:0;
+
+    border:1px solid var(--ink);
+
+    border-radius:50%;
+}
+
+.sketch-icon::after{
+    content:"";
+
+    position:absolute;
+
+    width:50px;
+    height:30px;
+
+    left:2px;
+    top:32px;
+
+    border:1px solid var(--ink);
+
+    border-radius:50% 50% 10px 10px;
+}
+
+.ai-icon{
+    font-size:25px;
+    font-weight:500;
+
+    font-family:var(--serif);
+}
+
+.material-icon{
+    display:flex;
+    gap:3px;
+}
+
+.material-icon span{
+    width:14px;
+    height:40px;
+
+    background:var(--rose);
+}
+
+.material-icon span:nth-child(2){
+    background:var(--lavender);
+}
+
+.material-icon span:nth-child(3){
+    background:var(--sage);
+}
+
+.fit-icon{
+    width:48px;
+    height:65px;
+
+    border:1px solid var(--ink);
+
+    border-radius:50% 50% 20% 20%;
+}
+
+/* =========================
+   SLIDE 3
+========================= */
+
+.capabilities{
+    display:grid;
+
+    grid-template-columns:1fr 1fr 1fr 1fr;
+
+    gap:16px;
+
+    margin-top:45px;
+}
+
+.capability{
+    height:390px;
+
+    border:1px solid var(--line);
+
+    background:rgba(255,255,255,.58);
+
+    position:relative;
+
+    padding:22px;
+
+    overflow:hidden;
+
+    transition:.35s;
+}
+
+.capability:hover{
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.07);
+}
+
+.capability h3{
+    font-size:17px;
+    font-weight:500;
+
+    margin-top:15px;
+}
+
+.capability p{
+    font-size:10px;
+    line-height:1.6;
+
+    color:var(--muted);
+
+    margin-top:8px;
+}
+
+/* silhouette */
+
+.visual-area{
+    height:230px;
+
+    position:relative;
+
+    margin:-22px -22px 0;
+}
+
+.silhouette-bg{
+    position:absolute;
+    inset:0;
+
+    background:#ebe5dc;
+}
+
+.fashion-dress{
+    position:absolute;
+
+    width:105px;
+    height:190px;
+
+    left:50%;
+    top:25px;
+
+    transform:translateX(-50%);
+
+    background:#272522;
+
+    clip-path:polygon(
+        39% 0,
+        61% 0,
+        67% 17%,
+        85% 35%,
+        100% 100%,
+        0 100%,
+        15% 35%,
+        33% 17%
+    );
+}
+
+.dress-line{
+    position:absolute;
+
+    width:100px;
+    height:1px;
+
+    background:#fff;
+
+    top:90px;
+    left:2px;
+}
+
+/* textile */
+
+.textile-bg{
+    position:absolute;
+    inset:0;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #ded4c6 0px,
+            #ded4c6 7px,
+            #c7b9a8 8px,
+            #c7b9a8 9px
+        );
+}
+
+.textile-piece{
+    position:absolute;
+
+    width:130px;
+    height:160px;
+
+    background:#f6f0e6;
+
+    border:1px solid #999;
+
+    left:50%;
+    top:35px;
+
+    transform:translateX(-50%) rotate(-8deg);
+
+    clip-path:polygon(
+        10% 0,
+        90% 8%,
+        100% 90%,
+        15% 100%,
+        0 35%
+    );
+}
+
+/* color */
+
+.color-bg{
+    position:absolute;
+    inset:0;
+
+    background:#f2eee8;
+}
+
+.palette{
+    position:absolute;
+
+    left:30px;
+    right:30px;
+
+    bottom:55px;
+
+    display:flex;
+
+    justify-content:center;
+}
+
+.color-dot{
+    width:70px;
+    height:70px;
+
+    border-radius:50%;
+
+    margin-left:-12px;
+
+    border:3px solid #f2eee8;
+}
+
+.c1{background:#c7b9c9}
+.c2{background:#d9b9b4}
+.c3{background:#b8c5b3}
+.c4{background:#c7d5df}
+.c5{background:#ded2c1}
+
+/* trend */
+
+.trend-bg{
+    position:absolute;
+    inset:0;
+
+    background:#e9e5df;
+}
+
+.graph{
+    position:absolute;
+
+    left:30px;
+    right:30px;
+    top:45px;
+    bottom:45px;
+
+    border-left:1px solid #a7a19a;
+    border-bottom:1px solid #a7a19a;
+}
+
+.bar{
+    position:absolute;
+
+    bottom:0;
+
+    width:22px;
+
+    background:#282622;
+}
+
+.bar:nth-child(1){
+    height:45px;
+    left:10%;
+}
+
+.bar:nth-child(2){
+    height:85px;
+    left:30%;
+}
+
+.bar:nth-child(3){
+    height:125px;
+    left:50%;
+}
+
+.bar:nth-child(4){
+    height:170px;
+    left:70%;
+}
+
+.trend-line{
+    position:absolute;
+
+    width:190px;
+    height:100px;
+
+    border-top:2px solid var(--lavender);
+
+    transform:rotate(-18deg);
+
+    top:50px;
+    left:20px;
+}
+
+/* =========================
+   SLIDE 4
+========================= */
+
+.future-layout{
+    display:grid;
+
+    grid-template-columns:48% 52%;
+
+    height:100%;
+
+    align-items:center;
+}
+
+.future-title{
+    font-size:clamp(48px,6vw,90px);
+
+    line-height:.9;
+
+    letter-spacing:-.05em;
+}
+
+.future-title em{
+    font-family:var(--serif);
+    font-weight:400;
+}
+
+.principles{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+    margin-top:35px;
+}
+
+.principle{
+    padding:20px;
+
+    border-top:1px solid var(--ink);
+}
+
+.principle-number{
+    font-size:9px;
+
+    color:var(--muted);
+
+    letter-spacing:.15em;
+}
+
+.principle h3{
+    font-size:14px;
+
+    margin-top:20px;
+
+    font-weight:500;
+}
+
+.principle p{
+    font-size:10px;
+
+    color:var(--muted);
+
+    line-height:1.6;
+
+    margin-top:7px;
+}
+
+/* central AI mannequin */
+
+.future-visual{
+    height:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    position:relative;
+}
+
+.ai-ring{
+    width:430px;
+    height:430px;
+
+    border:1px solid #d2ccc2;
+
+    border-radius:50%;
+
+    position:relative;
+}
+
+.ai-ring::before{
+    content:"";
+
+    position:absolute;
+
+    inset:35px;
+
+    border:1px dashed #c7c0b6;
+
+    border-radius:50%;
+
+    animation:rotate 25s linear infinite;
+}
+
+@keyframes rotate{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.future-mannequin{
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:170px;
+    height:360px;
+}
+
+.fm-head{
+    position:absolute;
+
+    width:45px;
+    height:55px;
+
+    left:63px;
+
+    border:2px solid var(--ink);
+
+    border-radius:50%;
+}
+
+.fm-body{
+    position:absolute;
+
+    top:60px;
+    left:35px;
+
+    width:100px;
+    height:190px;
+
+    background:var(--lavender);
+
+    clip-path:polygon(
+        25% 0,
+        75% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.fm-arm{
+    position:absolute;
+
+    top:75px;
+
+    width:14px;
+    height:145px;
+
+    border:2px solid var(--ink);
+
+    border-radius:15px;
+}
+
+.fm-arm.a{
+    left:20px;
+    transform:rotate(8deg);
+}
+
+.fm-arm.b{
+    right:20px;
+    transform:rotate(-8deg);
+}
+
+.fm-leg{
+    position:absolute;
+
+    top:245px;
+
+    width:34px;
+    height:110px;
+
+    border:2px solid var(--ink);
+
+    border-radius:18px;
+}
+
+.fm-leg.a{left:50px}
+.fm-leg.b{right:50px}
+
+.orbit-label{
+    position:absolute;
+
+    font-size:9px;
+
+    letter-spacing:.14em;
+
+    text-transform:uppercase;
+
+    background:var(--paper);
+
+    padding:8px 10px;
+
+    border:1px solid var(--line);
+}
+
+.label1{
+    top:45px;
+    right:15px;
+}
+
+.label2{
+    bottom:65px;
+    left:0;
+}
+
+.label3{
+    top:180px;
+    left:-35px;
+}
+
+.label4{
+    bottom:15px;
+    right:50px;
+}
+
+/* =========================
+   FOOTER / NAV
+========================= */
+
+.footer{
+    position:absolute;
+
+    bottom:28px;
+
+    left:6vw;
+    right:6vw;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    z-index:10;
+}
+
+.progress{
+    display:flex;
+
+    gap:5px;
+}
+
+.progress span{
+    width:35px;
+    height:2px;
+
+    background:#d1ccc4;
+
+    transition:.4s;
+}
+
+.progress span.active{
+    width:65px;
+
+    background:var(--ink);
+}
+
+.controls{
+    font-size:9px;
+
+    letter-spacing:.12em;
+
+    color:var(--muted);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .hero-layout,
+    .workflow-layout,
+    .future-layout{
+        grid-template-columns:1fr;
+    }
+
+    .hero-visual{
+        display:none;
+    }
+
+    .workflow{
+        height:300px;
+    }
+
+    .workflow-step{
+        width:90px;
+    }
+
+    .step-circle{
+        width:65px;
+        height:65px;
+    }
+
+    .capabilities{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .capability{
+        height:300px;
+    }
+
+    .visual-area{
+        height:160px;
+    }
+
+    .future-visual{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="presentation">
+
+
+<!-- =====================================================
+     SLIDE 01
+===================================================== -->
+
+<section class="slide active">
+
+<div class="content">
+
+<div class="number">01 / 04</div>
+
+<div class="hero-layout">
+
+<div class="hero-copy">
+
+<div class="ai-chip">
+    <span class="ai-dot"></span>
+    Fashion × Artificial Intelligence
+</div>
+
+<div class="kicker">
+    Fashion Design / Emerging Technologies
+</div>
+
+<h1 class="title">
+    AI<br>
+    <em>×</em><br>
+    Fashion
+</h1>
+
+<p class="subtitle">
+    How artificial intelligence is transforming
+    the way designers imagine silhouettes,
+    explore materials, generate concepts and
+    develop the future of fashion.
+</p>
+
+</div>
+
+
+<div class="hero-visual">
+
+<div class="studio-board">
+
+    <div class="mannequin">
+
+        <div class="head"></div>
+        <div class="neck"></div>
+        <div class="torso"></div>
+
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+
+        <div class="leg left"></div>
+        <div class="leg right"></div>
+
+    </div>
+
+
+    <div class="sketch-line line-one"></div>
+    <div class="sketch-line line-two"></div>
+
+    <div class="sketch-text">
+        explore / generate / refine
+    </div>
+
+
+    <div class="ai-generation">
+
+        <div class="small-label">
+            AI DESIGN PROMPT
+        </div>
+
+        <div class="prompt">
+            "Sculptural evening silhouette,
+            sustainable textile, soft geometry..."
+        </div>
+
+        <div class="generate-row">
+
+            <span class="small-label">
+                03 concepts
+            </span>
+
+            <span class="generate">
+                GENERATE
+            </span>
+
+        </div>
+
+        <div class="generated">
+
+            <div class="mini-design">
+                <div class="mini-dress"></div>
+            </div>
+
+            <div class="mini-design">
+                <div class="mini-dress"></div>
+            </div>
+
+            <div class="mini-design">
+                <div class="mini-dress"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 02
+===================================================== -->
+
+<section class="slide">
+
+<div class="content">
+
+<div class="number">02 / 04</div>
+
+<div class="workflow-layout">
+
+<div class="workflow-intro">
+
+<div class="kicker">
+    Design Process
+</div>
+
+<h2>
+    From<br>
+    <span>Sketch</span><br>
+    to<br>
+    Algorithm
+</h2>
+
+<p class="subtitle">
+    AI does not replace the design process.
+    It expands the designer's ability to
+    explore possibilities at speed.
+</p>
+
+</div>
+
+
+<div class="workflow">
+
+<div class="workflow-line"></div>
+
+
+<!-- STEP 1 -->
+
+<div class="workflow-step">
+
+<div class="step-circle">
+
+<span class="step-number">01</span>
+
+<div class="sketch-icon"></div>
+
+</div>
+
+<div class="step-name">
+    Human Sketch
+</div>
+
+<div class="step-description">
+    Concept, intention,
+    silhouette and emotion.
+</div>
+
+</div>
+
+
+<!-- STEP 2 -->
+
+<div class="workflow-step">
+
+<div class="step-circle">
+
+<span class="step-number">02</span>
+
+<div class="ai-icon">
+    AI
+</div>
+
+</div>
+
+<div class="step-name">
+    AI Generation
+</div>
+
+<div class="step-description">
+    Explore multiple
+    design directions.
+</div>
+
+</div>
+
+
+<!-- STEP 3 -->
+
+<div class="workflow-step">
+
+<div class="step-circle">
+
+<span class="step-number">03</span>
+
+<div class="material-icon">
+
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+</div>
+
+<div class="step-name">
+    Material Exploration
+</div>
+
+<div class="step-description">
+    Test textiles,
+    colours and surfaces.
+</div>
+
+</div>
+
+
+<!-- STEP 4 -->
+
+<div class="workflow-step">
+
+<div class="step-circle">
+
+<span class="step-number">04</span>
+
+<div class="fit-icon"></div>
+
+</div>
+
+<div class="step-name">
+    Digital Fitting
+</div>
+
+<div class="step-description">
+    Visualise proportions
+    before physical sampling.
+</div>
+
+</div>
+
+
+<!-- STEP 5 -->
+
+<div class="workflow-step">
+
+<div class="step-circle">
+
+<span class="step-number">05</span>
+
+<div class="ai-icon">
+    ✓
+</div>
+
+</div>
+
+<div class="step-name">
+    Refined Design
+</div>
+
+<div class="step-description">
+    Designer selects,
+    edits and validates.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 03
+===================================================== -->
+
+<section class="slide">
+
+<div class="content">
+
+<div class="number">03 / 04</div>
+
+<div class="kicker">
+    AI Applications
+</div>
+
+<h2 class="title" style="font-size:clamp(42px,5vw,75px);">
+    What AI Can<br>
+    <em>See & Create</em>
+</h2>
+
+
+<div class="capabilities">
+
+
+<!-- SILHOUETTE -->
+
+<div class="capability">
+
+<div class="visual-area">
+
+<div class="silhouette-bg"></div>
+
+<div class="fashion-dress">
+
+<div class="dress-line"></div>
+
+</div>
+
+</div>
+
+<div class="small-label">
+    01 / FORM
+</div>
+
+<h3>
+    Silhouette Generation
+</h3>
+
+<p>
+    Generate and compare new garment
+    shapes, proportions, volumes and
+    construction ideas.
+</p>
+
+</div>
+
+
+<!-- TEXTILE -->
+
+<div class="capability">
+
+<div class="visual-area">
+
+<div class="textile-bg"></div>
+
+<div class="textile-piece"></div>
+
+</div>
+
+<div class="small-label">
+    02 / MATERIAL
+</div>
+
+<h3>
+    Textile Exploration
+</h3>
+
+<p>
+    Simulate surface qualities,
+    textures, prints and material
+    combinations before sampling.
+</p>
+
+</div>
+
+
+<!-- COLOUR -->
+
+<div class="capability">
+
+<div class="visual-area">
+
+<div class="color-bg"></div>
+
+<div class="palette">
+
+<div class="color-dot c1"></div>
+<div class="color-dot c2"></div>
+<div class="color-dot c3"></div>
+<div class="color-dot c4"></div>
+<div class="color-dot c5"></div>
+
+</div>
+
+</div>
+
+<div class="small-label">
+    03 / COLOUR
+</div>
+
+<h3>
+    Colour & Trend
+</h3>
+
+<p>
+    Analyse visual trends and create
+    palettes based on cultural,
+    seasonal and market signals.
+</p>
+
+</div>
+
+
+<!-- TREND -->
+
+<div class="capability">
+
+<div class="visual-area">
+
+<div class="trend-bg">
+
+<div class="graph">
+
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+
+<div class="trend-line"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="small-label">
+    04 / DATA
+</div>
+
+<h3>
+    Trend Intelligence
+</h3>
+
+<p>
+    Combine creative intuition with
+    data to identify emerging styles,
+    consumer behaviour and trends.
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SLIDE 04
+===================================================== -->
+
+<section class="slide">
+
+<div class="content">
+
+<div class="number">04 / 04</div>
+
+<div class="future-layout">
+
+
+<div>
+
+<div class="kicker">
+    The Future of Fashion
+</div>
+
+<h2 class="future-title">
+    The designer<br>
+    still <em>leads.</em>
+</h2>
+
+<p class="subtitle">
+    AI can generate thousands of possibilities.
+    But meaning, cultural awareness,
+    craftsmanship and creative direction
+    remain human responsibilities.
+</p>
+
+
+<div class="principles">
+
+<div class="principle">
+
+<div class="principle-number">
+    01
+</div>
+
+<h3>
+    Human Intention
+</h3>
+
+<p>
+    The designer defines the concept,
+    purpose and emotional direction.
+</p>
+
+</div>
+
+
+<div class="principle">
+
+<div class="principle-number">
+    02
+</div>
+
+<h3>
+    AI Exploration
+</h3>
+
+<p>
+    Algorithms expand the number of
+    possibilities available to explore.
+</p>
+
+</div>
+
+
+<div class="principle">
+
+<div class="principle-number">
+    03
+</div>
+
+<h3>
+    Critical Curation
+</h3>
+
+<p>
+    Designers evaluate, reject,
+    modify and refine generated ideas.
+</p>
+
+</div>
+
+
+<div class="principle">
+
+<div class="principle-number">
+    04
+</div>
+
+<h3>
+    Responsible Design
+</h3>
+
+<p>
+    Technology should support creativity,
+    culture and sustainable practice.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="future-visual">
+
+<div class="ai-ring">
+
+<div class="orbit-label label1">
+    Generative AI
+</div>
+
+<div class="orbit-label label2">
+    Human Creativity
+</div>
+
+<div class="orbit-label label3">
+    Digital Craft
+</div>
+
+<div class="orbit-label label4">
+    Future Fashion
+</div>
+
+
+<div class="future-mannequin">
+
+<div class="fm-head"></div>
+
+<div class="fm-body"></div>
+
+<div class="fm-arm a"></div>
+<div class="fm-arm b"></div>
+
+<div class="fm-leg a"></div>
+<div class="fm-leg b"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<div class="footer">
+
+<div class="progress">
+
+<span class="active"></span>
+<span></span>
+<span></span>
+<span></span>
+
+</div>
+
+<div class="controls">
+    ← → &nbsp; / &nbsp; SPACE
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const slides = document.querySelectorAll(".slide");
+const progress = document.querySelectorAll(".progress span");
+
+let current = 0;
+
+
+function showSlide(index){
+
+    if(index < 0){
+        index = slides.length - 1;
+    }
+
+    if(index >= slides.length){
+        index = 0;
+    }
+
+    slides.forEach((slide,i)=>{
+
+        slide.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+
+
+    progress.forEach((bar,i)=>{
+
+        bar.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+
+
+    current = index;
+}
+
+
+/* keyboard navigation */
+
+document.addEventListener("keydown",(e)=>{
+
+    if(
+        e.key === "ArrowRight" ||
+        e.key === "ArrowDown" ||
+        e.key === " "
+    ){
+
+        e.preventDefault();
+
+        showSlide(current + 1);
+
+    }
+
+
+    if(
+        e.key === "ArrowLeft" ||
+        e.key === "ArrowUp"
+    ){
+
+        e.preventDefault();
+
+        showSlide(current - 1);
+
+    }
+
+});
+
+
+/* click navigation */
+
+document.addEventListener("click",(e)=>{
+
+    const x = e.clientX;
+
+    if(x > window.innerWidth / 2){
+
+        showSlide(current + 1);
+
+    }else{
+
+        showSlide(current - 1);
+
+    }
+
+});
+
+
+/* prevent accidental double click */
+
+document.addEventListener(
+    "dblclick",
+    e => e.preventDefault()
+);
+
+</script>
+
+</body>
+</html>

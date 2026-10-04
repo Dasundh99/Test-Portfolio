@@ -64,11 +64,7 @@ export function Journey() {
     selectedItem !== null ? educationItems[selectedItem] : null;
 
   useEffect(() => {
-    if (selectedItem !== null) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = selectedItem !== null ? 'hidden' : '';
 
     return () => {
       document.body.style.overflow = '';
@@ -123,7 +119,6 @@ export function Journey() {
               lg:py-14
             '
           >
-            {/* Background glow */}
             <div
               className='
                 pointer-events-none
@@ -140,7 +135,6 @@ export function Journey() {
 
             {/* LEFT */}
             <div className='relative min-w-0'>
-              {/* Section Label */}
               <ParallaxFade>
                 <div className='mb-2 flex items-center gap-4'>
                   <span
@@ -156,7 +150,6 @@ export function Journey() {
                 </div>
               </ParallaxFade>
 
-              {/* Main Heading */}
               <ParallaxFade>
                 <h2
                   className='
@@ -174,7 +167,6 @@ export function Journey() {
                 </h2>
               </ParallaxFade>
 
-              {/* Description */}
               <ParallaxFade>
                 <p
                   className='
@@ -195,17 +187,13 @@ export function Journey() {
               </ParallaxFade>
             </div>
 
-            {/* =====================================================
-                RIGHT IMAGE
-            ===================================================== */}
+            {/* RIGHT IMAGE */}
             <motion.div
               className='
                 relative
                 mx-auto
                 w-full
-                max-w-[320px]
                 md:ml-auto
-                md:max-w-[340px]
               '
               initial={{
                 opacity: 0,
@@ -231,22 +219,20 @@ export function Journey() {
                 className='
                   group
                   relative
+                  h-[300px]
                   overflow-hidden
                   rounded-2xl
                   bg-black
+                  md:h-[300px]
                 '
               >
                 <Image
                   src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787580877/tri-vo-ItwNHDcO590-unsplash.jpg'
                   alt='Academic journey'
-                  width={1200}
-                  height={1600}
+                  fill
                   priority
                   className='
-                    h-auto
-                    w-full
                     object-cover
-                    grayscale
                     transition-transform
                     duration-700
                     ease-out
@@ -268,18 +254,18 @@ export function Journey() {
               relative
               bg-neutral-200
               px-6
-              py-9
+              py-7
               sm:px-10
               md:px-14
-              md:py-10
+              md:py-8
               lg:px-20
-              lg:py-12
+              lg:py-9
             '
           >
             <div className='mx-auto max-w-[1600px]'>
               {/* SECTION HEADING */}
               <ParallaxFade>
-                <div className='mb-7 flex items-end justify-between'>
+                <div className='mb-5 flex items-end justify-between'>
                   <h3
                     className='
                       overflow-visible
@@ -309,7 +295,7 @@ export function Journey() {
               </ParallaxFade>
 
               {/* =================================================
-                  THREE WHITE CARDS
+                  THREE COMPACT WHITE CARDS
               ================================================= */}
               <div className='grid grid-cols-1 gap-3 md:grid-cols-3'>
                 {educationItems.map((item, index) => {
@@ -322,25 +308,24 @@ export function Journey() {
                         group
                         relative
                         flex
-                        min-h-[310px]
                         flex-col
                         overflow-hidden
-                        rounded-xl
+                        rounded-lg
                         border
                         border-black/5
                         bg-white
-                        p-6
+                        p-4
                         text-black
                         transition-all
                         duration-500
                         hover:-translate-y-1
                         hover:border-black/10
-                        hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]
-                        md:p-7
+                        hover:shadow-[0_14px_35px_rgba(0,0,0,0.07)]
+                        md:p-5
                       '
                       initial={{
                         opacity: 0,
-                        y: 25,
+                        y: 20,
                       }}
                       whileInView={{
                         opacity: 1,
@@ -351,20 +336,20 @@ export function Journey() {
                         amount: 0.2,
                       }}
                       transition={{
-                        duration: 0.7,
-                        delay: index * 0.1,
+                        duration: 0.6,
+                        delay: index * 0.08,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
-                      {/* TOP-LEFT CIRCLE ANIMATION */}
+                      {/* HOVER CIRCLE */}
                       <div
                         className='
                           pointer-events-none
                           absolute
-                          -left-10
-                          -top-10
+                          -left-8
+                          -top-8
                           z-0
-                          size-20
+                          size-16
                           rounded-full
                           bg-black/[0.035]
                           opacity-0
@@ -377,13 +362,13 @@ export function Journey() {
                       />
 
                       {/* CARD CONTENT */}
-                      <div className='relative z-10 flex h-full flex-1 flex-col'>
-                        {/* CARD TOP */}
-                        <div className='flex items-start justify-between'>
+                      <div className='relative z-10'>
+                        {/* TOP */}
+                        <div className='flex items-center justify-between'>
                           <span
                             className='
-                              text-[9px]
-                              tracking-[0.2em]
+                              text-[8px]
+                              tracking-[0.18em]
                               text-black/30
                               transition-colors
                               duration-300
@@ -396,7 +381,7 @@ export function Journey() {
                           <div
                             className='
                               flex
-                              size-9
+                              size-7
                               shrink-0
                               items-center
                               justify-center
@@ -406,44 +391,37 @@ export function Journey() {
                               group-hover:text-black
                             '
                           >
-                            <Icon size={17} strokeWidth={1.2} />
+                            <Icon size={15} strokeWidth={1.2} />
                           </div>
                         </div>
 
                         {/* DIVIDER */}
-                        <div
-                          className='
-                            mt-7
-                            h-px
-                            w-full
-                            bg-black/[0.08]
-                          '
-                        />
+                        <div className='mt-2.5 h-px w-full bg-black/[0.08]' />
 
-                        {/* CARD CONTENT */}
-                        <div className='flex flex-1 flex-col pt-7'>
-                          <div className='mb-3 flex items-center gap-3'>
-                            <p
-                              className='
-                                text-[9px]
-                                uppercase
-                                tracking-[0.2em]
-                                text-black/35
-                              '
-                            >
-                              {item.subtitle}
-                            </p>
-                          </div>
+                        {/* TEXT */}
+                        <div className='pt-3'>
+                          {/* SUBTITLE */}
+                          <p
+                            className='
+                              mb-1.5
+                              text-[8px]
+                              uppercase
+                              tracking-[0.18em]
+                              text-black/35
+                            '
+                          >
+                            {item.subtitle}
+                          </p>
 
-                          {/* CARD TITLE */}
+                          {/* TITLE */}
                           <ParallaxFade>
                             <h3
                               className='
-                                mb-4
+                                mb-1.5
                                 overflow-visible
-                                py-[0.05em]
-                                text-[clamp(1.25rem,1.8vw,1.55rem)]
-                                leading-[1.1]
+                                py-[0.04em]
+                                text-[clamp(1.15rem,1.7vw,1.4rem)]
+                                leading-[1.05]
                                 tracking-[-0.035em]
                                 text-black
                               '
@@ -452,13 +430,13 @@ export function Journey() {
                             </h3>
                           </ParallaxFade>
 
-                          {/* CARD DESCRIPTION */}
+                          {/* DESCRIPTION */}
                           <ParallaxFade>
                             <p
                               className='
-                                max-w-[360px]
-                                text-[12px]
-                                leading-[1.7]
+                                max-w-[340px]
+                                text-[11px]
+                                leading-[1.55]
                                 text-black/50
                                 transition-colors
                                 duration-500
@@ -470,24 +448,23 @@ export function Journey() {
                           </ParallaxFade>
                         </div>
 
-                        {/* BOTTOM ACTION */}
+                        {/* ACTION */}
                         <div
                           className='
-                            mt-7
+                            mt-3
                             flex
-                            shrink-0
                             items-center
                             justify-between
                             border-t
                             border-black/[0.08]
-                            pt-4
+                            pt-2.5
                           '
                         >
                           <span
                             className='
-                              text-[8px]
+                              text-[7px]
                               uppercase
-                              tracking-[0.2em]
+                              tracking-[0.18em]
                               text-black/25
                               transition-colors
                               duration-300
@@ -503,7 +480,7 @@ export function Journey() {
                             onClick={() => setSelectedItem(index)}
                             className='
                               flex
-                              size-9
+                              size-7
                               shrink-0
                               cursor-pointer
                               items-center
@@ -523,7 +500,7 @@ export function Journey() {
                             '
                           >
                             <ArrowUpRight
-                              size={16}
+                              size={13}
                               strokeWidth={1.2}
                               className='
                                 transition-transform
@@ -544,7 +521,7 @@ export function Journey() {
           </div>
 
           {/* BOTTOM SPACE */}
-          <div className='h-[30px] w-screen bg-neutral-200' />
+          <div className='h-[25px] w-screen bg-neutral-200' />
         </div>
       </section>
 
@@ -689,7 +666,6 @@ export function Journey() {
 
               {/* MODAL CONTENT */}
               <div className='px-6 py-8 sm:p-10'>
-                {/* ICON + CATEGORY */}
                 <div className='flex items-center gap-4'>
                   <div
                     className='
@@ -722,7 +698,6 @@ export function Journey() {
                   </p>
                 </div>
 
-                {/* TITLE */}
                 <ParallaxFade>
                   <h2
                     id='journey-modal-title'
@@ -741,10 +716,8 @@ export function Journey() {
                   </h2>
                 </ParallaxFade>
 
-                {/* DIVIDER */}
                 <div className='my-8 h-px w-full bg-white/[0.1]' />
 
-                {/* DETAILS */}
                 <div className='grid gap-8 md:grid-cols-[1.1fr_0.9fr]'>
                   {/* OVERVIEW */}
                   <ParallaxFade>
