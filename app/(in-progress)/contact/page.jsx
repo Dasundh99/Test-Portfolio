@@ -421,21 +421,29 @@ export default function Contact() {
 
                 {/* SEND EMAIL */}
                 <ParallaxFade>
-                  <div className='flex items-center gap-3 pb-1'>
-                    <span
-                      className='
-                        text-[10px]
-                        uppercase
-                        tracking-[0.2em]
-                        underline
-                        underline-offset-4
-                      '
-                    >
-                      Send an email
-                    </span>
+                  <div
+                    className='
+                      inline-flex
+                      items-center
+                      gap-3
+                      rounded-full
+                      border
+                      border-border/60
+                      px-4
+                      py-2.5
+                      text-[10px]
+                      uppercase
+                      tracking-[0.18em]
+                      transition-all
+                      duration-300
+                      group-hover:bg-foreground
+                      group-hover:text-background
+                    '
+                  >
+                    <span>Send an email</span>
 
                     <ArrowUpRight
-                      size={20}
+                      size={13}
                       strokeWidth={1.5}
                       className='
                         transition-transform

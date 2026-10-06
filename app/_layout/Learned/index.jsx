@@ -61,28 +61,15 @@ export function Learned() {
     <article className='md:py-18 relative overflow-hidden bg-white py-14 text-black'>
       <div className='container relative z-10'>
         {/* HEADER */}
-        <header className='mb-14 md:mb-16'>
-          {/* Section Label */}
+        <header className='mb-12 md:mb-16'>
           <ParallaxFade>
-            <span className='mb-5 block text-[10px] uppercase tracking-[0.2em] text-black/40'>
+            <span className='mb-5 block text-[9px] uppercase tracking-[0.22em] text-black/40 sm:text-[10px]'>
               Professional & Academic Journey
             </span>
           </ParallaxFade>
 
-          {/* Main Section Title */}
           <ParallaxFade>
-            <h2
-              className='
-                max-w-3xl
-                overflow-visible
-                py-[0.08em]
-                text-[clamp(3rem,5vw,4rem)]
-                uppercase
-                leading-none
-                tracking-[-0.04em]
-                text-black
-              '
-            >
+            <h2 className='max-w-4xl overflow-visible py-1 text-[clamp(2.8rem,5vw,4.5rem)] uppercase leading-[0.9] -tracking-wider text-black'>
               <ParallaxReveal paragraph={phrase} />
             </h2>
           </ParallaxFade>
@@ -90,23 +77,26 @@ export function Learned() {
 
         {/* DESKTOP JOURNEY */}
         <div className='relative hidden lg:block'>
-          <div className='relative mx-auto h-[400px] w-full'>
-            {/* ROAD */}
-            <div className='absolute inset-x-0 top-1/2 z-0 h-[38px] -translate-y-1/2'>
-              <div className='absolute inset-0 rounded-full bg-black/[0.025]' />
+          <div className='relative mx-auto h-[420px] w-full'>
+            {/* PATH */}
+            <div className='absolute inset-x-0 top-1/2 z-0 h-[34px] -translate-y-1/2'>
+              {/* subtle path body */}
+              <div className='absolute inset-0 rounded-full bg-black/[0.018]' />
 
-              <div className='absolute inset-0 rounded-full border border-black/[0.07]' />
+              {/* path outline */}
+              <div className='absolute inset-0 rounded-full border border-black/[0.08]' />
 
-              <div className='absolute inset-x-0 top-1/2 border-t border-dashed border-black/15' />
+              {/* centre route */}
+              <div className='absolute inset-x-0 top-1/2 border-t border-dashed border-black/[0.18]' />
 
-              {/* TRAVELING FIGURE */}
+              {/* TRAVELLING FIGURE */}
               <motion.div
                 className='absolute left-0 top-1/2 z-40 -translate-x-1/2 -translate-y-1/2'
                 animate={{
                   left: ['0%', '25%', '50%', '75%', '100%'],
                 }}
                 transition={{
-                  duration: 10,
+                  duration: 11,
                   ease: 'linear',
                   repeat: Infinity,
                   repeatType: 'loop',
@@ -124,14 +114,14 @@ export function Learned() {
                   className='relative flex flex-col items-center'
                 >
                   {/* Hair */}
-                  <div className='absolute -top-1.5 size-3 rounded-full bg-black/90' />
+                  <div className='absolute -top-1.5 size-3 rounded-full bg-black/80' />
 
                   {/* Head */}
                   <div className='relative z-10 size-2 rounded-full bg-black' />
 
-                  {/* Dress */}
+                  {/* Body */}
                   <div
-                    className='mt-0.5 h-4 w-3 bg-black'
+                    className='mt-0.5 h-4 w-3 bg-black/90'
                     style={{
                       clipPath: 'polygon(35% 0, 65% 0, 100% 100%, 0 100%)',
                     }}
@@ -147,7 +137,7 @@ export function Learned() {
                         duration: 0.65,
                         repeat: Infinity,
                       }}
-                      className='absolute left-1/2 top-0 h-2.5 w-px origin-top bg-black'
+                      className='absolute left-1/2 top-0 h-2.5 w-px origin-top bg-black/90'
                     />
 
                     <motion.span
@@ -158,7 +148,7 @@ export function Learned() {
                         duration: 0.65,
                         repeat: Infinity,
                       }}
-                      className='absolute left-1/2 top-0 h-2.5 w-px origin-top bg-black'
+                      className='absolute left-1/2 top-0 h-2.5 w-px origin-top bg-black/90'
                     />
                   </div>
 
@@ -190,7 +180,7 @@ export function Learned() {
                     key={item.title}
                     initial={{
                       opacity: 0,
-                      y: isTop ? -18 : 18,
+                      y: isTop ? -14 : 14,
                     }}
                     whileInView={{
                       opacity: 1,
@@ -211,11 +201,11 @@ export function Learned() {
                     <div
                       className={[
                         'absolute left-1/2 z-20',
-                        'w-[clamp(155px,13vw,215px)]',
+                        'w-[clamp(160px,13vw,210px)]',
                         '-translate-x-1/2 text-center',
                         isTop
-                          ? 'bottom-[calc(50%+76px)]'
-                          : 'top-[calc(50%+76px)]',
+                          ? 'bottom-[calc(50%+72px)]'
+                          : 'top-[calc(50%+72px)]',
                       ].join(' ')}
                     >
                       <ParallaxFade>
@@ -224,19 +214,8 @@ export function Learned() {
                         </span>
                       </ParallaxFade>
 
-                      {/* Journey Title */}
                       <ParallaxFade>
-                        <h3
-                          className='
-                            mt-2
-                            overflow-visible
-                            py-[0.05em]
-                            text-[13px]
-                            leading-[1.15]
-                            tracking-[-0.01em]
-                            xl:text-sm
-                          '
-                        >
+                        <h3 className='mt-2 overflow-visible py-[0.05em] text-[13px] leading-[1.15] tracking-[-0.015em] text-black xl:text-sm'>
                           <ParallaxReveal paragraph={item.title} />
                         </h3>
                       </ParallaxFade>
@@ -254,14 +233,19 @@ export function Learned() {
                         'absolute left-1/2 z-10 w-px',
                         '-translate-x-1/2 bg-black/15',
                         isTop
-                          ? 'bottom-[calc(50%+25px)] h-[51px]'
-                          : 'top-[calc(50%+25px)] h-[51px]',
+                          ? 'bottom-[calc(50%+20px)] h-[52px]'
+                          : 'top-[calc(50%+20px)] h-[52px]',
                       ].join(' ')}
                     />
 
-                    {/* ICON */}
-                    <div className='border-black/12 absolute left-1/2 top-1/2 z-30 flex size-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border bg-white shadow-[0_4px_18px_rgba(0,0,0,0.06)] transition-all duration-300 hover:scale-105 hover:bg-black hover:text-white'>
-                      <Icon size={16} strokeWidth={1.5} aria-hidden='true' />
+                    {/* MILESTONE */}
+                    <div className='absolute left-1/2 top-1/2 z-30 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white transition-all duration-500 hover:scale-105 hover:border-black/35'>
+                      <Icon
+                        size={15}
+                        strokeWidth={1.35}
+                        className='text-black/55 transition-colors duration-300 group-hover:text-black'
+                        aria-hidden='true'
+                      />
                     </div>
                   </motion.div>
                 );
@@ -274,25 +258,25 @@ export function Learned() {
         <div
           className='relative lg:hidden'
           style={{
-            '--timeline-x': '28px',
+            '--timeline-x': '24px',
           }}
         >
-          {/* MOBILE ROAD */}
+          {/* VERTICAL PATH */}
           <div
-            className='pointer-events-none absolute inset-y-0 z-0 w-[28px]'
+            className='pointer-events-none absolute inset-y-0 z-0 w-[24px]'
             style={{
-              left: 'calc(var(--timeline-x) - 14px)',
+              left: 'calc(var(--timeline-x) - 12px)',
             }}
           >
-            <div className='absolute inset-0 rounded-full bg-black/[0.025]' />
+            <div className='absolute inset-0 rounded-full bg-black/[0.018]' />
 
-            <div className='absolute inset-0 rounded-full border border-black/[0.06]' />
+            <div className='absolute inset-0 rounded-full border border-black/[0.07]' />
 
-            <div className='absolute left-1/2 top-0 h-full -translate-x-1/2 border-l border-dashed border-black/15' />
+            <div className='absolute left-1/2 top-0 h-full -translate-x-1/2 border-l border-dashed border-black/[0.18]' />
           </div>
 
           {/* MOBILE ITEMS */}
-          <div className='relative z-10 space-y-6'>
+          <div className='relative z-10 space-y-5 sm:space-y-6'>
             {journey.map((item, index) => {
               const Icon = item.icon;
 
@@ -301,7 +285,7 @@ export function Learned() {
                   key={item.title}
                   initial={{
                     opacity: 0,
-                    x: 16,
+                    x: 12,
                   }}
                   whileInView={{
                     opacity: 1,
@@ -316,53 +300,48 @@ export function Learned() {
                     delay: index * 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className='relative min-h-[104px]'
+                  className='relative min-h-[105px]'
                 >
-                  {/* ICON */}
+                  {/* MILESTONE */}
                   <div
-                    className='border-black/12 absolute top-4 z-30 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border bg-white shadow-[0_4px_16px_rgba(0,0,0,0.06)] transition-all duration-300 hover:bg-black hover:text-white'
+                    className='absolute top-4 z-30 flex size-8 -translate-x-1/2 items-center justify-center rounded-full border border-black/15 bg-white'
                     style={{
                       left: 'var(--timeline-x)',
                     }}
                   >
-                    <Icon size={13} strokeWidth={1.5} aria-hidden='true' />
+                    <Icon
+                      size={12}
+                      strokeWidth={1.35}
+                      className='text-black/55'
+                      aria-hidden='true'
+                    />
                   </div>
 
                   {/* CONNECTOR */}
                   <div
-                    className='absolute top-[31px] z-20 h-px bg-black/10'
+                    className='bg-black/12 absolute top-[31px] z-20 h-px'
                     style={{
                       left: 'var(--timeline-x)',
-                      width: '22px',
+                      width: '20px',
                     }}
                   />
 
                   {/* CONTENT */}
-                  <div className='relative z-10 ml-[52px] rounded-xl border border-black/[0.07] bg-white p-4 shadow-[0_5px_24px_rgba(0,0,0,0.025)]'>
+                  <div className='relative z-10 ml-[48px] border-b border-black/10 pb-5'>
                     <ParallaxFade>
                       <span className='text-[8px] uppercase tracking-[0.2em] text-black/35'>
                         {item.duration}
                       </span>
                     </ParallaxFade>
 
-                    {/* Mobile Journey Title */}
                     <ParallaxFade>
-                      <h3
-                        className='
-                          mt-1.5
-                          overflow-visible
-                          py-[0.05em]
-                          text-sm
-                          leading-[1.1]
-                          tracking-[-0.01em]
-                        '
-                      >
+                      <h3 className='mt-1.5 text-[14px] leading-[1.1] tracking-[-0.015em] text-black'>
                         <ParallaxReveal paragraph={item.title} />
                       </h3>
                     </ParallaxFade>
 
                     <ParallaxFade>
-                      <p className='mt-2 text-[10px] leading-[1.7] text-black/50'>
+                      <p className='mt-2 max-w-xl text-[10.5px] leading-[1.65] text-black/50'>
                         {item.description}
                       </p>
                     </ParallaxFade>

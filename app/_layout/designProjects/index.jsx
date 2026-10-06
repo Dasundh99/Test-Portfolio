@@ -87,7 +87,7 @@ export function DesignProjects() {
               <div className='mb-8 flex items-end justify-between gap-6 md:mb-10'>
                 <div>
                   {/* SECTION LABEL */}
-                  <span className='mb-7 block text-[10px] uppercase tracking-[0.2em] text-black/40'>
+                  <span className='mb-2 block text-[10px] uppercase tracking-[0.2em] text-black/40'>
                     Selected Work
                   </span>
 
