@@ -100,33 +100,19 @@ export function Journey() {
           ===================================================== */}
           <div
             className='
-              relative
-              mx-auto
-              grid
-              max-w-[1600px]
-              grid-cols-1
-              items-center
-              gap-8
-              px-6
-              py-10
+              relative mx-auto grid max-w-[1600px]
+              grid-cols-1 items-center gap-8
+              px-6 py-10
               sm:px-10
-              md:grid-cols-2
-              md:gap-10
-              md:px-14
-              md:py-12
-              lg:gap-16
-              lg:px-20
-              lg:py-14
+              md:grid-cols-2 md:gap-10 md:px-14 md:py-12
+              lg:gap-16 lg:px-20 lg:py-14
             '
           >
             <div
               className='
-                pointer-events-none
-                absolute
-                left-[-10%]
-                top-[15%]
-                h-[260px]
-                w-[260px]
+                pointer-events-none absolute
+                left-[-10%] top-[15%]
+                h-[260px] w-[260px]
                 rounded-full
                 bg-black/[0.025]
                 blur-[100px]
@@ -139,10 +125,8 @@ export function Journey() {
                 <div className='mb-2 flex items-center gap-4'>
                   <span
                     className='
-                      text-[10px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-black/40
+                      text-[10px] uppercase
+                      tracking-[0.2em] text-black/40
                     '
                   >
                     Academic Journey
@@ -153,12 +137,10 @@ export function Journey() {
               <ParallaxFade>
                 <h2
                   className='
-                    max-w-3xl
-                    overflow-visible
+                    max-w-3xl overflow-visible
                     py-[0.08em]
                     text-[clamp(3rem,5vw,4rem)]
-                    uppercase
-                    leading-none
+                    uppercase leading-none
                     tracking-[-0.04em]
                     text-black
                   '
@@ -170,12 +152,9 @@ export function Journey() {
               <ParallaxFade>
                 <p
                   className='
-                    mt-8
-                    max-w-lg
-                    text-[14px]
-                    font-normal
-                    leading-[1.8]
-                    text-black/60
+                    mt-8 max-w-lg
+                    text-[14px] font-normal
+                    leading-[1.8] text-black/60
                     md:mt-10
                   '
                 >
@@ -189,12 +168,7 @@ export function Journey() {
 
             {/* RIGHT IMAGE */}
             <motion.div
-              className='
-                relative
-                mx-auto
-                w-full
-                md:ml-auto
-              '
+              className='relative mx-auto w-full md:ml-auto'
               initial={{
                 opacity: 0,
                 y: 40,
@@ -217,12 +191,8 @@ export function Journey() {
             >
               <div
                 className='
-                  group
-                  relative
-                  h-[300px]
-                  overflow-hidden
-                  rounded-2xl
-                  bg-black
+                  group relative h-[300px]
+                  overflow-hidden rounded-2xl bg-black
                   md:h-[300px]
                 '
               >
@@ -233,9 +203,7 @@ export function Journey() {
                   priority
                   className='
                     object-cover
-                    transition-transform
-                    duration-700
-                    ease-out
+                    transition-transform duration-700 ease-out
                     group-hover:scale-105
                   '
                   sizes='(max-width: 768px) 100vw, 340px'
@@ -251,15 +219,11 @@ export function Journey() {
           ===================================================== */}
           <div
             className='
-              relative
-              bg-neutral-200
-              px-6
-              py-7
+              relative bg-neutral-200
+              px-6 py-7
               sm:px-10
-              md:px-14
-              md:py-8
-              lg:px-20
-              lg:py-9
+              md:px-14 md:py-8
+              lg:px-20 lg:py-9
             '
           >
             <div className='mx-auto max-w-[1600px]'>
@@ -268,8 +232,7 @@ export function Journey() {
                 <div className='mb-5 flex items-end justify-between'>
                   <h3
                     className='
-                      overflow-visible
-                      py-[0.04em]
+                      overflow-visible py-[0.04em]
                       text-[clamp(1.75rem,3vw,2rem)]
                       leading-[1.15]
                       tracking-[-0.03em]
@@ -281,12 +244,9 @@ export function Journey() {
 
                   <span
                     className='
-                      hidden
-                      text-[9px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-black/30
-                      md:block
+                      hidden text-[9px]
+                      uppercase tracking-[0.2em]
+                      text-black/30 md:block
                     '
                   >
                     Education / 01—03
@@ -295,9 +255,9 @@ export function Journey() {
               </ParallaxFade>
 
               {/* =================================================
-                  THREE COMPACT WHITE CARDS
+                  TEACHING-STYLE EDUCATION CARDS
               ================================================= */}
-              <div className='grid grid-cols-1 gap-3 md:grid-cols-3'>
+              <div className='grid grid-cols-1 gap-2.5 md:grid-cols-3'>
                 {educationItems.map((item, index) => {
                   const Icon = item.icon;
 
@@ -305,23 +265,15 @@ export function Journey() {
                     <motion.article
                       key={item.number}
                       className='
-                        group
-                        relative
-                        flex
-                        flex-col
-                        overflow-hidden
-                        rounded-lg
-                        border
-                        border-black/5
-                        bg-white
-                        p-4
+                        group relative
+                        overflow-hidden rounded-xl
+                        border border-black/5
+                        bg-white p-4
                         text-black
-                        transition-all
-                        duration-500
+                        transition-all duration-500
                         hover:-translate-y-1
                         hover:border-black/10
-                        hover:shadow-[0_14px_35px_rgba(0,0,0,0.07)]
-                        md:p-5
+                        hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]
                       '
                       initial={{
                         opacity: 0,
@@ -341,122 +293,104 @@ export function Journey() {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                     >
-                      {/* HOVER CIRCLE */}
+                      {/* SUBTLE HOVER DETAIL */}
                       <div
                         className='
                           pointer-events-none
-                          absolute
-                          -left-8
-                          -top-8
-                          z-0
-                          size-16
-                          rounded-full
-                          bg-black/[0.035]
-                          opacity-0
-                          transition-all
-                          duration-700
-                          ease-out
-                          group-hover:scale-[2.8]
-                          group-hover:opacity-100
+                          absolute -right-10 -top-10
+                          size-24 rounded-full
+                          bg-black/[0.025]
+                          transition-transform duration-700
+                          group-hover:scale-[2]
                         '
                       />
 
-                      {/* CARD CONTENT */}
-                      <div className='relative z-10'>
-                        {/* TOP */}
+                      <div className='relative'>
+                        {/* TOP ROW */}
                         <div className='flex items-center justify-between'>
+                          {/* ICON */}
+                          <div
+                            className='
+                              flex size-8 shrink-0
+                              items-center justify-center
+                              rounded-full
+                              border border-black/10
+                              bg-neutral-100
+                              text-black/60
+                              transition-all duration-500
+                              group-hover:bg-black
+                              group-hover:text-white
+                            '
+                          >
+                            <Icon size={14} strokeWidth={1.4} />
+                          </div>
+
+                          {/* NUMBER */}
                           <span
                             className='
                               text-[8px]
-                              tracking-[0.18em]
-                              text-black/30
-                              transition-colors
-                              duration-300
-                              group-hover:text-black/60
+                              tracking-[0.2em]
+                              text-black/25
                             '
                           >
                             {item.number}
                           </span>
-
-                          <div
-                            className='
-                              flex
-                              size-7
-                              shrink-0
-                              items-center
-                              justify-center
-                              text-black/35
-                              transition-all
-                              duration-500
-                              group-hover:text-black
-                            '
-                          >
-                            <Icon size={15} strokeWidth={1.2} />
-                          </div>
                         </div>
 
-                        {/* DIVIDER */}
-                        <div className='mt-2.5 h-px w-full bg-black/[0.08]' />
+                        {/* SUBTITLE */}
+                        <p
+                          className='
+                            mt-3
+                            text-[8px]
+                            uppercase
+                            tracking-[0.18em]
+                            text-black/35
+                          '
+                        >
+                          {item.subtitle}
+                        </p>
 
-                        {/* TEXT */}
-                        <div className='pt-3'>
-                          {/* SUBTITLE */}
+                        {/* TITLE */}
+                        <ParallaxFade>
+                          <h3
+                            className='
+                              mt-1.5
+                              overflow-visible
+                              py-[0.04em]
+                              text-[clamp(1.05rem,1.5vw,1.3rem)]
+                              uppercase
+                              leading-[1.1]
+                              -tracking-wide
+                              text-black
+                            '
+                          >
+                            <ParallaxReveal paragraph={item.title} />
+                          </h3>
+                        </ParallaxFade>
+
+                        {/* DESCRIPTION */}
+                        <ParallaxFade>
                           <p
                             className='
-                              mb-1.5
-                              text-[8px]
-                              uppercase
-                              tracking-[0.18em]
-                              text-black/35
+                              mt-1.5
+                              max-w-[340px]
+                              text-[11px]
+                              leading-[1.55]
+                              text-black/50
+                              transition-colors duration-500
+                              group-hover:text-black/65
                             '
                           >
-                            {item.subtitle}
+                            {item.description}
                           </p>
-
-                          {/* TITLE */}
-                          <ParallaxFade>
-                            <h3
-                              className='
-                                mb-1.5
-                                overflow-visible
-                                py-[0.04em]
-                                text-[clamp(1.15rem,1.7vw,1.4rem)]
-                                leading-[1.05]
-                                tracking-[-0.035em]
-                                text-black
-                              '
-                            >
-                              <ParallaxReveal paragraph={item.title} />
-                            </h3>
-                          </ParallaxFade>
-
-                          {/* DESCRIPTION */}
-                          <ParallaxFade>
-                            <p
-                              className='
-                                max-w-[340px]
-                                text-[11px]
-                                leading-[1.55]
-                                text-black/50
-                                transition-colors
-                                duration-500
-                                group-hover:text-black/70
-                              '
-                            >
-                              {item.description}
-                            </p>
-                          </ParallaxFade>
-                        </div>
+                        </ParallaxFade>
 
                         {/* ACTION */}
                         <div
                           className='
-                            mt-3
-                            flex
-                            items-center
+                            mt-3 flex items-center
                             justify-between
-                            border-t
-                            border-black/[0.08]
+                            border-t border-black/[0.06]
                             pt-2.5
                           '
                         >
@@ -466,8 +400,7 @@ export function Journey() {
                               uppercase
                               tracking-[0.18em]
                               text-black/25
-                              transition-colors
-                              duration-300
+                              transition-colors duration-300
                               group-hover:text-black/45
                             '
                           >
@@ -479,18 +412,13 @@ export function Journey() {
                             aria-label={`View more details about ${item.title}`}
                             onClick={() => setSelectedItem(index)}
                             className='
-                              flex
-                              size-7
-                              shrink-0
+                              flex size-7 shrink-0
                               cursor-pointer
-                              items-center
-                              justify-center
-                              border
-                              border-black/[0.12]
+                              items-center justify-center
+                              rounded-full
+                              border border-black/10
                               text-black/40
-                              transition-all
-                              duration-300
-                              ease-out
+                              transition-all duration-300
                               hover:border-black
                               hover:bg-black
                               hover:text-white
@@ -503,9 +431,7 @@ export function Journey() {
                               size={13}
                               strokeWidth={1.2}
                               className='
-                                transition-transform
-                                duration-300
-                                ease-out
+                                transition-transform duration-300
                                 group-hover:-translate-y-[2px]
                                 group-hover:translate-x-[2px]
                               '
@@ -532,31 +458,18 @@ export function Journey() {
         {activeItem && (
           <motion.div
             className='
-              fixed
-              inset-0
-              z-[9999]
-              flex
-              items-center
-              justify-center
+              fixed inset-0 z-[9999]
+              flex items-center justify-center
               overflow-y-auto
               bg-black/90
-              px-4
-              py-6
+              px-4 py-6
               backdrop-blur-md
               sm:px-6
             '
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            transition={{
-              duration: 0.3,
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
             onMouseDown={event => {
               if (event.target === event.currentTarget) {
                 setSelectedItem(null);
@@ -568,13 +481,10 @@ export function Journey() {
               aria-modal='true'
               aria-labelledby='journey-modal-title'
               className='
-                relative
-                my-auto
-                w-full
-                max-w-[760px]
+                relative my-auto
+                w-full max-w-[760px]
                 overflow-hidden
-                border
-                border-white/[0.14]
+                border border-white/[0.14]
                 bg-[#090909]
                 shadow-[0_25px_100px_rgba(0,0,0,0.7)]
               '
@@ -604,13 +514,9 @@ export function Journey() {
               {/* MODAL TOP BAR */}
               <div
                 className='
-                  flex
-                  items-center
-                  justify-between
-                  border-b
-                  border-white/[0.08]
-                  px-6
-                  py-5
+                  flex items-center justify-between
+                  border-b border-white/[0.08]
+                  px-6 py-5
                   sm:px-8
                 '
               >
@@ -644,16 +550,12 @@ export function Journey() {
                   aria-label='Close details'
                   onClick={() => setSelectedItem(null)}
                   className='
-                    flex
-                    size-9
+                    flex size-9
                     cursor-pointer
-                    items-center
-                    justify-center
-                    border
-                    border-white/[0.1]
+                    items-center justify-center
+                    border border-white/[0.1]
                     text-white/45
-                    transition-all
-                    duration-300
+                    transition-all duration-300
                     hover:border-white
                     hover:bg-white
                     hover:text-black
@@ -669,13 +571,10 @@ export function Journey() {
                 <div className='flex items-center gap-4'>
                   <div
                     className='
-                      flex
-                      size-11
-                      shrink-0
-                      items-center
-                      justify-center
-                      border
-                      border-white/[0.12]
+                      flex size-11 shrink-0
+                      items-center justify-center
+                      rounded-full
+                      border border-white/[0.12]
                       text-white/60
                     '
                   >
@@ -767,8 +666,7 @@ export function Journey() {
                             <span
                               className='
                                 mt-[7px]
-                                size-1
-                                shrink-0
+                                size-1 shrink-0
                                 rounded-full
                                 bg-white/50
                               '
@@ -793,12 +691,9 @@ export function Journey() {
                 {/* MODAL FOOTER */}
                 <div
                   className='
-                    mt-10
-                    flex
-                    items-center
-                    justify-between
-                    border-t
-                    border-white/[0.08]
+                    mt-10 flex
+                    items-center justify-between
+                    border-t border-white/[0.08]
                     pt-5
                   '
                 >
@@ -822,8 +717,7 @@ export function Journey() {
                       uppercase
                       tracking-[0.2em]
                       text-white/40
-                      transition-colors
-                      duration-300
+                      transition-colors duration-300
                       hover:text-white
                     '
                   >

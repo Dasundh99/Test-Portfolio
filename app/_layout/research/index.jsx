@@ -140,6 +140,7 @@ export function Research() {
                   className='
                     group
                     relative
+                    rounded-2xl
                     bg-white/[0.72]
                     p-4
                     transition-colors
@@ -223,6 +224,7 @@ export function Research() {
                         aspect-[4/3]
                         w-full
                         overflow-hidden
+                        rounded-2xl
                         bg-neutral-300
                       '
                     >
