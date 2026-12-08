@@ -12,14 +12,14 @@ export function NavbarList() {
     const id = randomId();
     return (
       <li key={id} className='group p-4'>
-        <Link href={href} passHref>
+        {/* <Link href={href} passHref>
           <MagneticButton>
             <span className='text-base capitalize'>{title}</span>
             <Center>
               <Dot className='scale-0 transition-transform duration-200 ease-in-expo group-hover:scale-100' />
             </Center>
           </MagneticButton>
-        </Link>
+        </Link> */}
       </li>
     );
   });

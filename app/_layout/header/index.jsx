@@ -1,233 +1,149 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { BookOpen, PencilRuler, Search } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { Manrope } from 'next/font/google';
 import Image from 'next/image';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
 
-import { slideUp } from './variants';
-
 const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['200', '300', '400'],
+  weight: ['200', '300', '400', '500'],
 });
+
+const ease = [0.22, 1, 0.36, 1];
 
 export function Header() {
   return (
-    <motion.header
-      className='relative h-screen min-h-[700px] overflow-hidden bg-white text-black'
-      variants={slideUp}
-      initial='initial'
-      animate='enter'
-      style={{ perspective: '1400px' }}
+    <header
+      className={`${manrope.className} overflow-hidden bg-white text-[#171717]`}
     >
-      {/* Background Image */}
-      <div className='absolute inset-0 z-0'>
-        <Image
-          src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787821876/pexels-ketut-subiyanto-4965010.jpg'
-          alt='Fashion design background'
-          fill
-          priority
-          className='object-cover object-center'
-        />
-      </div>
+      {/* NAVIGATION */}
+      <nav className='relative z-30 flex items-center justify-between px-6 py-5 sm:px-10 lg:px-16'>
+        {/* BRAND */}
+        <a
+          href='/'
+          className='text-[10px] font-medium uppercase tracking-[0.2em] transition-opacity duration-300 hover:opacity-50'
+        >
+          DULASHI KONGAHAWATTA
+        </a>
 
-      {/* Subtle Image Overlay */}
-      <div className='absolute inset-0 z-[1] bg-white/[0.03]' />
-
-      {/* ========================================================= */}
-      {/* DECORATIVE 3D RINGS                                      */}
-      {/* ========================================================= */}
-
-      <div className='pointer-events-none absolute inset-0 z-[2] overflow-hidden'>
-        <motion.div
-          initial={{
-            opacity: 0,
-            rotateX: 65,
-            rotateZ: -8,
-            y: 80,
-          }}
-          animate={{
-            opacity: 1,
-            rotateX: 58,
-            rotateZ: -8,
-            y: 0,
-          }}
-          transition={{
-            duration: 1.5,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className='absolute -right-24 top-[22%] h-[360px] w-[360px] rounded-full border border-black/10'
-          style={{
-            transformStyle: 'preserve-3d',
-          }}
-        />
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            rotateX: 65,
-            rotateZ: -8,
-            y: 100,
-          }}
-          animate={{
-            opacity: 1,
-            rotateX: 58,
-            rotateZ: -8,
-            y: 0,
-          }}
-          transition={{
-            duration: 1.7,
-            delay: 0.15,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className='absolute -right-10 top-[26%] h-[300px] w-[300px] rounded-full border border-black/[0.06]'
-        />
-      </div>
-
-      {/* ========================================================= */}
-      {/* TOP LEFT — NAME                                          */}
-      {/* ========================================================= */}
-
-      <div className='absolute left-8 top-8 z-30 md:left-12 md:top-10 lg:left-16'>
-        <ParallaxFade>
-          <p className='text-[9px] font-medium uppercase tracking-[0.3em] text-black/85 sm:text-[10px]'>
-            DULASHI KONGAHAWATHTHA
-          </p>
-        </ParallaxFade>
-      </div>
-
-      {/* ========================================================= */}
-      {/* MAIN CONTENT                                             */}
-      {/* ========================================================= */}
-
-      <div className='relative z-20 flex h-full items-end justify-end px-8 pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20'>
-        <div className='relative w-full max-w-[760px]'>
-          {/* ===================================================== */}
-          {/* WHITE READABILITY GLOW                                */}
-          {/* ===================================================== */}
-
-          <div
-            className='pointer-events-none absolute -inset-x-16 -inset-y-14 z-[-1] rounded-[50%] blur-[45px] sm:-inset-x-20 sm:-inset-y-16 md:-inset-x-24 md:-inset-y-20'
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.62) 35%, rgba(255,255,255,0.30) 60%, rgba(255,255,255,0) 82%)',
-            }}
-          />
-
-          {/* Focused White Glow */}
-          <div
-            className='pointer-events-none absolute right-[-4%] top-[32%] z-[-1] h-[62%] w-[92%] rounded-full blur-[60px]'
-            style={{
-              background:
-                'radial-gradient(ellipse at center, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.40) 40%, rgba(255,255,255,0.12) 65%, transparent 80%)',
-            }}
-          />
-
-          {/* ===================================================== */}
-          {/* MAIN TYPOGRAPHY                                       */}
-          {/* ===================================================== */}
-
-          <div
-            style={{
-              transformStyle: 'preserve-3d',
-            }}
+        {/* NAV LINKS */}
+        <div className='flex items-center gap-7 sm:gap-10'>
+          {/* ABOUT */}
+          <a
+            href='/about'
+            className='group relative h-4 overflow-hidden text-[10px] uppercase tracking-[0.18em] text-black/60 transition-colors duration-300 hover:text-black'
           >
-            {/* Hi, I'm */}
-            <ParallaxFade>
-              <p className='mb-2 text-right text-[17px] font-light uppercase tracking-[0.3em] text-black sm:text-[22px]'>
-                <ParallaxReveal paragraph="Hi, I'm" />
-              </p>
-            </ParallaxFade>
+            <span className='ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col transition-transform duration-500 group-hover:-translate-y-4'>
+              <span className='h-4'>About</span>
+              <span className='h-4'>About</span>
+            </span>
+          </a>
 
-            {/* ================================================= */}
-            {/* DULASHI                                           */}
-            {/* ================================================= */}
+          {/* CONTACT */}
+          <a
+            href='/contact'
+            className='group flex items-center gap-3 rounded-full bg-[#f3f3f1] py-2 pl-4 pr-2 transition-all duration-500 hover:bg-black'
+          >
+            <span className='text-[10px] uppercase tracking-[0.18em] text-black transition-colors duration-300 group-hover:text-white'>
+              Contact
+            </span>
 
-            <ParallaxFade>
-              <div className='flex justify-end overflow-visible'>
-                <h1
-                  className={`${manrope.className} select-none overflow-visible whitespace-nowrap py-[0.08em] text-right text-[clamp(3.8rem,9vw,8rem)] uppercase leading-[0.9] tracking-normal text-black`}
-                  style={{
-                    fontWeight: 300,
-                    transform: 'translateZ(40px)',
-                  }}
-                >
-                  <ParallaxReveal paragraph='DULASHI' />
+            <span className='flex size-7 items-center justify-center rounded-full bg-white transition-transform duration-500 group-hover:rotate-45'>
+              <Mail size={14} strokeWidth={1.5} className='text-black' />
+            </span>
+          </a>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className='relative mx-auto max-w-[1800px] px-6 pb-8 pt-4 sm:px-10 lg:px-16 lg:pb-10 lg:pt-5'>
+        <div className='grid grid-cols-1 gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
+          {/* LEFT CONTENT */}
+          <div className='flex flex-col justify-center'>
+            <div className='flex flex-col justify-center'>
+              {/* GREETING */}
+              <ParallaxFade>
+                <p className='mb-4 text-[12px] font-light tracking-[0.08em] text-black/50 sm:text-sm'>
+                  <ParallaxReveal paragraph="Hello, I'm" />
+                </p>
+              </ParallaxFade>
+
+              {/* NAME */}
+              <div>
+                <h1 className='text-[clamp(4.5rem,10vw,9.5rem)] font-extralight uppercase leading-[0.78] tracking-[-0.09em]'>
+                  <ParallaxReveal paragraph='Dulashi' />
                 </h1>
+
+                <div className='mt-3 overflow-hidden'>
+                  <motion.p
+                    initial={{ opacity: 0, y: 25 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 0.35, ease }}
+                    className='text-[clamp(1.15rem,3vw,2.6rem)] font-extralight uppercase leading-none tracking-[0.06em] text-black/45'
+                  >
+                    Kongahawatta
+                  </motion.p>
+                </div>
               </div>
-            </ParallaxFade>
+
+              {/* IDENTITY */}
+              <ParallaxFade>
+                <div className='mt-8 border-l border-black/20 pl-5'>
+                  <p className='text-[10px] font-medium uppercase tracking-[0.2em]'>
+                    Fashion Educator
+                  </p>
+
+                  <p className='mt-2 text-[10px] font-light uppercase tracking-[0.2em] text-black/50'>
+                    Researcher & Designer
+                  </p>
+                </div>
+              </ParallaxFade>
+
+              {/* DESCRIPTION */}
+              <ParallaxFade>
+                <p className='mt-6 max-w-[390px] text-[12px] font-light leading-[1.9] tracking-[0.015em] text-black/60 sm:text-[13px]'>
+                  Exploring the relationship between creative practice,
+                  knowledge, culture, materials, and contemporary fashion
+                  through education, research, and design.
+                </p>
+              </ParallaxFade>
+            </div>
+
+            {/* LOCATION */}
+            <div className='mt-8'>
+              <p className='text-[9px] uppercase tracking-[0.2em] text-black/40'>
+                Based in
+              </p>
+
+              <p className='mt-1.5 text-[10px] uppercase tracking-[0.15em]'>
+                Sri Lanka
+              </p>
+            </div>
           </div>
 
-          {/* ===================================================== */}
-          {/* DESCRIPTION                                           */}
-          {/* ===================================================== */}
-
-          <ParallaxFade>
-            <div className='mt-8 flex justify-end md:mt-10'>
-              <div className='max-w-[430px] text-right'>
-                <p className='text-[12px] font-light leading-[1.8] tracking-[0.015em] text-black/90 sm:text-[13px] md:text-[14px]'>
-                  A fashion educator, researcher, and designer exploring the
-                  relationship between creative practice, knowledge, culture,
-                  materials, and contemporary fashion.
-                </p>
-              </div>
-            </div>
-          </ParallaxFade>
-
-          {/* ===================================================== */}
-          {/* ROLES                                                 */}
-          {/* ===================================================== */}
-
-          <ParallaxFade>
-            <div className='mt-8 pt-4 md:mt-10'>
-              <div className='flex flex-wrap justify-end gap-x-6 gap-y-3'>
-                {/* Lecturer */}
-                <div className='flex items-center gap-2'>
-                  <BookOpen
-                    size={13}
-                    strokeWidth={1.4}
-                    className='text-black'
-                  />
-
-                  <span className='text-[9px] font-medium uppercase tracking-[0.25em] text-black sm:text-[10px]'>
-                    Lecturer
-                  </span>
-                </div>
-
-                {/* Researcher */}
-                <div className='flex items-center gap-2'>
-                  <Search size={13} strokeWidth={1.4} className='text-black' />
-
-                  <span className='text-[9px] font-medium uppercase tracking-[0.25em] text-black sm:text-[10px]'>
-                    Researcher
-                  </span>
-                </div>
-
-                {/* Designer */}
-                <div className='flex items-center gap-2'>
-                  <PencilRuler
-                    size={13}
-                    strokeWidth={1.4}
-                    className='text-black'
-                  />
-
-                  <span className='text-[9px] font-medium uppercase tracking-[0.25em] text-black sm:text-[10px]'>
-                    Designer
-                  </span>
-                </div>
-              </div>
-            </div>
-          </ParallaxFade>
+          {/* RIGHT IMAGE */}
+          <div className='relative'>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.97, y: 25 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 1.2, delay: 0.2, ease }}
+              className='relative h-[380px] w-full overflow-hidden bg-[#eeede9] sm:h-[460px] md:h-[540px] lg:h-[580px]'
+            >
+              <Image
+                src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787821876/pexels-ketut-subiyanto-4965010.jpg'
+                alt='Fashion design and creative practice'
+                fill
+                priority
+                sizes='(max-width: 768px) 100vw, 55vw'
+                className='duration-[1800ms] object-cover object-center transition-transform hover:scale-[1.035]'
+              />
+            </motion.div>
+          </div>
         </div>
-      </div>
-
-      {/* Bottom Left */}
-      <ParallaxFade>
-        <div className='absolute bottom-8 left-8 z-20 md:bottom-10 md:left-12 lg:left-16' />
-      </ParallaxFade>
-    </motion.header>
+      </section>
+    </header>
   );
 }
