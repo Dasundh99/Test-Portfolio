@@ -38,11 +38,11 @@ export default function Contact() {
   return (
     <Transition>
       <main className='min-h-screen bg-background text-foreground'>
-        <section className='mx-auto w-full max-w-[1400px] px-6 py-8 md:p-10 lg:px-16'>
+        <section className='container mx-auto w-full'>
           {/* =====================================================
               HEADER
           ===================================================== */}
-          <div className='pb-8 md:pb-10'>
+          <div className='section-spacing'>
             {/* TOP ROW */}
             <ParallaxFade>
               <div className='mb-6 flex items-center justify-between'>
@@ -170,7 +170,7 @@ export default function Contact() {
           {/* =====================================================
               MAIN CONTACT AREA
           ===================================================== */}
-          <div className='grid grid-cols-1 gap-10 py-8 md:grid-cols-12 md:gap-10 md:py-10'>
+          <div className='section-spacing grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-10'>
             {/* INTRODUCTION */}
             <div className='md:col-span-4'>
               <ParallaxFade>
@@ -341,7 +341,7 @@ export default function Contact() {
           {/* =====================================================
               AVAILABILITY
           ===================================================== */}
-          <div className='py-8 md:py-10'>
+          <div className='section-spacing'>
             <div className='grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10'>
               {/* LEFT */}
               <div className='md:col-span-4'>
@@ -393,7 +393,7 @@ export default function Contact() {
           {/* =====================================================
               CTA
           ===================================================== */}
-          <div className='pt-8 md:pt-10'>
+          <div className='section-spacing'>
             <a href='mailto:your-email@example.com' className='group block'>
               <div className='flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between'>
                 {/* CTA TITLE */}
@@ -407,11 +407,9 @@ export default function Contact() {
                   <div className='mt-3 overflow-visible py-1'>
                     <h2
                       className='
+                        section-heading
                         overflow-visible
-                        text-[clamp(2.5rem,6vw,6rem)]
-                        font-medium
-                        leading-[0.92]
-                        tracking-[-0.06em]
+                        py-1
                       '
                     >
                       <ParallaxReveal paragraph='Have an idea?' />

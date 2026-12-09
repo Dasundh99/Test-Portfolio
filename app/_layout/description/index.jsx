@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Balancer from 'react-wrap-balancer';
 
@@ -9,10 +9,10 @@ import { ParallaxFade, ParallaxReveal } from '@/components';
 
 export function Description() {
   return (
-    <article className='container relative py-16 md:py-20 lg:py-24'>
+    <article className='section-spacing container relative py-10'>
       <div className='grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:items-center lg:gap-16'>
         {/* LEFT — IMAGE */}
-        <div className='w-full'>
+        <div className='order-2 w-full lg:order-1'>
           <ParallaxFade>
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
@@ -59,7 +59,7 @@ export function Description() {
         </div>
 
         {/* RIGHT — CONTENT */}
-        <div className='flex flex-col lg:py-8'>
+        <div className='order-1 flex flex-col lg:order-2 lg:py-8'>
           {/* SECTION LABEL */}
           <ParallaxFade>
             <p className='mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-black/40'>
@@ -71,13 +71,10 @@ export function Description() {
           <ParallaxFade>
             <h2
               className='
+                section-heading
                 max-w-2xl
                 overflow-visible
                 py-[0.08em]
-                text-[clamp(2.75rem,4.5vw,4rem)]
-                leading-[0.98]
-                tracking-[-0.03em]
-                text-black
               '
             >
               <ParallaxReveal paragraph='Fashion, culture & craft' />
@@ -91,7 +88,7 @@ export function Description() {
               className='
                 mt-7
                 max-w-xl
-                text-[15px]
+                text-base
                 font-normal
                 leading-[1.75]
                 text-black/70
@@ -141,6 +138,7 @@ export function Description() {
               <Link
                 href='/about'
                 className='
+                  professional-button
                   group
                   inline-flex
                   items-center

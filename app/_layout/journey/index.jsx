@@ -92,20 +92,19 @@ export function Journey() {
       ===================================================== */}
       <section
         ref={containerRef}
-        className='relative z-10 overflow-hidden bg-neutral-200 px-3 text-black'
+        className='relative z-10 overflow-hidden bg-white text-black'
       >
-        <div className='bg-neutral-200'>
+        <div className='bg-white'>
           {/* =====================================================
               HEADER
           ===================================================== */}
           <div
             className='
-              relative mx-auto grid max-w-[1600px]
-              grid-cols-1 items-center gap-8
-              px-6 py-10
-              sm:px-10
-              md:grid-cols-2 md:gap-10 md:px-14 md:py-12
-              lg:gap-16 lg:px-20 lg:py-14
+              section-spacing container relative
+              grid grid-cols-1 items-center
+              gap-8
+              md:grid-cols-2 md:gap-10
+              lg:gap-16
             '
           >
             <div
@@ -137,12 +136,9 @@ export function Journey() {
               <ParallaxFade>
                 <h2
                   className='
+                    section-heading
                     max-w-3xl overflow-visible
                     py-[0.08em]
-                    text-[clamp(3rem,5vw,4rem)]
-                    uppercase leading-none
-                    tracking-[-0.04em]
-                    text-black
                   '
                 >
                   <ParallaxReveal paragraph='Where My Journey Began.' />
@@ -217,41 +213,11 @@ export function Journey() {
           {/* =====================================================
               EDUCATION SECTION
           ===================================================== */}
-          <div
-            className='
-              relative bg-neutral-200
-              px-6 py-7
-              sm:px-10
-              md:px-14 md:py-8
-              lg:px-20 lg:py-9
-            '
-          >
-            <div className='mx-auto max-w-[1600px]'>
+          <div className='relative bg-neutral-200 py-8 md:py-10 lg:py-12'>
+            <div className='container'>
               {/* SECTION HEADING */}
               <ParallaxFade>
-                <div className='mb-5 flex items-end justify-between'>
-                  <h3
-                    className='
-                      overflow-visible py-[0.04em]
-                      text-[clamp(1.75rem,3vw,2rem)]
-                      leading-[1.15]
-                      tracking-[-0.03em]
-                      text-black
-                    '
-                  >
-                    <ParallaxReveal paragraph='Learning never stops.' />
-                  </h3>
-
-                  <span
-                    className='
-                      hidden text-[9px]
-                      uppercase tracking-[0.2em]
-                      text-black/30 md:block
-                    '
-                  >
-                    Education / 01—03
-                  </span>
-                </div>
+                <div className='mb-5 flex items-end justify-between'></div>
               </ParallaxFade>
 
               {/* =================================================
@@ -447,7 +413,7 @@ export function Journey() {
           </div>
 
           {/* BOTTOM SPACE */}
-          <div className='h-[25px] w-screen bg-neutral-200' />
+          <div className='h-[25px] w-full bg-neutral-200' />
         </div>
       </section>
 

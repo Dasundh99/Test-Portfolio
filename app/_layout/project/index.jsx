@@ -32,7 +32,7 @@ export function Project() {
   return (
     <section
       ref={containerRef}
-      className='relative z-10 mt-10 overflow-hidden md:mt-14 lg:mt-16'
+      className='section-spacing relative z-10 overflow-hidden'
     >
       <div className='grid items-center'>
         {/* PROJECT SLIDERS */}

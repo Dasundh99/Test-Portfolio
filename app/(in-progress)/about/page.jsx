@@ -44,11 +44,11 @@ export default function AboutContent() {
   return (
     <Transition>
       <main className='min-h-screen bg-background text-foreground'>
-        <section className='mx-auto w-full max-w-[1400px] px-6 py-8 md:p-10 lg:px-16'>
+        <section className='container mx-auto w-full'>
           {/* =====================================================
               INTRO
           ===================================================== */}
-          <div className='pb-8 md:pb-10'>
+          <div className='section-spacing'>
             {/* TOP ROW */}
             <ParallaxFade>
               <div className='mb-6 flex items-center justify-between'>
@@ -128,7 +128,7 @@ export default function AboutContent() {
           {/* =====================================================
               ABOUT CONTENT
           ===================================================== */}
-          <div className='grid grid-cols-1 gap-8 py-8 md:grid-cols-12 md:gap-10 md:py-10'>
+          <div className='section-spacing grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10'>
             {/* IMAGE */}
             <motion.div
               initial={{
@@ -222,7 +222,7 @@ export default function AboutContent() {
           {/* =====================================================
               APPROACH
           ===================================================== */}
-          <div className='py-8 md:py-10'>
+          <div className='section-spacing'>
             <div className='grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-10'>
               {/* IMAGE */}
               <motion.div
@@ -344,7 +344,7 @@ export default function AboutContent() {
               CLOSING STATEMENT
           ===================================================== */}
           <ParallaxFade>
-            <div className='pt-8 md:pt-10'>
+            <div className='section-spacing'>
               <p
                 className='
                   max-w-3xl

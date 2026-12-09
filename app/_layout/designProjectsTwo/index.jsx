@@ -85,7 +85,7 @@ const gridClasses = [
 
 export function DesignProjectsTwo() {
   return (
-    <article className='relative bg-neutral-200 py-12 text-black md:py-16 lg:py-20'>
+    <article className='section-spacing relative bg-neutral-200 text-black'>
       <div className='container relative'>
         {/* =====================================================
             PAGE TITLE

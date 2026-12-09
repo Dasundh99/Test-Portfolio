@@ -19,7 +19,7 @@ export function Contact() {
       className='relative max-h-screen bg-foreground text-background'
       style={{ y: transformY }}
     >
-      <div style={{ paddingBlock: 'clamp(5em, 5vh, 5em)' }}>
+      <div>
         <UserDetails transformX={transformX} />
       </div>
     </motion.footer>

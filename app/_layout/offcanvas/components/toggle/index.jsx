@@ -1,11 +1,8 @@
 'use client';
 
-import { useRef } from 'react';
-
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 
 import { MagneticButton } from '@/components';
-import { useOffcanvasToggle } from '@/hooks';
 import { cn } from '@/utils';
 
 import classes from './index.module.css';
@@ -16,35 +13,45 @@ import classes from './index.module.css';
  * @param {import('react').Dispatch<SetStateAction<boolean>>} props.handleOpen
  */
 export function OffcanvasToggle({ isOpen, handleOpen }) {
-  /** @type {import('react').MutableRefObject<HTMLDivElement>} */
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useOffcanvasToggle({
-    element: containerRef,
-    callback: latest => latest <= 1 && handleOpen(false),
-  });
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      const visible = window.scrollY > 24;
+
+      setIsVisible(visible);
+
+      if (!visible) {
+        handleOpen(false);
+      }
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateVisibility);
+    };
+  }, [handleOpen]);
+
+  if (!isVisible && !isOpen) {
+    return null;
+  }
 
   return (
-    <motion.div
-      ref={containerRef}
-      className={classes.wrapper}
-      initial={false}
-      transition={{
-        duration: 1,
-        ease: [0.76, 0, 0.24, 1],
-      }}
-      style={{ scale: scrollYProgress }}
-    >
+    <div className={classes.wrapper}>
       <MagneticButton
-        size='md'
+        size='default'
         variant='ghost'
-        className='border border-solid border-muted-foreground'
+        className='size-11 min-h-11 border border-white/20 bg-foreground p-0 text-white before:bg-transparent after:bg-transparent hover:border-white/40'
         onClick={() => handleOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
       >
         <span
           className={cn([classes.burger], [isOpen && classes.burgerActive])}
         />
-        <span className='sr-only focus:not-sr-only'>Offcanvas Toggle</span>
       </MagneticButton>
-    </motion.div>
+    </div>
   );
 }

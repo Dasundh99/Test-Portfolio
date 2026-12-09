@@ -39,8 +39,13 @@ export const theme = {
     md: 'calc(var(--radius) - 2px)',
     sm: 'calc(var(--radius) - 4px)',
   },
+  boxShadow: {
+    soft: '0 1px 2px rgb(23 23 23 / 4%), 0 12px 32px rgb(23 23 23 / 6%)',
+    medium: '0 8px 24px rgb(23 23 23 / 10%), 0 2px 8px rgb(23 23 23 / 6%)',
+    strong: '0 24px 64px rgb(23 23 23 / 16%)',
+  },
   fontFamily: {
-    neue_montreal: ['var(--font-neue-montreal)'],
+    inter: ['var(--font-inter)', 'sans-serif'],
   },
   transitionDuration: {
     1500: '1500ms',
@@ -57,7 +62,7 @@ export const theme = {
     md: '768px',
     lg: '1024px',
     xl: '1280px',
-    container: '1400px',
+    container: '1800px',
     '2xl': '1536px',
   },
 };

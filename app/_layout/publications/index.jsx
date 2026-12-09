@@ -34,9 +34,9 @@ const publications = [
 
 export function Publications() {
   return (
-    <article className='container relative py-8 sm:py-10 md:py-14 lg:py-20'>
+    <article className='section-spacing container relative'>
       {/* INTRO */}
-      <div className='mb-9 grid grid-cols-1 gap-5 sm:mb-11 sm:gap-7 lg:mb-16 lg:grid-cols-[38%_62%] lg:gap-16'>
+      <div className='mb-9 grid grid-cols-1 gap-5 sm:mb-11 sm:gap-7 lg:mb-16 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:gap-16'>
         <div>
           <ParallaxFade>
             <span className='block text-[9px] uppercase tracking-[0.2em] text-black/40 sm:text-[10px]'>
@@ -47,7 +47,7 @@ export function Publications() {
 
         <div>
           <ParallaxFade>
-            <h2 className='max-w-4xl overflow-visible py-1 text-[clamp(2.6rem,11vw,5rem)] uppercase leading-[0.88] tracking-[-0.055em] text-black sm:py-2'>
+            <h2 className='section-heading max-w-4xl overflow-visible py-1 sm:py-2'>
               <ParallaxReveal paragraph='Publications' />
             </h2>
           </ParallaxFade>

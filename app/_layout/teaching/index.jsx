@@ -78,7 +78,7 @@ const galleryItems = [
 
 export function Teaching() {
   return (
-    <article className='relative bg-neutral-200 py-10 text-black md:py-12 lg:py-16'>
+    <article className='section-spacing relative bg-neutral-200 text-black'>
       <div className='container relative'>
         <div className='grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[30%_70%] lg:gap-0'>
           {/* =====================================================
@@ -89,14 +89,10 @@ export function Teaching() {
             <ParallaxFade>
               <h2
                 className='
+                  section-heading
                   max-w-3xl
                   overflow-visible
                   py-2
-                  text-[clamp(3rem,5vw,4rem)]
-                  uppercase
-                  leading-[0.94]
-                  tracking-[-0.04em]
-                  text-black
                 '
               >
                 <ParallaxReveal paragraph='Teaching Is Where I Grow Alongside Others' />

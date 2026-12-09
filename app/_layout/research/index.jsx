@@ -46,9 +46,9 @@ const researchItems = [
 
 export function Research() {
   return (
-    <article className='lg:py-13 relative w-full overflow-visible bg-neutral-200 py-9 text-black md:py-11'>
+    <article className='section-spacing relative w-full overflow-visible bg-neutral-200 text-black'>
       <div className='container overflow-visible'>
-        <div className='grid grid-cols-1 overflow-visible lg:grid-cols-[27%_73%]'>
+        <div className='grid grid-cols-1 overflow-visible lg:grid-cols-[minmax(0,0.35fr)_minmax(0,0.65fr)]'>
           {/* LEFT */}
           <div className='lg:pr-12'>
             <div className='lg:sticky lg:top-24'>
@@ -70,14 +70,10 @@ export function Research() {
               <ParallaxFade>
                 <h2
                   className='
+                    section-heading
                     max-w-3xl
                     overflow-visible
                     py-[0.04em]
-                    text-[clamp(3rem,5vw,4rem)]
-                    uppercase
-                    leading-none
-                    tracking-[-0.04em]
-                    text-black
                   '
                 >
                   <ParallaxReveal paragraph='Research' />

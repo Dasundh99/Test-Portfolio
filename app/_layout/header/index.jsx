@@ -2,78 +2,79 @@
 
 import { motion } from 'framer-motion';
 import { Mail } from 'lucide-react';
-import { Manrope } from 'next/font/google';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['200', '300', '400', '500'],
-});
-
-const ease = [0.22, 1, 0.36, 1];
+const ease = [0.22, 1, 0.36, 0.6];
 
 export function Header() {
   return (
-    <header
-      className={`${manrope.className} overflow-hidden bg-white text-[#171717]`}
-    >
+    <header className='overflow-hidden bg-white text-[#171717]'>
       {/* NAVIGATION */}
-      <nav className='relative z-30 flex items-center justify-between px-6 py-5 sm:px-10 lg:px-16'>
+      <nav className='container relative z-30 flex items-center justify-between py-6'>
         {/* BRAND */}
-        <a
+        <Link
           href='/'
-          className='text-[10px] font-medium uppercase tracking-[0.2em] transition-opacity duration-300 hover:opacity-50'
+          className='whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] transition-opacity duration-300 hover:opacity-60 sm:text-xs sm:tracking-[0.16em]'
         >
-          DULASHI KONGAHAWATTA
-        </a>
+          <span className='sm:hidden'>DULASHI</span>
+          <span className='hidden sm:inline'>DULASHI KONGAHAWATTA</span>
+        </Link>
 
         {/* NAV LINKS */}
-        <div className='flex items-center gap-7 sm:gap-10'>
+        <div className='flex shrink-0 items-center gap-3 sm:gap-10'>
           {/* ABOUT */}
-          <a
+          <Link
             href='/about'
-            className='group relative h-4 overflow-hidden text-[10px] uppercase tracking-[0.18em] text-black/60 transition-colors duration-300 hover:text-black'
+            aria-label='About'
+            className='group relative inline-flex min-h-11 items-center text-xs uppercase tracking-[0.14em] text-black/60 transition-colors duration-300 hover:text-black'
           >
-            <span className='ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col transition-transform duration-500 group-hover:-translate-y-4'>
-              <span className='h-4'>About</span>
-              <span className='h-4'>About</span>
+            <span className='h-5 overflow-hidden'>
+              <span className='ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col transition-transform duration-500 group-hover:-translate-y-5'>
+                <span className='h-5'>About</span>
+                <span className='h-5'>About</span>
+              </span>
             </span>
-          </a>
+          </Link>
 
           {/* CONTACT */}
-          <a
+          <Link
             href='/contact'
-            className='group flex items-center gap-3 rounded-full bg-[#f3f3f1] py-2 pl-4 pr-2 transition-all duration-500 hover:bg-black'
+            aria-label='Contact'
+            className='professional-button group flex size-11 min-h-11 items-center justify-center gap-2 border-0 bg-[#f3f3f1] p-2 hover:border-0 sm:w-auto sm:justify-start sm:px-3'
           >
-            <span className='text-[10px] uppercase tracking-[0.18em] text-black transition-colors duration-300 group-hover:text-white'>
+            <span className='hidden whitespace-nowrap text-xs uppercase tracking-[0.14em] text-black transition-colors duration-300 group-hover:text-white sm:inline'>
               Contact
             </span>
 
-            <span className='flex size-7 items-center justify-center rounded-full bg-white transition-transform duration-500 group-hover:rotate-45'>
+            <span
+              aria-hidden='true'
+              className='flex size-7 items-center justify-center rounded-full bg-white transition-transform duration-500 group-hover:rotate-45'
+            >
               <Mail size={14} strokeWidth={1.5} className='text-black' />
             </span>
-          </a>
+          </Link>
         </div>
       </nav>
 
       {/* HERO */}
-      <section className='relative mx-auto max-w-[1800px] px-6 pb-8 pt-4 sm:px-10 lg:px-16 lg:pb-10 lg:pt-5'>
-        <div className='grid grid-cols-1 gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
+      <section className='section-spacing container relative py-10'>
+        <div className='grid grid-cols-1 gap-7 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
           {/* LEFT CONTENT */}
           <div className='flex flex-col justify-center'>
             <div className='flex flex-col justify-center'>
               {/* GREETING */}
               <ParallaxFade>
-                <p className='mb-4 text-[12px] font-light tracking-[0.08em] text-black/50 sm:text-sm'>
+                <p className='mb-3 text-sm font-medium tracking-[0.06em] text-black/55'>
                   <ParallaxReveal paragraph="Hello, I'm" />
                 </p>
               </ParallaxFade>
 
               {/* NAME */}
               <div>
-                <h1 className='text-[clamp(4.5rem,10vw,9.5rem)] font-extralight uppercase leading-[0.78] tracking-[-0.09em]'>
+                <h1 className='text-[clamp(3rem,16vw,4.25rem)] font-semibold uppercase leading-[0.82] -tracking-wide md:text-[clamp(4.25rem,8.5vw,8.5rem)]'>
                   <ParallaxReveal paragraph='Dulashi' />
                 </h1>
 
@@ -82,7 +83,7 @@ export function Header() {
                     initial={{ opacity: 0, y: 25 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.35, ease }}
-                    className='text-[clamp(1.15rem,3vw,2.6rem)] font-extralight uppercase leading-none tracking-[0.06em] text-black/45'
+                    className='text-[clamp(1.15rem,2.5vw,2.25rem)] font-medium uppercase leading-none tracking-[0.04em] text-black/50'
                   >
                     Kongahawatta
                   </motion.p>
@@ -91,12 +92,12 @@ export function Header() {
 
               {/* IDENTITY */}
               <ParallaxFade>
-                <div className='mt-8 border-l border-black/20 pl-5'>
-                  <p className='text-[10px] font-medium uppercase tracking-[0.2em]'>
+                <div className='mt-7 border-l border-black/20 pl-5'>
+                  <p className='text-xs font-semibold uppercase tracking-[0.16em]'>
                     Fashion Educator
                   </p>
 
-                  <p className='mt-2 text-[10px] font-light uppercase tracking-[0.2em] text-black/50'>
+                  <p className='mt-2 text-xs font-normal uppercase tracking-[0.16em] text-black/55'>
                     Researcher & Designer
                   </p>
                 </div>
@@ -104,7 +105,7 @@ export function Header() {
 
               {/* DESCRIPTION */}
               <ParallaxFade>
-                <p className='mt-6 max-w-[390px] text-[12px] font-light leading-[1.9] tracking-[0.015em] text-black/60 sm:text-[13px]'>
+                <p className='mt-5 max-w-[430px] text-base font-normal leading-[1.75] text-black/65'>
                   Exploring the relationship between creative practice,
                   knowledge, culture, materials, and contemporary fashion
                   through education, research, and design.
@@ -113,12 +114,12 @@ export function Header() {
             </div>
 
             {/* LOCATION */}
-            <div className='mt-8'>
-              <p className='text-[9px] uppercase tracking-[0.2em] text-black/40'>
+            <div className='mt-6'>
+              <p className='text-[11px] font-medium uppercase tracking-[0.16em] text-black/45'>
                 Based in
               </p>
 
-              <p className='mt-1.5 text-[10px] uppercase tracking-[0.15em]'>
+              <p className='mt-1.5 text-xs uppercase tracking-[0.12em]'>
                 Sri Lanka
               </p>
             </div>
@@ -130,7 +131,7 @@ export function Header() {
               initial={{ opacity: 0, scale: 0.97, y: 25 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 0.2, ease }}
-              className='relative h-[380px] w-full overflow-hidden bg-[#eeede9] sm:h-[460px] md:h-[540px] lg:h-[580px]'
+              className='relative h-[380px] w-full overflow-hidden rounded-2xl bg-[#eeede9] shadow-sm sm:h-[460px] md:h-[540px] lg:h-[580px]'
             >
               <Image
                 src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787821876/pexels-ketut-subiyanto-4965010.jpg'

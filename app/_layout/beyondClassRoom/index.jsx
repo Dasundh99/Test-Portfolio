@@ -46,7 +46,7 @@ const galleryItems = [
 
 export function BeyondClassRoom() {
   return (
-    <article className='container relative py-12 md:py-16 lg:py-20'>
+    <article className='section-spacing container relative'>
       <div className='grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3'>
         {/* CELL 01 — IMAGE */}
         <GalleryImage item={galleryItems[0]} index={0} />
@@ -86,14 +86,10 @@ export function BeyondClassRoom() {
           <ParallaxFade>
             <h2
               className='
+                section-heading
                 max-w-3xl
                 overflow-visible
                 py-2
-                text-[clamp(3rem,5vw,4rem)]
-                uppercase
-                leading-[0.94]
-                tracking-[-0.04em]
-                text-black
               '
             >
               <ParallaxReveal paragraph='Learning Beyond the Classroom' />

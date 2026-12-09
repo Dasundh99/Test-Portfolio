@@ -10,8 +10,8 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
  */
 export function UserDetails({ transformX }) {
   return (
-    <footer className='w-full px-6 pb-20 pt-0 md:px-10 md:pb-16 md:pt-0 lg:px-16'>
-      <div className='mx-auto w-full max-w-7xl'>
+    <footer className='section-spacing w-full px-6 py-10 md:px-10 lg:px-16'>
+      <div className='mx-auto w-full max-w-[1800px]'>
         {/* Main Footer */}
         <div className='grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:gap-10'>
           {/* Left */}
@@ -40,7 +40,7 @@ export function UserDetails({ transformX }) {
             </div>
 
             {/* Heading */}
-            <h2 className='max-w-4xl text-[clamp(3.4rem,8vw,8rem)] font-medium leading-[0.86] tracking-[-0.065em] text-black dark:text-white'>
+            <h2 className='section-heading max-w-4xl text-black dark:text-white'>
               Let&apos;s work
               <br />
               <span className='ml-[7vw]'>together.</span>

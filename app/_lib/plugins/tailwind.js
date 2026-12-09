@@ -34,9 +34,9 @@ export const tailwindPlugin = plugin(
     theme: {
       container: {
         center: true,
-        padding: '2rem',
+        padding: 'var(--page-gutter)',
         screens: {
-          '2xl': '1400px',
+          '2xl': '1800px',
         },
       },
       extend: {
@@ -80,6 +80,12 @@ export const tailwindPlugin = plugin(
           md: 'calc(var(--radius) - 2px)',
           sm: 'calc(var(--radius) - 4px)',
         },
+        boxShadow: {
+          soft: '0 1px 2px rgb(23 23 23 / 4%), 0 12px 32px rgb(23 23 23 / 6%)',
+          medium:
+            '0 8px 24px rgb(23 23 23 / 10%), 0 2px 8px rgb(23 23 23 / 6%)',
+          strong: '0 24px 64px rgb(23 23 23 / 16%)',
+        },
         keyframes: {
           'accordion-down': {
             from: { height: 0 },
@@ -95,7 +101,7 @@ export const tailwindPlugin = plugin(
           'accordion-up': 'accordion-up 0.2s ease-out',
         },
         fontFamily: {
-          neue_montreal: ['var(--font-neue-montreal)'],
+          inter: ['var(--font-inter)', 'sans-serif'],
         },
         transitionDuration: {
           1500: '1500ms',

@@ -1,1 +1,1 @@
-export * from './neue-montreal';
+export * from './inter';

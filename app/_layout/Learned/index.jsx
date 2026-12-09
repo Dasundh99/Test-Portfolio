@@ -58,8 +58,8 @@ const journey = [
 
 export function Learned() {
   return (
-    <article className='relative overflow-hidden bg-white py-16 text-black md:py-24'>
-      <div className='container relative z-10 mx-auto px-4 sm:px-6 lg:px-8'>
+    <article className='section-spacing relative w-full overflow-hidden bg-white text-black'>
+      <div className='container relative z-10 mx-auto w-full'>
         {/* HEADER */}
         <header className='mb-16 md:mb-24'>
           <ParallaxFade>
@@ -69,8 +69,10 @@ export function Learned() {
           </ParallaxFade>
 
           <ParallaxFade>
-            <h2 className='max-w-4xl overflow-visible py-1 text-[clamp(2.5rem,5vw,4.2rem)] font-light uppercase leading-[0.92] tracking-tight text-black'>
-              <ParallaxReveal paragraph={phrase} />
+            <h2 className='section-heading max-w-none overflow-visible py-1 [overflow-wrap:normal] [word-break:normal]'>
+              <span className='inline-block'>
+                <ParallaxReveal paragraph={phrase} />
+              </span>
             </h2>
           </ParallaxFade>
         </header>
@@ -80,13 +82,10 @@ export function Learned() {
           <div className='relative mx-auto h-[460px] w-full'>
             {/* PATH CONTAINER */}
             <div className='absolute inset-x-0 top-1/2 z-0 h-[40px] -translate-y-1/2'>
-              {/* Subtle path body backdrop */}
               <div className='absolute inset-0 rounded-full bg-black/[0.02]' />
 
-              {/* Path outline border */}
               <div className='absolute inset-0 rounded-full border border-black/[0.08]' />
 
-              {/* Center route dashed line */}
               <div className='absolute inset-x-0 top-1/2 border-t border-dashed border-black/[0.2]' />
 
               {/* TRAVELLING FIGURE */}
@@ -139,6 +138,7 @@ export function Learned() {
                       }}
                       className='absolute left-1/2 top-0 h-2.5 w-px origin-top bg-black/90'
                     />
+
                     <motion.span
                       animate={{
                         rotate: [25, -25, 25],
@@ -214,7 +214,7 @@ export function Learned() {
                       </ParallaxFade>
 
                       <ParallaxFade>
-                        <h3 className='overflow-visible py-[0.05em] text-[13px] font-medium leading-[1.2] tracking-[-0.015em] text-black xl:text-sm'>
+                        <h3 className='overflow-visible py-[0.05em] text-[13px] font-medium leading-[1.2] tracking-[-0.015em] text-black [overflow-wrap:normal] [word-break:normal] xl:text-sm'>
                           <ParallaxReveal paragraph={item.title} />
                         </h3>
                       </ParallaxFade>
@@ -268,7 +268,9 @@ export function Learned() {
             }}
           >
             <div className='absolute inset-0 rounded-full bg-black/[0.02]' />
+
             <div className='absolute inset-0 rounded-full border border-black/[0.08]' />
+
             <div className='absolute left-1/2 top-0 h-full -translate-x-1/2 border-l border-dashed border-black/[0.2]' />
           </div>
 
@@ -332,7 +334,7 @@ export function Learned() {
                     </ParallaxFade>
 
                     <ParallaxFade>
-                      <h3 className='text-[15px] font-medium leading-[1.2] tracking-[-0.015em] text-black'>
+                      <h3 className='text-[15px] font-medium leading-[1.2] tracking-[-0.015em] text-black [overflow-wrap:normal] [word-break:normal]'>
                         <ParallaxReveal paragraph={item.title} />
                       </h3>
                     </ParallaxFade>

@@ -75,7 +75,7 @@ const gridClasses = [
 
 export function DesignProjects() {
   return (
-    <article className='relative overflow-hidden bg-neutral-200 py-16 text-black md:py-20 lg:py-20'>
+    <article className='section-spacing relative overflow-hidden bg-neutral-200 text-black'>
       <div className='container relative'>
         <div className='grid grid-cols-1 gap-14 lg:grid-cols-[1.55fr_1fr] lg:gap-16 xl:gap-20'>
           {/* =====================================================
@@ -94,14 +94,10 @@ export function DesignProjects() {
                   {/* MAIN TITLE */}
                   <h2
                     className='
+                      section-heading
                       max-w-3xl
                       overflow-visible
                       py-2
-                      text-[clamp(3rem,5vw,4rem)]
-                      uppercase
-                      leading-[0.94]
-                      tracking-[-0.04em]
-                      text-black
                     '
                   >
                     <ParallaxReveal paragraph='Design Projects' />
