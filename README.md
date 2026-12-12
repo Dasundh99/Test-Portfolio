@@ -67,7 +67,7 @@ You can visit and explore portfolio in the [Dennis Snellenberg Portfolio](https:
 - Linting with Eslint and Stylelint
 - Format with Prettier
 - Husky and Lint-staged for Pre-committing
-- Pnpm Package Manager
+- npm Package Manager
 
 ## 📃 Pages
 

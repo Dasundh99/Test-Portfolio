@@ -38,12 +38,15 @@ const approachItems = [
 const imageUrl =
   'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580877/tri-vo-ItwNHDcO590-unsplash.jpg';
 
-const titleLines = ['Dulashi', 'Kongahawaththa'];
+const titleLines = ['Dulashi', 'Kongahawatta'];
 
 export default function AboutContent() {
   return (
     <Transition>
-      <main className='min-h-screen bg-background text-foreground'>
+      <main
+        className='min-h-screen bg-background text-foreground'
+        style={{ '--section-space': 'clamp(1.5rem, 3vw, 2.5rem)' }}
+      >
         <section className='container mx-auto w-full'>
           {/* =====================================================
               INTRO
@@ -158,7 +161,7 @@ export default function AboutContent() {
               <div className='mt-4 overflow-hidden rounded-xl'>
                 <Image
                   src={imageUrl}
-                  alt='Dulashi Kongahawaththa - Fashion Design Lecturer'
+                  alt='Dulashi Kongahawatta - Fashion Design Lecturer'
                   width={700}
                   height={900}
                   className='h-auto w-full object-cover grayscale transition-transform duration-700 hover:scale-[1.03]'
@@ -188,7 +191,7 @@ export default function AboutContent() {
               {/* BODY CONTENT */}
               <div className='mt-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base'>
                 {[
-                  'Dulashi Kongahawaththa is a Fashion Design Lecturer with a passion for creative exploration, thoughtful design and the relationship between fashion, culture and contemporary visual expression.',
+                  'Dulashi Kongahawatta is a Fashion Design Lecturer with a passion for creative exploration, thoughtful design and the relationship between fashion, culture and contemporary visual expression.',
                   'Her approach to fashion brings together creative thinking, craftsmanship and an appreciation for detail. Through teaching and design, she encourages experimentation while developing a strong understanding of material, form and construction.',
                   'Her work reflects an interest in creating meaningful fashion experiences that balance creativity with functionality, allowing traditional craftsmanship and contemporary ideas to exist together.',
                 ].map((paragraph, index) => (
@@ -253,7 +256,7 @@ export default function AboutContent() {
                 <div className='mt-4 overflow-hidden rounded-xl'>
                   <Image
                     src={imageUrl}
-                    alt='Dulashi Kongahawaththa - Fashion Design Approach'
+                    alt='Dulashi Kongahawatta - Fashion Design Approach'
                     width={700}
                     height={900}
                     className='h-auto w-full object-cover grayscale transition-transform duration-700 hover:scale-[1.03]'

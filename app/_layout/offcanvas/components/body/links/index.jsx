@@ -71,7 +71,7 @@ export function OffcanvasLinks() {
       <div className='mb-2 flex items-end justify-between pb-3'>
         <div>
           <p className='text-[9px] uppercase tracking-[0.2em] text-white/45'>
-            Dulashi Kongahawaththa
+            Dulashi Kongahawatta
           </p>
           <h5 className='mt-2 text-2xl font-medium tracking-[-0.04em]'>
             Explore

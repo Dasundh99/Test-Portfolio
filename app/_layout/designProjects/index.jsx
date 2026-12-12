@@ -75,7 +75,7 @@ const gridClasses = [
 
 export function DesignProjects() {
   return (
-    <article className='section-spacing relative overflow-hidden bg-neutral-200 text-black'>
+    <article className='section-spacing relative overflow-hidden bg-neutral-50 text-black'>
       <div className='container relative'>
         <div className='grid grid-cols-1 gap-14 lg:grid-cols-[1.55fr_1fr] lg:gap-16 xl:gap-20'>
           {/* =====================================================

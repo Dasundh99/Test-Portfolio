@@ -46,7 +46,7 @@ export function Preloader() {
 
   return (
     <MotionComponent
-      className='fixed z-50 h-screen w-screen cursor-wait bg-foreground'
+      className='viewport-overlay z-50 cursor-wait bg-foreground'
       variants={slideUp}
       initial='initial'
       exit='exit'

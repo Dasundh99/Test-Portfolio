@@ -73,7 +73,7 @@ export function Publications() {
           <img
             src='https://res.cloudinary.com/d2kn5xts/image/upload/v1791125012/gio-gix-GVpYBWGayjw-unsplash_1.jpg'
             alt='Publication research'
-            className='duration-[1200ms] absolute inset-0 size-full object-cover grayscale-[15%] transition-transform ease-out group-hover:scale-[1.025]'
+            className='absolute inset-0 size-full object-cover grayscale-[15%] transition-transform ease-out [transition-duration:1200ms] group-hover:scale-[1.025]'
           />
 
           <div className='absolute inset-0 bg-black/[0.08]' />

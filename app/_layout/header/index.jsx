@@ -32,7 +32,7 @@ export function Header() {
             className='group relative inline-flex min-h-11 items-center text-xs uppercase tracking-[0.14em] text-black/60 transition-colors duration-300 hover:text-black'
           >
             <span className='h-5 overflow-hidden'>
-              <span className='ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col transition-transform duration-500 group-hover:-translate-y-5'>
+              <span className='flex flex-col transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5'>
                 <span className='h-5'>About</span>
                 <span className='h-5'>About</span>
               </span>
@@ -139,7 +139,7 @@ export function Header() {
                 fill
                 priority
                 sizes='(max-width: 768px) 100vw, 55vw'
-                className='duration-[1800ms] object-cover object-center transition-transform hover:scale-[1.035]'
+                className='object-cover object-center transition-transform [transition-duration:1800ms] hover:scale-[1.035]'
               />
             </motion.div>
           </div>

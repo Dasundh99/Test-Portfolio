@@ -28,7 +28,7 @@ export function ProjectSlider({ type, source }) {
       className='relative w-1/4 rounded'
       style={{
         minWidth: '150px',
-        height: '20vw',
+        height: 'clamp(10rem, 24vw, 22rem)',
       }}
     >
       {image}

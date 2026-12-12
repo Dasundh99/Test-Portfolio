@@ -4,11 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 
-/**
- * @param {Object} props
- * @param {import('framer-motion').MotionValue<number>} props.transformX
- */
-export function UserDetails({ transformX }) {
+export function UserDetails() {
   return (
     <footer className='section-spacing w-full px-6 py-10 md:px-10 lg:px-16'>
       <div className='mx-auto w-full max-w-[1800px]'>

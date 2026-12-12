@@ -1,7 +1,7 @@
 /** @type {import('framer-motion').Variants} */
 export const slideLeft = {
   initial: {
-    x: 'calc(100% + 100px)',
+    x: '100%',
   },
   enter: {
     x: '0',
@@ -11,7 +11,7 @@ export const slideLeft = {
     },
   },
   exit: {
-    x: 'calc(100% + 100px)',
+    x: '100%',
     transition: {
       duration: 0.8,
       ease: [0.76, 0, 0.24, 1],

@@ -3,7 +3,7 @@ import { Transition } from '@/layout';
 
 /** @type {import('next').Metadata} */
 export const metadata = {
-  title: 'Work | Dulashi Kongahawaththa',
+  title: 'Work | Dulashi Kongahawatta',
   description:
     'This is a placeholder description for my portfolio. Replace this with your own professional summary.',
 };

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Balancer from 'react-wrap-balancer';
 
@@ -10,7 +11,7 @@ import { ParallaxFade, ParallaxReveal } from '@/components';
 export function Description() {
   return (
     <article className='section-spacing container relative py-10'>
-      <div className='grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:items-center lg:gap-16'>
+      <div className='grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-center lg:gap-8'>
         {/* LEFT — IMAGE */}
         <div className='order-2 w-full lg:order-1'>
           <ParallaxFade>
@@ -29,18 +30,20 @@ export function Description() {
                 aspect-[4/5]
                 max-h-[440px]
                 w-full
-                max-w-[360px]
+                max-w-[420px]
                 overflow-hidden
                 rounded-2xl
                 bg-black/5
                 md:max-h-[500px]
-                md:max-w-[400px]
+                md:max-w-[460px]
                 lg:ml-0
               '
             >
-              <img
+              <Image
                 src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787580877/anthony-tran-3Xkms-gMvZg-unsplash.jpg'
                 alt='Fashion design portrait'
+                fill
+                sizes='(min-width: 1024px) 460px, (min-width: 768px) 50vw, 100vw'
                 className='
                   absolute
                   inset-0

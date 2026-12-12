@@ -78,7 +78,7 @@ const galleryItems = [
 
 export function Teaching() {
   return (
-    <article className='section-spacing relative bg-neutral-200 text-black'>
+    <article className='section-spacing relative bg-neutral-50 text-black'>
       <div className='container relative'>
         <div className='grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[30%_70%] lg:gap-0'>
           {/* =====================================================

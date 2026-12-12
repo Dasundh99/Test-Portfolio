@@ -32,12 +32,15 @@ const contactItems = [
 
 export default function Contact() {
   useEffect(() => {
-    document.title = 'Contact | Dulashi Kongahawaththa';
+    document.title = 'Contact | Dulashi Kongahawatta';
   }, []);
 
   return (
     <Transition>
-      <main className='min-h-screen bg-background text-foreground'>
+      <main
+        className='min-h-screen bg-background text-foreground'
+        style={{ '--section-space': 'clamp(1.5rem, 3vw, 2.5rem)' }}
+      >
         <section className='container mx-auto w-full'>
           {/* =====================================================
               HEADER
@@ -149,21 +152,22 @@ export default function Contact() {
               </div>
 
               {/* HEADER DESCRIPTION */}
-              <ParallaxFade>
-                <p
-                  className='
-                    max-w-xs
-                    text-[13px]
-                    leading-[1.7]
-                    text-muted-foreground
-                    md:pb-1
-                    md:text-right
-                  '
-                >
-                  Conversations, collaborations and creative opportunities in
-                  fashion and design.
-                </p>
-              </ParallaxFade>
+              <div className='max-w-xs md:ml-auto'>
+                <ParallaxFade>
+                  <p
+                    className='
+                      text-[13px]
+                      leading-[1.7]
+                      text-muted-foreground
+                      md:pb-1
+                      md:text-right
+                    '
+                  >
+                    Conversations, collaborations and creative opportunities in
+                    fashion and design.
+                  </p>
+                </ParallaxFade>
+              </div>
             </div>
           </div>
 
@@ -394,66 +398,81 @@ export default function Contact() {
               CTA
           ===================================================== */}
           <div className='section-spacing'>
-            <a href='mailto:your-email@example.com' className='group block'>
-              <div className='flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between'>
-                {/* CTA TITLE */}
-                <div>
-                  <ParallaxFade>
-                    <span className='text-[10px] uppercase tracking-[0.2em] text-muted-foreground'>
-                      Start a conversation
-                    </span>
-                  </ParallaxFade>
-
-                  <div className='mt-3 overflow-visible py-1'>
-                    <h2
-                      className='
-                        section-heading
-                        overflow-visible
-                        py-1
-                      '
-                    >
-                      <ParallaxReveal paragraph='Have an idea?' />
-                    </h2>
-                  </div>
-                </div>
-
-                {/* SEND EMAIL */}
+            <div className='flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8'>
+              {/* CTA TITLE */}
+              <div>
                 <ParallaxFade>
-                  <div
+                  <span className='text-[10px] uppercase tracking-[0.2em] text-muted-foreground'>
+                    Start a conversation
+                  </span>
+                </ParallaxFade>
+
+                <div className='mt-3 overflow-visible py-1'>
+                  <h2
                     className='
-                      inline-flex
-                      items-center
-                      gap-3
-                      rounded-full
-                      border
-                      border-border/60
-                      px-4
-                      py-2.5
-                      text-[10px]
-                      uppercase
-                      tracking-[0.18em]
-                      transition-all
-                      duration-300
-                      group-hover:bg-foreground
-                      group-hover:text-background
+                      section-heading
+                      overflow-visible
+                      py-1
                     '
                   >
-                    <span>Send an email</span>
-
-                    <ArrowUpRight
-                      size={13}
-                      strokeWidth={1.5}
-                      className='
-                        transition-transform
-                        duration-300
-                        group-hover:-translate-y-1
-                        group-hover:translate-x-1
-                      '
-                    />
-                  </div>
-                </ParallaxFade>
+                    <ParallaxReveal paragraph='Have an idea?' />
+                  </h2>
+                </div>
               </div>
-            </a>
+
+              <ParallaxFade>
+                <a
+                  href='mailto:your-email@example.com'
+                  className='
+                    group
+                    inline-flex
+                    min-h-14
+                    w-full
+                    items-center
+                    justify-between
+                    gap-8
+                    rounded-sm
+                    bg-foreground
+                    px-5
+                    py-3
+                    text-[11px]
+                    font-medium
+                    uppercase
+                    tracking-[0.16em]
+                    text-background
+                    transition-colors
+                    duration-300
+                    hover:bg-neutral-800
+                    focus-visible:outline
+                    focus-visible:outline-2
+                    focus-visible:outline-offset-4
+                    focus-visible:outline-foreground
+                    sm:w-auto
+                  '
+                >
+                  <span>Send an email</span>
+
+                  <span
+                    aria-hidden='true'
+                    className='
+                      flex
+                      size-8
+                      shrink-0
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-background
+                      text-foreground
+                      transition-transform
+                      duration-300
+                      group-hover:translate-x-1
+                    '
+                  >
+                    <ArrowUpRight size={15} strokeWidth={1.5} />
+                  </span>
+                </a>
+              </ParallaxFade>
+            </div>
           </div>
         </section>
       </main>

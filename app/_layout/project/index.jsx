@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 
 import { projectOptions } from '@/data';
 import { useProjectSlider } from '@/hooks';
-import { randomId } from '@/utils';
 
 import { ProjectSlider } from './slider';
 
@@ -14,25 +13,20 @@ export function Project() {
   /** @type {import('react').MutableRefObject<HTMLElement>} */
   const containerRef = useRef(null);
 
-  const { transformX1, transformX2, transformY } =
-    useProjectSlider(containerRef);
+  const { transformX1, transformX2 } = useProjectSlider(containerRef);
 
-  const firstSlider = projectOptions.first.map(({ type, source }) => {
-    const id = randomId();
+  const firstSlider = projectOptions.first.map(({ type, source }, index) => (
+    <ProjectSlider key={`${source}-${index}`} type={type} source={source} />
+  ));
 
-    return <ProjectSlider key={id} type={type} source={source} />;
-  });
-
-  const secondSlider = projectOptions.second.map(({ type, source }) => {
-    const id = randomId();
-
-    return <ProjectSlider key={id} type={type} source={source} />;
-  });
+  const secondSlider = projectOptions.second.map(({ type, source }, index) => (
+    <ProjectSlider key={`${source}-${index}`} type={type} source={source} />
+  ));
 
   return (
     <section
       ref={containerRef}
-      className='section-spacing relative z-10 overflow-hidden'
+      className='relative z-10 overflow-hidden pb-5 pt-8 sm:pb-6 sm:pt-10 md:pb-8 md:pt-12'
     >
       <div className='grid items-center'>
         {/* PROJECT SLIDERS */}
@@ -41,7 +35,7 @@ export function Project() {
           {/* FIRST ROW */}
 
           <motion.div
-            className='mb-5 flex gap-5 md:mb-6 md:gap-6'
+            className='mb-2 flex gap-2 md:mb-3 md:gap-3'
             style={{
               width: '120vw',
               x: transformX1,
@@ -53,7 +47,7 @@ export function Project() {
           {/* SECOND ROW */}
 
           <motion.div
-            className='flex gap-5 md:gap-6'
+            className='flex gap-2 md:gap-3'
             style={{
               width: '120vw',
               x: transformX2,
@@ -62,16 +56,6 @@ export function Project() {
             {secondSlider}
           </motion.div>
         </div>
-
-        {/* BOTTOM CURVE */}
-
-        <motion.div
-          className='w-screen bg-background'
-          style={{
-            height: transformY,
-            borderRadius: '0 0 50% 50%',
-          }}
-        />
       </div>
     </section>
   );

@@ -10,7 +10,7 @@ const researchItems = [
     number: '01',
     title: 'Textile & Material Exploration',
     description:
-      'An exploration of textiles, surface qualities, textures, and material behaviour within fashion design. This research examines how different fabrics and construction techniques can influence the visual identity, functionality, movement, and overall expression of a garment.',
+      'An exploration of textiles, surface qualities, textures, and material behaviour within fashion design. This research examines how fabrics and construction techniques influence the visual identity, functionality, movement, and expression of a garment.',
     tag: 'Material Study',
     image:
       'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
@@ -19,7 +19,7 @@ const researchItems = [
     number: '02',
     title: 'Cultural & Traditional Influences',
     description:
-      'Research into traditional clothing, cultural symbolism, craftsmanship, and regional dress practices. The study considers how cultural references can be thoughtfully interpreted through contemporary fashion while preserving their visual and contextual significance.',
+      'Research into traditional clothing, cultural symbolism, craftsmanship, and regional dress practices, exploring how cultural references can be interpreted through contemporary fashion.',
     tag: 'Cultural Research',
     image:
       'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
@@ -28,7 +28,7 @@ const researchItems = [
     number: '03',
     title: 'Contemporary Fashion & Visual Culture',
     description:
-      'An investigation into contemporary fashion movements, emerging aesthetics, and visual culture. This research explores how social change, technology, media, and evolving consumer perspectives influence modern fashion design and creative direction.',
+      'An investigation into contemporary fashion movements, emerging aesthetics, and visual culture, examining how social change, technology, and media influence modern fashion design.',
     tag: 'Visual Culture',
     image:
       'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
@@ -37,7 +37,7 @@ const researchItems = [
     number: '04',
     title: 'Sustainable Design Practices',
     description:
-      'Research focused on sustainable approaches to fashion design, including responsible material selection, textile waste reduction, reuse, and conscious production methods. The study explores how sustainability can become an integral part of the creative and design development process.',
+      'Research focused on sustainable approaches to fashion design, including responsible material selection, textile waste reduction, reuse, and conscious production methods.',
     tag: 'Sustainability',
     image:
       'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
@@ -46,206 +46,87 @@ const researchItems = [
 
 export function Research() {
   return (
-    <article className='section-spacing relative w-full overflow-visible bg-neutral-200 text-black'>
-      <div className='container overflow-visible'>
-        <div className='grid grid-cols-1 overflow-visible lg:grid-cols-[minmax(0,0.35fr)_minmax(0,0.65fr)]'>
-          {/* LEFT */}
-          <div className='lg:pr-12'>
-            <div className='lg:sticky lg:top-24'>
-              <ParallaxFade>
-                <div className='mb-2'>
-                  <span
-                    className='
-                      text-[9px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-black/35
-                    '
-                  >
-                    Research / 01—04
+    <article className='relative w-full overflow-hidden bg-neutral-50 py-10 text-black sm:py-12 lg:py-14'>
+      <div className='container'>
+        {/* Section Header */}
+        <header className='mb-8 grid grid-cols-1 gap-3 md:mb-10 md:grid-cols-2 md:items-end'>
+          <div>
+            <ParallaxFade>
+              <span className='text-[10px] uppercase tracking-[0.2em] text-black/45'>
+                Fashion · Culture · Material
+              </span>
+            </ParallaxFade>
+
+            <ParallaxFade>
+              <h2 className='section-heading mt-1 overflow-visible py-1'>
+                <ParallaxReveal paragraph='Research' />
+              </h2>
+            </ParallaxFade>
+          </div>
+
+          <ParallaxFade>
+            <p className='max-w-lg text-[13px] leading-[1.75] text-black/60 md:ml-auto md:pb-2 md:text-sm'>
+              My research explores the relationship between materials, cultural
+              heritage, visual culture and sustainability, connecting academic
+              inquiry with contemporary fashion practice.
+            </p>
+          </ParallaxFade>
+        </header>
+
+        {/* Research List */}
+        <div className='grid grid-cols-1 gap-x-10 md:grid-cols-2 md:gap-x-12'>
+          {researchItems.map((item, index) => (
+            <motion.article
+              key={item.number}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.05,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className='group flex min-w-0 gap-4 border-t border-black/10 py-5 sm:gap-5'
+            >
+              {/* Content */}
+              <div className='flex min-w-0 flex-1 flex-col'>
+                <div className='mb-2 flex items-center gap-3'>
+                  <span className='text-[10px] tracking-[0.12em] text-black/35'>
+                    {item.number}
+                  </span>
+
+                  <span className='h-px w-5 bg-black/20' />
+
+                  <span className='text-[9px] uppercase tracking-[0.15em] text-black/50'>
+                    {item.tag}
                   </span>
                 </div>
-              </ParallaxFade>
 
-              <ParallaxFade>
-                <h2
-                  className='
-                    section-heading
-                    max-w-3xl
-                    overflow-visible
-                    py-[0.04em]
-                  '
-                >
-                  <ParallaxReveal paragraph='Research' />
-                </h2>
-              </ParallaxFade>
+                <ParallaxFade>
+                  <h3 className='max-w-sm overflow-visible py-1 text-[17px] font-medium leading-[1.2] tracking-[-0.035em] sm:text-lg'>
+                    <ParallaxReveal paragraph={item.title} />
+                  </h3>
+                </ParallaxFade>
 
-              <ParallaxFade>
                 <Balancer
                   as='p'
-                  className='
-                    mt-6
-                    max-w-lg
-                    text-[13px]
-                    leading-[1.7]
-                    text-black/60
-                    md:mt-7
-                  '
+                  className='mt-2 text-[11px] leading-[1.75] text-black/60 sm:text-xs'
                 >
-                  Research is an essential part of my creative and academic
-                  practice, providing a foundation for exploring ideas,
-                  developing concepts, and understanding the relationship
-                  between fashion, culture, materials, and society. My research
-                  process involves investigating textiles, traditional
-                  craftsmanship, cultural heritage, contemporary fashion
-                  movements, sustainable practices, and emerging visual
-                  influences. Through observation, experimentation, and critical
-                  analysis, I explore how these elements can inform new
-                  approaches to design and creative expression. Research allows
-                  me to connect theoretical knowledge with practical
-                  experimentation, encouraging thoughtful decision-making
-                  throughout the design process.
+                  {item.description}
                 </Balancer>
-              </ParallaxFade>
-            </div>
-          </div>
+              </div>
 
-          {/* RIGHT */}
-          <div className='mt-8 lg:mt-0 lg:pl-7'>
-            <div className='space-y-2'>
-              {researchItems.map((item, index) => (
-                <motion.article
-                  key={item.number}
-                  initial={{
-                    opacity: 0,
-                    y: 12,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.15,
-                  }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.05,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className='
-                    group
-                    relative
-                    rounded-2xl
-                    bg-white/[0.72]
-                    p-4
-                    transition-colors
-                    duration-500
-                    hover:bg-white/[0.9]
-                    md:px-5
-                    md:py-4
-                  '
-                >
-                  <div
-                    className='
-                      grid
-                      grid-cols-1
-                      gap-4
-                      md:grid-cols-[32px_minmax(0,1fr)_145px]
-                      md:items-center
-                      md:gap-5
-                    '
-                  >
-                    {/* NUMBER */}
-                    <div className='self-start pt-1'>
-                      <span
-                        className='
-                          text-[9px]
-                          tracking-[0.16em]
-                          text-black/30
-                        '
-                      >
-                        {item.number}
-                      </span>
-                    </div>
-
-                    {/* TEXT */}
-                    <div className='min-w-0'>
-                      <span
-                        className='
-                          text-[7px]
-                          uppercase
-                          tracking-[0.2em]
-                          text-black/35
-                        '
-                      >
-                        {item.tag}
-                      </span>
-
-                      <ParallaxFade>
-                        <h3
-                          className='
-                            mt-1.5
-                            overflow-visible
-                            py-[0.02em]
-                            text-[clamp(1.2rem,1.8vw,1.55rem)]
-                            leading-[1.05]
-                            tracking-[-0.035em]
-                            text-black
-                          '
-                        >
-                          <ParallaxReveal paragraph={item.title} />
-                        </h3>
-                      </ParallaxFade>
-
-                      <Balancer
-                        as='p'
-                        className='
-                          mt-2
-                          max-w-2xl
-                          text-[10px]
-                          leading-[1.55]
-                          text-black/50
-                          md:text-[11px]
-                        '
-                      >
-                        {item.description}
-                      </Balancer>
-                    </div>
-
-                    {/* IMAGE */}
-                    <div
-                      className='
-                        relative
-                        aspect-[4/3]
-                        w-full
-                        overflow-hidden
-                        rounded-2xl
-                        bg-neutral-300
-                      '
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className='
-                          size-full
-                          object-cover
-                          opacity-75
-                          grayscale
-                          transition-all
-                          duration-700
-                          ease-out
-                          group-hover:scale-[1.04]
-                          group-hover:opacity-100
-                          group-hover:grayscale-0
-                        '
-                      />
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-          </div>
+              {/* Compact Thumbnail */}
+              <div className='relative mt-6 aspect-[4/5] w-[88px] shrink-0 overflow-hidden bg-neutral-200 sm:w-[105px]'>
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading='lazy'
+                  className='size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+                />
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </article>

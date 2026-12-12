@@ -213,7 +213,7 @@ export function Journey() {
           {/* =====================================================
               EDUCATION SECTION
           ===================================================== */}
-          <div className='relative bg-neutral-200 py-8 md:py-10 lg:py-12'>
+          <div className='relative bg-neutral-50 py-8 md:py-10 lg:py-12'>
             <div className='container'>
               {/* SECTION HEADING */}
               <ParallaxFade>
@@ -413,7 +413,7 @@ export function Journey() {
           </div>
 
           {/* BOTTOM SPACE */}
-          <div className='h-[25px] w-full bg-neutral-200' />
+          <div className='h-[25px] w-full bg-neutral-50' />
         </div>
       </section>
 

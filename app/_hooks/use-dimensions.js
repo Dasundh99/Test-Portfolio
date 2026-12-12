@@ -12,8 +12,11 @@ export function useDimensions() {
   const dimensions = useRef({ width: 0, height: 0 });
 
   useEffect(() => {
-    dimensions.current.width = window.innerWidth;
-    dimensions.current.height = window.innerHeight;
+    const zoom =
+      Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+
+    dimensions.current.width = window.innerWidth / zoom;
+    dimensions.current.height = window.innerHeight / zoom;
   }, []);
 
   return dimensions.current;

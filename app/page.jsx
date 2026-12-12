@@ -17,7 +17,7 @@ import {
 
 /** @type {import('next').Metadata} */
 export const metadata = {
-  title: 'Home | Dulashi Kongahawaththa',
+  title: 'Home | Dulashi Kongahawatta',
   description:
     'This is a placeholder description for my portfolio. Replace this with your own professional summary.',
 };
