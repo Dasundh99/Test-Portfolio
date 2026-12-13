@@ -60,7 +60,7 @@ export function Header() {
       </nav>
 
       {/* HERO */}
-      <section className='section-spacing container relative py-10'>
+      <section className='section-spacing container relative py-10 pb-24'>
         <div className='grid grid-cols-1 gap-7 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
           {/* LEFT CONTENT */}
           <div className='flex flex-col justify-center'>
