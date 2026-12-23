@@ -1,700 +1,216 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Award, BookOpen, GraduationCap, X } from 'lucide-react';
-import Image from 'next/image';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  FlaskConical,
+  GraduationCap,
+  Palette,
+  Users,
+} from 'lucide-react';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
 
+const education = [
+  {
+    title: 'Bachelor of Design',
+    detail: 'Creative and academic foundation',
+  },
+  {
+    title: "Master's Degree",
+    detail: 'Research-led study and critical inquiry',
+  },
+  {
+    title: 'Teaching Certificate',
+    detail: 'Professional teaching practice',
+  },
+];
+
+const experience = [
+  {
+    period: '2021 – 2022',
+    title: 'Fashion Design Intern',
+    icon: Palette,
+  },
+  {
+    period: '2022 – 2023',
+    title: 'Assistant Lecturer',
+    icon: GraduationCap,
+  },
+  {
+    period: '2023 – Present',
+    title: "Master's Research Scholar",
+    icon: FlaskConical,
+  },
+  {
+    period: '2023 – Present',
+    title: 'Research Student Member',
+    icon: Users,
+  },
+  {
+    period: '2024 – Present',
+    title: 'Visiting Lecturer',
+    icon: GraduationCap,
+  },
+];
+
+const forwardItems = [
+  'Deepen my research practice',
+  'Expand my teaching experience',
+  'Create work with meaningful impact',
+];
+
 export function Journey() {
-  const containerRef = useRef(null);
-  const [selectedItem, setSelectedItem] = useState(null);
-
-  const educationItems = [
-    {
-      number: '01',
-      icon: GraduationCap,
-      title: 'Bachelor Of Design',
-      subtitle: 'Undergraduate Education',
-      description:
-        'The foundation of my academic journey, where I developed a strong understanding of my field while building the curiosity and discipline to keep learning.',
-      details:
-        'This stage established the creative and academic foundation of my design practice. Through studio work, research, experimentation, and critical thinking, I developed a deeper understanding of design principles and their application.',
-      highlights: [
-        'Developed strong foundations in design theory and practice',
-        'Explored creative research and visual communication',
-        'Built practical skills through studio-based learning',
-      ],
-    },
-    {
-      number: '02',
-      icon: BookOpen,
-      title: "Master's Degree",
-      subtitle: 'Advanced Education',
-      description:
-        'An important step in deepening my knowledge, exploring new perspectives, and developing a more focused academic and professional direction.',
-      details:
-        'Advanced study provided an opportunity to explore design from a more analytical and research-oriented perspective. It encouraged independent thinking, experimentation, and the development of a more defined professional identity.',
-      highlights: [
-        'Expanded knowledge through advanced research',
-        'Explored contemporary design perspectives',
-        'Strengthened analytical and critical-thinking skills',
-      ],
-    },
-    {
-      number: '03',
-      icon: Award,
-      title: 'Teaching Certificate',
-      subtitle: 'Professional Development',
-      description:
-        'A milestone that strengthened my ability to share knowledge, communicate ideas clearly, and support others throughout their own learning journey.',
-      details:
-        'Professional development in teaching strengthened my approach to education and communication. It helped me understand how creative knowledge can be shared effectively while encouraging students to develop their own ideas and perspectives.',
-      highlights: [
-        'Developed effective teaching and communication approaches',
-        'Strengthened student-focused learning methods',
-        'Connected academic knowledge with practical learning',
-      ],
-    },
-  ];
-
-  const activeItem =
-    selectedItem !== null ? educationItems[selectedItem] : null;
-
-  useEffect(() => {
-    document.body.style.overflow = selectedItem !== null ? 'hidden' : '';
-
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [selectedItem]);
-
-  useEffect(() => {
-    const handleKeyDown = event => {
-      if (event.key === 'Escape') {
-        setSelectedItem(null);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
-
   return (
-    <>
-      {/* =====================================================
-          JOURNEY SECTION
-      ===================================================== */}
-      <section
-        ref={containerRef}
-        className='relative z-10 overflow-hidden bg-white text-black'
-      >
-        <div className='bg-white'>
-          {/* =====================================================
-              HEADER
-          ===================================================== */}
-          <div
-            className='
-              section-spacing container relative
-              grid grid-cols-1 items-center
-              gap-8
-              md:grid-cols-2 md:gap-10
-              lg:gap-16
-            '
-          >
-            <div
-              className='
-                pointer-events-none absolute
-                left-[-10%] top-[15%]
-                h-[260px] w-[260px]
-                rounded-full
-                bg-black/[0.025]
-                blur-[100px]
-              '
-            />
+    <section className='section-spacing w-full overflow-hidden bg-white text-black'>
+      <div className='container'>
+        <header className='grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(280px,.7fr)] md:items-end'>
+          <div>
+            <ParallaxFade>
+              <span className='mb-4 block text-[10px] font-medium uppercase tracking-[0.25em] text-black/40'>
+                My Journey
+              </span>
+            </ParallaxFade>
 
-            {/* LEFT */}
-            <div className='relative min-w-0'>
-              <ParallaxFade>
-                <div className='mb-2 flex items-center gap-4'>
-                  <span
-                    className='
-                      text-[10px] uppercase
-                      tracking-[0.2em] text-black/40
-                    '
-                  >
-                    Academic Journey
-                  </span>
-                </div>
-              </ParallaxFade>
-
-              <ParallaxFade>
-                <h2
-                  className='
-                    section-heading
-                    max-w-3xl overflow-visible
-                    py-[0.08em]
-                  '
-                >
-                  <ParallaxReveal paragraph='Where My Journey Began.' />
-                </h2>
-              </ParallaxFade>
-
-              <ParallaxFade>
-                <p
-                  className='
-                    mt-8 max-w-lg
-                    text-[14px] font-normal
-                    leading-[1.8] text-black/60
-                    md:mt-10
-                  '
-                >
-                  A journey built through years of continuous learning, academic
-                  exploration, and intellectual growth, driven by curiosity and
-                  a constant desire to discover, understand, and transform
-                  knowledge into meaningful experiences.
-                </p>
-              </ParallaxFade>
-            </div>
-
-            {/* RIGHT IMAGE */}
-            <motion.div
-              className='relative mx-auto w-full md:ml-auto'
-              initial={{
-                opacity: 0,
-                y: 40,
-                scale: 0.96,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.3,
-              }}
-              transition={{
-                duration: 0.9,
-                delay: 0.15,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <div
-                className='
-                  group relative h-[300px]
-                  overflow-hidden rounded-2xl bg-black
-                  md:h-[300px]
-                '
-              >
-                <Image
-                  src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787580877/tri-vo-ItwNHDcO590-unsplash.jpg'
-                  alt='Academic journey'
-                  fill
-                  priority
-                  className='
-                    object-cover
-                    transition-transform duration-700 ease-out
-                    group-hover:scale-105
-                  '
-                  sizes='(max-width: 768px) 100vw, 340px'
-                />
-
-                <div className='pointer-events-none absolute inset-0 bg-black/25' />
-              </div>
-            </motion.div>
+            <ParallaxFade>
+              <h2 className='section-heading max-w-4xl overflow-visible py-[0.08em]'>
+                <ParallaxReveal paragraph='Where I started, what I have built, and where I am going.' />
+              </h2>
+            </ParallaxFade>
           </div>
 
-          {/* =====================================================
-              EDUCATION SECTION
-          ===================================================== */}
-          <div className='relative bg-neutral-50 py-8 md:py-10 lg:py-12'>
-            <div className='container'>
-              {/* SECTION HEADING */}
-              <ParallaxFade>
-                <div className='mb-5 flex items-end justify-between'></div>
-              </ParallaxFade>
+          <ParallaxFade>
+            <p className='max-w-xl text-[13px] leading-[1.75] text-black/60 md:pb-1'>
+              A continuous path from academic study to creative practice,
+              research, and teaching.
+            </p>
+          </ParallaxFade>
+        </header>
 
-              {/* =================================================
-                  TEACHING-STYLE EDUCATION CARDS
-              ================================================= */}
-              <div className='grid grid-cols-1 gap-2.5 md:grid-cols-3'>
-                {educationItems.map((item, index) => {
-                  const Icon = item.icon;
-
-                  return (
-                    <motion.article
-                      key={item.number}
-                      className='
-                        group relative
-                        overflow-hidden rounded-xl
-                        border border-black/5
-                        bg-white p-4
-                        text-black
-                        transition-all duration-500
-                        hover:-translate-y-1
-                        hover:border-black/10
-                        hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]
-                      '
-                      initial={{
-                        opacity: 0,
-                        y: 20,
-                      }}
-                      whileInView={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      viewport={{
-                        once: true,
-                        amount: 0.2,
-                      }}
-                      transition={{
-                        duration: 0.6,
-                        delay: index * 0.08,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                    >
-                      {/* SUBTLE HOVER DETAIL */}
-                      <div
-                        className='
-                          pointer-events-none
-                          absolute -right-10 -top-10
-                          size-24 rounded-full
-                          bg-black/[0.025]
-                          transition-transform duration-700
-                          group-hover:scale-[2]
-                        '
-                      />
-
-                      <div className='relative'>
-                        {/* TOP ROW */}
-                        <div className='flex items-center justify-between'>
-                          {/* ICON */}
-                          <div
-                            className='
-                              flex size-8 shrink-0
-                              items-center justify-center
-                              rounded-full
-                              border border-black/10
-                              bg-neutral-100
-                              text-black/60
-                              transition-all duration-500
-                              group-hover:bg-black
-                              group-hover:text-white
-                            '
-                          >
-                            <Icon size={14} strokeWidth={1.4} />
-                          </div>
-
-                          {/* NUMBER */}
-                          <span
-                            className='
-                              text-[8px]
-                              tracking-[0.2em]
-                              text-black/25
-                            '
-                          >
-                            {item.number}
-                          </span>
-                        </div>
-
-                        {/* SUBTITLE */}
-                        <p
-                          className='
-                            mt-3
-                            text-[8px]
-                            uppercase
-                            tracking-[0.18em]
-                            text-black/35
-                          '
-                        >
-                          {item.subtitle}
-                        </p>
-
-                        {/* TITLE */}
-                        <ParallaxFade>
-                          <h3
-                            className='
-                              mt-1.5
-                              overflow-visible
-                              py-[0.04em]
-                              text-[clamp(1.05rem,1.5vw,1.3rem)]
-                              uppercase
-                              leading-[1.1]
-                              -tracking-wide
-                              text-black
-                            '
-                          >
-                            <ParallaxReveal paragraph={item.title} />
-                          </h3>
-                        </ParallaxFade>
-
-                        {/* DESCRIPTION */}
-                        <ParallaxFade>
-                          <p
-                            className='
-                              mt-1.5
-                              max-w-[340px]
-                              text-[11px]
-                              leading-[1.55]
-                              text-black/50
-                              transition-colors duration-500
-                              group-hover:text-black/65
-                            '
-                          >
-                            {item.description}
-                          </p>
-                        </ParallaxFade>
-
-                        {/* ACTION */}
-                        <div
-                          className='
-                            mt-3 flex items-center
-                            justify-between
-                            border-t border-black/[0.06]
-                            pt-2.5
-                          '
-                        >
-                          <span
-                            className='
-                              text-[7px]
-                              uppercase
-                              tracking-[0.18em]
-                              text-black/25
-                              transition-colors duration-300
-                              group-hover:text-black/45
-                            '
-                          >
-                            View details
-                          </span>
-
-                          <button
-                            type='button'
-                            aria-label={`View more details about ${item.title}`}
-                            onClick={() => setSelectedItem(index)}
-                            className='
-                              flex size-7 shrink-0
-                              cursor-pointer
-                              items-center justify-center
-                              rounded-full
-                              border border-black/10
-                              text-black/40
-                              transition-all duration-300
-                              hover:border-black
-                              hover:bg-black
-                              hover:text-white
-                              focus:outline-none
-                              focus:ring-1
-                              focus:ring-black/30
-                            '
-                          >
-                            <ArrowUpRight
-                              size={13}
-                              strokeWidth={1.2}
-                              className='
-                                transition-transform duration-300
-                                group-hover:-translate-y-[2px]
-                                group-hover:translate-x-[2px]
-                              '
-                            />
-                          </button>
-                        </div>
-                      </div>
-                    </motion.article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* BOTTOM SPACE */}
-          <div className='h-[25px] w-full bg-neutral-50' />
-        </div>
-      </section>
-
-      {/* =====================================================
-          DETAILS MODAL
-      ===================================================== */}
-      <AnimatePresence>
-        {activeItem && (
+        <div className='mt-12 grid grid-cols-1 lg:mt-16 lg:grid-cols-[1fr_24px_1.25fr_24px_1fr] lg:items-stretch'>
+          {/* LEARN */}
           <motion.div
-            className='
-              fixed inset-0 z-[9999]
-              flex items-center justify-center
-              overflow-y-auto
-              bg-black/90
-              px-4 py-6
-              backdrop-blur-md
-              sm:px-6
-            '
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            onMouseDown={event => {
-              if (event.target === event.currentTarget) {
-                setSelectedItem(null);
-              }
-            }}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55 }}
+            className='rounded-xl border border-black/[0.08] p-5 md:p-6'
           >
-            <motion.div
-              role='dialog'
-              aria-modal='true'
-              aria-labelledby='journey-modal-title'
-              className='
-                relative my-auto
-                w-full max-w-[760px]
-                overflow-hidden
-                border border-white/[0.14]
-                bg-[#090909]
-                shadow-[0_25px_100px_rgba(0,0,0,0.7)]
-              '
-              initial={{
-                opacity: 0,
-                y: 25,
-                scale: 0.97,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                y: 15,
-                scale: 0.98,
-              }}
-              transition={{
-                duration: 0.4,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              onMouseDown={event => {
-                event.stopPropagation();
-              }}
-            >
-              {/* MODAL TOP BAR */}
-              <div
-                className='
-                  flex items-center justify-between
-                  border-b border-white/[0.08]
-                  px-6 py-5
-                  sm:px-8
-                '
-              >
-                <div className='flex items-center gap-4'>
-                  <span
-                    className='
-                      text-[10px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-white/35
-                    '
-                  >
-                    Academic Journey
-                  </span>
+            <div className='flex items-baseline justify-between border-b border-black/10 pb-4'>
+              <h3 className='text-[16px] font-medium'>Learn</h3>
+              <span className='text-[9px] uppercase tracking-[0.18em] text-black/35'>
+                Foundations
+              </span>
+            </div>
 
-                  <span className='h-px w-6 bg-white/20' />
-
-                  <span
-                    className='
-                      text-[10px]
-                      tracking-[0.15em]
-                      text-white/30
-                    '
-                  >
-                    {activeItem.number}
-                  </span>
-                </div>
-
-                <button
-                  type='button'
-                  aria-label='Close details'
-                  onClick={() => setSelectedItem(null)}
-                  className='
-                    flex size-9
-                    cursor-pointer
-                    items-center justify-center
-                    border border-white/[0.1]
-                    text-white/45
-                    transition-all duration-300
-                    hover:border-white
-                    hover:bg-white
-                    hover:text-black
-                    focus:outline-none
-                  '
+            <ol className='mt-5 space-y-5'>
+              {education.map((item, index) => (
+                <li
+                  key={item.title}
+                  className='grid grid-cols-[28px_1fr] gap-3'
                 >
-                  <X size={16} strokeWidth={1.2} />
-                </button>
-              </div>
-
-              {/* MODAL CONTENT */}
-              <div className='px-6 py-8 sm:p-10'>
-                <div className='flex items-center gap-4'>
-                  <div
-                    className='
-                      flex size-11 shrink-0
-                      items-center justify-center
-                      rounded-full
-                      border border-white/[0.12]
-                      text-white/60
-                    '
-                  >
-                    {(() => {
-                      const ActiveIcon = activeItem.icon;
-
-                      return <ActiveIcon size={19} strokeWidth={1.2} />;
-                    })()}
+                  <span className='text-[10px] font-medium text-black/35'>
+                    0{index + 1}
+                  </span>
+                  <div>
+                    <h4 className='text-[13px] font-medium leading-tight'>
+                      {item.title}
+                    </h4>
+                    <p className='mt-1 text-[10.5px] leading-[1.55] text-black/50'>
+                      {item.detail}
+                    </p>
                   </div>
-
-                  <p
-                    className='
-                      text-[9px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-white/35
-                    '
-                  >
-                    {activeItem.subtitle}
-                  </p>
-                </div>
-
-                <ParallaxFade>
-                  <h2
-                    id='journey-modal-title'
-                    className='
-                      mt-7
-                      max-w-[620px]
-                      overflow-visible
-                      py-[0.08em]
-                      text-[clamp(2rem,5vw,3.5rem)]
-                      leading-none
-                      tracking-[-0.045em]
-                      text-white
-                    '
-                  >
-                    <ParallaxReveal paragraph={activeItem.title} />
-                  </h2>
-                </ParallaxFade>
-
-                <div className='my-8 h-px w-full bg-white/[0.1]' />
-
-                <div className='grid gap-8 md:grid-cols-[1.1fr_0.9fr]'>
-                  {/* OVERVIEW */}
-                  <ParallaxFade>
-                    <div>
-                      <p
-                        className='
-                          mb-4
-                          text-[9px]
-                          uppercase
-                          tracking-[0.2em]
-                          text-white/30
-                        '
-                      >
-                        Overview
-                      </p>
-
-                      <p
-                        className='
-                          text-[13px]
-                          leading-[1.85]
-                          text-white/60
-                        '
-                      >
-                        {activeItem.details}
-                      </p>
-                    </div>
-                  </ParallaxFade>
-
-                  {/* HIGHLIGHTS */}
-                  <ParallaxFade>
-                    <div>
-                      <p
-                        className='
-                          mb-4
-                          text-[9px]
-                          uppercase
-                          tracking-[0.2em]
-                          text-white/30
-                        '
-                      >
-                        Key Developments
-                      </p>
-
-                      <div className='space-y-4'>
-                        {activeItem.highlights.map(highlight => (
-                          <div key={highlight} className='flex gap-3'>
-                            <span
-                              className='
-                                mt-[7px]
-                                size-1 shrink-0
-                                rounded-full
-                                bg-white/50
-                              '
-                            />
-
-                            <p
-                              className='
-                                text-[12px]
-                                leading-[1.65]
-                                text-white/50
-                              '
-                            >
-                              {highlight}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </ParallaxFade>
-                </div>
-
-                {/* MODAL FOOTER */}
-                <div
-                  className='
-                    mt-10 flex
-                    items-center justify-between
-                    border-t border-white/[0.08]
-                    pt-5
-                  '
-                >
-                  <span
-                    className='
-                      text-[9px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-white/25
-                    '
-                  >
-                    Continuous Learning
-                  </span>
-
-                  <button
-                    type='button'
-                    onClick={() => setSelectedItem(null)}
-                    className='
-                      cursor-pointer
-                      text-[9px]
-                      uppercase
-                      tracking-[0.2em]
-                      text-white/40
-                      transition-colors duration-300
-                      hover:text-white
-                    '
-                  >
-                    Close
-                  </button>
-                </div>
-              </div>
-            </motion.div>
+                </li>
+              ))}
+            </ol>
           </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+
+          <div className='hidden items-center justify-center lg:flex'>
+            <ArrowRight size={18} strokeWidth={1.2} className='text-black/25' />
+          </div>
+
+          {/* APPLY */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.08 }}
+            className='mt-4 rounded-xl bg-neutral-100 p-5 md:p-6 lg:mt-0'
+          >
+            <div className='flex items-baseline justify-between border-b border-black/10 pb-4'>
+              <h3 className='text-[16px] font-medium'>Apply</h3>
+              <span className='text-[9px] uppercase tracking-[0.18em] text-black/35'>
+                Practice
+              </span>
+            </div>
+
+            <ol className='mt-5 divide-y divide-black/[0.08]'>
+              {experience.map(item => {
+                const Icon = item.icon;
+
+                return (
+                  <li
+                    key={`${item.title}-${item.period}`}
+                    className='grid grid-cols-[32px_1fr] gap-3 py-3 first:pt-0 last:pb-0'
+                  >
+                    <div className='flex size-8 items-center justify-center rounded-full border border-black/10 bg-white'>
+                      <Icon size={13} strokeWidth={1.5} aria-hidden='true' />
+                    </div>
+                    <div className='min-w-0'>
+                      <span className='block text-[8px] uppercase tracking-[0.14em] text-black/35'>
+                        {item.period}
+                      </span>
+                      <h4 className='mt-1 text-[12.5px] font-medium leading-tight'>
+                        {item.title}
+                      </h4>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </motion.div>
+
+          <div className='hidden items-center justify-center lg:flex'>
+            <ArrowRight size={18} strokeWidth={1.2} className='text-black/25' />
+          </div>
+
+          {/* FORWARD */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: 0.16 }}
+            className='mt-4 rounded-xl border border-black/[0.08] bg-neutral-50 p-5 md:p-6 lg:mt-0'
+          >
+            <div className='flex items-baseline justify-between border-b border-black/10 pb-4'>
+              <h3 className='text-[16px] font-medium'>Move forward</h3>
+              <span className='text-[9px] uppercase tracking-[0.18em] text-black/35'>
+                Next
+              </span>
+            </div>
+
+            <ul className='mt-5 space-y-3'>
+              {forwardItems.map((item, index) => (
+                <li
+                  key={item}
+                  className='grid grid-cols-[24px_1fr] gap-2 rounded-lg border border-black/[0.06] bg-white p-3 text-[12px] leading-[1.45]'
+                >
+                  <span className='text-[9px] text-black/35'>0{index + 1}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        </div>
+
+        <div className='mt-5 flex items-center gap-3 text-[9px] uppercase tracking-[0.18em] text-black/35 lg:hidden'>
+          <span>Learn</span>
+          <ArrowRight size={12} />
+          <span>Apply</span>
+          <ArrowRight size={12} />
+          <span>Move forward</span>
+        </div>
+      </div>
+    </section>
   );
 }

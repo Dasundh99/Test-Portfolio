@@ -1,134 +1,159 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Balancer from 'react-wrap-balancer';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
 
-const researchItems = [
+const researchAreas = [
   {
     number: '01',
-    title: 'Textile & Material Exploration',
+    title: 'Textile & Material',
     description:
-      'An exploration of textiles, surface qualities, textures, and material behaviour within fashion design. This research examines how fabrics and construction techniques influence the visual identity, functionality, movement, and expression of a garment.',
-    tag: 'Material Study',
-    image:
-      'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
+      'How fabrics, texture, construction, and material behaviour shape fashion.',
   },
   {
     number: '02',
-    title: 'Cultural & Traditional Influences',
+    title: 'Culture & Tradition',
     description:
-      'Research into traditional clothing, cultural symbolism, craftsmanship, and regional dress practices, exploring how cultural references can be interpreted through contemporary fashion.',
-    tag: 'Cultural Research',
-    image:
-      'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
+      'How cultural references and traditional craft can inform contemporary work.',
   },
   {
     number: '03',
-    title: 'Contemporary Fashion & Visual Culture',
+    title: 'Fashion & Visual Culture',
     description:
-      'An investigation into contemporary fashion movements, emerging aesthetics, and visual culture, examining how social change, technology, and media influence modern fashion design.',
-    tag: 'Visual Culture',
-    image:
-      'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
+      'How aesthetics and social change influence modern fashion practice.',
   },
   {
     number: '04',
-    title: 'Sustainable Design Practices',
+    title: 'Sustainable Practice',
     description:
-      'Research focused on sustainable approaches to fashion design, including responsible material selection, textile waste reduction, reuse, and conscious production methods.',
-    tag: 'Sustainability',
-    image:
-      'https://res.cloudinary.com/d2kn5xts/image/upload/v1787580872/freestocks-_3Q3tsJ01nc-unsplash.jpg',
+      'How responsible materials, reuse, and waste reduction shape design.',
+  },
+];
+
+const publications = [
+  {
+    year: '2026',
+    type: 'Research publication',
+    title: 'Publication Title One',
+    description:
+      'Contemporary fashion practice, material development, and creativity within emerging design approaches.',
+  },
+  {
+    year: '2025',
+    type: 'Academic research',
+    title: 'Publication Title Two',
+    description:
+      'An interdisciplinary study of textile, cultural, and material practices in fashion design.',
   },
 ];
 
 export function Research() {
   return (
-    <article className='relative w-full overflow-hidden bg-neutral-50 py-10 text-black sm:py-12 lg:py-14'>
+    <section className='section-spacing w-full overflow-hidden bg-neutral-50 text-black'>
       <div className='container'>
-        {/* Section Header */}
-        <header className='mb-8 grid grid-cols-1 gap-3 md:mb-10 md:grid-cols-2 md:items-end'>
+        <header className='grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(280px,.7fr)] md:items-end'>
           <div>
             <ParallaxFade>
-              <span className='text-[10px] uppercase tracking-[0.2em] text-black/45'>
-                Fashion · Culture · Material
+              <span className='mb-4 block text-[10px] font-medium uppercase tracking-[0.25em] text-black/40'>
+                Research & Publications
               </span>
             </ParallaxFade>
 
             <ParallaxFade>
-              <h2 className='section-heading mt-1 overflow-visible py-1'>
-                <ParallaxReveal paragraph='Research' />
+              <h2 className='section-heading max-w-4xl overflow-visible py-[0.08em]'>
+                <ParallaxReveal paragraph='Inquiry that informs practice.' />
               </h2>
             </ParallaxFade>
           </div>
 
           <ParallaxFade>
-            <p className='max-w-lg text-[13px] leading-[1.75] text-black/60 md:ml-auto md:pb-2 md:text-sm'>
-              My research explores the relationship between materials, cultural
-              heritage, visual culture and sustainability, connecting academic
-              inquiry with contemporary fashion practice.
+            <p className='max-w-xl text-[13px] leading-[1.75] text-black/60 md:pb-1'>
+              My research connects materials, cultural knowledge, visual
+              culture, and sustainability with academic inquiry and contemporary
+              fashion practice.
             </p>
           </ParallaxFade>
         </header>
 
-        {/* Research List */}
-        <div className='grid grid-cols-1 gap-x-10 md:grid-cols-2 md:gap-x-12'>
-          {researchItems.map((item, index) => (
-            <motion.article
-              key={item.number}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.05,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className='group flex min-w-0 gap-4 border-t border-black/10 py-5 sm:gap-5'
-            >
-              {/* Content */}
-              <div className='flex min-w-0 flex-1 flex-col'>
-                <div className='mb-2 flex items-center gap-3'>
-                  <span className='text-[10px] tracking-[0.12em] text-black/35'>
-                    {item.number}
+        <div className='mt-12 lg:mt-16'>
+          <div className='mb-5 flex items-baseline justify-between border-b border-black/10 pb-3'>
+            <h3 className='text-[11px] font-medium uppercase tracking-[0.2em]'>
+              Areas of inquiry
+            </h3>
+            <span className='text-[9px] uppercase tracking-[0.16em] text-black/35'>
+              Research themes
+            </span>
+          </div>
+
+          <div className='grid gap-px overflow-hidden rounded-xl border border-black/[0.08] bg-black/[0.08] sm:grid-cols-2 lg:grid-cols-4'>
+            {researchAreas.map((item, index) => (
+              <motion.article
+                key={item.number}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.55, delay: index * 0.05 }}
+                className='bg-white p-5'
+              >
+                <span className='text-[9px] tracking-[0.16em] text-black/35'>
+                  {item.number}
+                </span>
+                <h4 className='mt-5 text-[15px] font-medium leading-tight'>
+                  {item.title}
+                </h4>
+                <p className='mt-2 text-[11px] leading-[1.65] text-black/55'>
+                  {item.description}
+                </p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+
+        <div className='mt-12 lg:mt-16'>
+          <div className='mb-5 flex items-baseline justify-between border-b border-black/10 pb-3'>
+            <h3 className='text-[11px] font-medium uppercase tracking-[0.2em]'>
+              Selected publications
+            </h3>
+            <span className='text-[9px] uppercase tracking-[0.16em] text-black/35'>
+              2025—2026
+            </span>
+          </div>
+
+          <div className='divide-y divide-black/10 border-b border-black/10'>
+            {publications.map((publication, index) => (
+              <motion.article
+                key={publication.title}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.55, delay: index * 0.08 }}
+                className='grid gap-3 py-5 md:grid-cols-[60px_180px_minmax(0,1fr)] md:gap-6'
+              >
+                <span className='text-[10px] tracking-[0.14em] text-black/35'>
+                  0{index + 1}
+                </span>
+                <div>
+                  <span className='block text-[8px] uppercase tracking-[0.16em] text-black/40'>
+                    {publication.type}
                   </span>
-
-                  <span className='h-px w-5 bg-black/20' />
-
-                  <span className='text-[9px] uppercase tracking-[0.15em] text-black/50'>
-                    {item.tag}
+                  <span className='mt-1 block text-[10px] text-black/35'>
+                    {publication.year}
                   </span>
                 </div>
-
-                <ParallaxFade>
-                  <h3 className='max-w-sm overflow-visible py-1 text-[17px] font-medium leading-[1.2] tracking-[-0.035em] sm:text-lg'>
-                    <ParallaxReveal paragraph={item.title} />
-                  </h3>
-                </ParallaxFade>
-
-                <Balancer
-                  as='p'
-                  className='mt-2 text-[11px] leading-[1.75] text-black/60 sm:text-xs'
-                >
-                  {item.description}
-                </Balancer>
-              </div>
-
-              {/* Compact Thumbnail */}
-              <div className='relative mt-6 aspect-[4/5] w-[88px] shrink-0 overflow-hidden bg-neutral-200 sm:w-[105px]'>
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading='lazy'
-                  className='size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
-                />
-              </div>
-            </motion.article>
-          ))}
+                <div>
+                  <h4 className='text-[17px] font-medium leading-tight tracking-[-0.02em]'>
+                    {publication.title}
+                  </h4>
+                  <p className='mt-2 max-w-2xl text-[11.5px] leading-[1.65] text-black/55'>
+                    {publication.description}
+                  </p>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </div>
-    </article>
+    </section>
   );
 }

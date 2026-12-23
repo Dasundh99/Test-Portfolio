@@ -1,5 +1,4 @@
 export * from './contact';
-export * from './Learned';
 export * from './header';
 export * from './navbar';
 export * from './offcanvas';
@@ -9,7 +8,6 @@ export * from './transition';
 export * from './journey';
 export * from './description';
 export * from './research';
-export * from './publications';
 export * from './teaching';
 export * from './beyondClassRoom';
 export * from './designProjects';

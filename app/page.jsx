@@ -6,10 +6,8 @@ import {
   DesignProjectsTwo,
   Header,
   Journey,
-  Learned,
   Navbar,
   Project,
-  Publications,
   Research,
   Teaching,
   Transition,
@@ -29,9 +27,7 @@ export default function Home() {
       <main>
         <Description />
         <Journey />
-        <Learned />
         <Research />
-        <Publications />
         <Teaching />
         <BeyondClassRoom />
         <DesignProjects />
