@@ -292,7 +292,7 @@ export function DesignProjects() {
                     overflow-hidden
                     rounded-xl
                     border
-                    border-black/5
+                    border-black/10
                     bg-white
                     p-5
                     transition-all
@@ -355,13 +355,12 @@ export function DesignProjects() {
                     {/* TITLE */}
                     <h3
                       className='
+                        section-card-title
                         mt-6
-                        text-base
                         uppercase
                         leading-tight
                         tracking-[-0.015em]
                         text-black
-                        md:text-[17px]
                       '
                     >
                       {item.title}
@@ -370,12 +369,10 @@ export function DesignProjects() {
                     {/* DESCRIPTION */}
                     <p
                       className='
+                        section-card-copy
                         mt-3
                         max-w-md
-                        text-[11px]
-                        leading-[1.75]
                         text-black/45
-                        md:text-xs
                       '
                     >
                       {item.description}

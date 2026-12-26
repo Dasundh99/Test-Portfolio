@@ -51,11 +51,11 @@ export function UserDetails() {
             </p>
 
             {/* Contact Links */}
-            <div className='flex flex-col'>
+            <div className='grid gap-3'>
               {/* Email */}
               <a
                 href='mailto:your@email.com'
-                className='group flex items-center justify-between border-b border-black/10 py-3 transition-colors duration-300 hover:border-black/40 dark:border-white/10 dark:hover:border-white/40'
+                className='group relative flex items-center justify-between overflow-hidden rounded-xl border border-black/10 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-black/10 hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] md:p-6 dark:border-white/10 dark:bg-white/[0.04]'
               >
                 <div>
                   <p className='section-eyebrow mb-1 font-medium uppercase text-black/35 dark:text-white/35'>
@@ -77,7 +77,7 @@ export function UserDetails() {
               {/* Phone */}
               <a
                 href='tel:+1234567890'
-                className='group flex items-center justify-between border-b border-black/10 py-3 transition-colors duration-300 hover:border-black/40 dark:border-white/10 dark:hover:border-white/40'
+                className='group relative flex items-center justify-between overflow-hidden rounded-xl border border-black/10 bg-white p-5 transition-all duration-500 hover:-translate-y-1 hover:border-black/10 hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)] md:p-6 dark:border-white/10 dark:bg-white/[0.04]'
               >
                 <div>
                   <p className='section-eyebrow mb-1 font-medium uppercase text-black/35 dark:text-white/35'>

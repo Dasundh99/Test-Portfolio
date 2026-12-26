@@ -56,14 +56,14 @@ const publications = [
     type: 'Research Publication',
     title: 'Publication Title One',
     description:
-      'Contemporary fashion practice, material development, and creativity within emerging design approaches.',
+      'Contemporary fashion practice, material development and creativity within emerging design approaches. This publication examines how experimental textile processes, visual research and cultural influences can inform more thoughtful fashion outcomes, with attention to the relationship between concept, material choice and construction.',
   },
   {
     year: '2025',
     type: 'Academic Research',
     title: 'Publication Title Two',
     description:
-      'An interdisciplinary study of textile, cultural, and material practices in fashion design.',
+      'An interdisciplinary study of textile, cultural and material practices in fashion design. The research brings together observations from heritage, craftsmanship and contemporary visual culture to consider how traditional knowledge and innovative design methods can be critically connected across evolving academic and creative contexts.',
   },
 ];
 
@@ -160,7 +160,7 @@ export function Research() {
               className='mx-auto grid w-full max-w-5xl place-items-center gap-5 sm:grid-cols-[0.85fr_1.15fr] sm:justify-items-stretch md:gap-8 lg:gap-10'
             >
               {/* IMAGE */}
-              <div className='relative aspect-[3/2] w-full self-center overflow-hidden bg-neutral-200'>
+              <div className='relative aspect-[3/2] w-full self-center overflow-hidden rounded-xl bg-neutral-200'>
                 <Image
                   src={activeResearch.image}
                   alt={activeResearch.imageAlt}
@@ -204,7 +204,7 @@ export function Research() {
             <span className='text-[9px] text-black/35'>2025 — 2026</span>
           </div>
 
-          <div className='grid gap-x-8 gap-y-3 md:grid-cols-2'>
+          <div className='divide-y divide-black/10 border-y border-black/10'>
             {publications.map((publication, index) => (
               <motion.article
                 key={publication.title}
@@ -212,22 +212,22 @@ export function Research() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: index * 0.05 }}
-                className='group flex items-start gap-3'
+                className='group grid gap-2 py-4 sm:grid-cols-[55px_140px_minmax(0,1fr)] sm:gap-5'
               >
                 <span className='pt-0.5 text-[10px] text-black/35'>
                   {publication.year}
                 </span>
 
-                <div className='min-w-0 flex-1'>
-                  <span className='text-[8px] uppercase tracking-[0.14em] text-black/40'>
-                    {publication.type}
-                  </span>
+                <span className='text-[8px] uppercase leading-normal tracking-[0.14em] text-black/40'>
+                  {publication.type}
+                </span>
 
+                <div className='min-w-0'>
                   <h4 className='mt-0.5 text-[13px] font-normal tracking-tight transition-colors group-hover:text-black/55'>
                     {publication.title}
                   </h4>
 
-                  <p className='mt-1 text-[9px] leading-[1.6] text-black/45'>
+                  <p className='mt-2 max-w-3xl text-[10px] leading-[1.7] text-black/45 sm:text-[11px]'>
                     {publication.description}
                   </p>
                 </div>

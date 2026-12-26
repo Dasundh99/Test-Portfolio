@@ -109,7 +109,7 @@ export function Journey() {
             </div>
 
             <div className='grid grid-cols-1 gap-5'>
-              <div className='relative aspect-[2/1] w-full overflow-hidden rounded-sm bg-neutral-100'>
+              <div className='relative aspect-[2/1] w-full overflow-hidden rounded-xl bg-neutral-100'>
                 <Image
                   src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787821876/pexels-ketut-subiyanto-4965010.jpg'
                   alt='Academic and creative journey'
@@ -206,7 +206,7 @@ export function Journey() {
             </p>
           </div>
 
-          <div className='grid border-t border-black/10 sm:grid-cols-3 md:border-t-0'>
+          {/* <div className='grid border-t border-black/10 sm:grid-cols-3 md:border-t-0'>
             {aspirations.map((item, index) => (
               <div
                 key={item}
@@ -220,7 +220,7 @@ export function Journey() {
                 </span>
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

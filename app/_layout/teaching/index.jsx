@@ -84,7 +84,7 @@ export function Teaching() {
           {/* =====================================================
               LEFT COLUMN
           ===================================================== */}
-          <div className='flex h-full flex-col lg:pr-8 xl:pr-12'>
+          <div className='flex h-full flex-col items-center justify-center rounded-xl bg-white px-5 py-8 text-center lg:px-6 xl:px-8'>
             {/* MAIN TITLE */}
             <ParallaxFade>
               <h2
@@ -119,7 +119,7 @@ export function Teaching() {
             {/* =================================================
                 THREE TEACHING CARDS
             ================================================= */}
-            <div className='mt-6 space-y-2.5 md:mt-10'>
+            <div className='mt-6 w-full space-y-2.5 md:mt-10'>
               {teachingItems.map((item, index) => {
                 const Icon = item.icon;
 
@@ -144,20 +144,20 @@ export function Teaching() {
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     className='
-                      md:p-4.5
                       group
                       relative
                       overflow-hidden
                       rounded-xl
                       border
-                      border-black/5
+                      border-black/10
                       bg-white
-                      p-4
+                      p-5
                       transition-all
                       duration-500
                       hover:-translate-y-1
                       hover:border-black/10
                       hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]
+                      md:p-6
                     '
                   >
                     {/* SUBTLE HOVER ELEMENT */}
@@ -280,7 +280,7 @@ export function Teaching() {
                     className='
                       group
                       relative
-                      aspect-[4/3]
+                      aspect-[16/11]
                       overflow-hidden
                       rounded-xl
                       bg-black/5

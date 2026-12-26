@@ -25,7 +25,7 @@ export const ThumbnailModal = forwardRef(
             width={320}
             height={320}
             alt={`${title} thumbnail image`}
-            className='size-full object-cover'
+            className='size-full rounded-xl object-cover'
           />
         </Center>
       );

@@ -288,20 +288,20 @@ export default function AboutContent() {
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className='
-                        md:p-4.5
                         group
                         relative
                         overflow-hidden
                         rounded-xl
                         border
-                        border-black/5
+                        border-black/10
                         bg-white
-                        p-4
+                        p-5
                         transition-all
                         duration-500
                         hover:-translate-y-1
                         hover:border-black/10
-                        hover:shadow-[0_8px_20px_rgba(0,0,0,0.04)]
+                        hover:shadow-[0_18px_45px_rgba(0,0,0,0.08)]
+                        md:p-6
                       '
                     >
                       {/* SUBTLE HOVER ELEMENT */}
