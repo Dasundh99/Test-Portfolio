@@ -55,7 +55,7 @@ export default function AboutContent() {
             {/* TOP ROW */}
             <ParallaxFade>
               <div className='mb-6 flex items-center justify-between'>
-                <span className='text-[10px] uppercase tracking-[0.2em] text-muted-foreground'>
+                <span className='section-eyebrow uppercase text-muted-foreground'>
                   About
                 </span>
 
@@ -153,7 +153,7 @@ export default function AboutContent() {
               className='md:col-span-4'
             >
               <ParallaxFade>
-                <p className='text-[10px] uppercase tracking-[0.2em] text-muted-foreground'>
+                <p className='section-eyebrow uppercase text-muted-foreground'>
                   Fashion Design Lecturer
                 </p>
               </ParallaxFade>
@@ -189,7 +189,7 @@ export default function AboutContent() {
               </ParallaxFade>
 
               {/* BODY CONTENT */}
-              <div className='mt-6 space-y-3 text-sm leading-relaxed text-muted-foreground md:text-base'>
+              <div className='section-copy mt-6 space-y-3 text-muted-foreground'>
                 {[
                   'Dulashi Kongahawatta is a Fashion Design Lecturer with a passion for creative exploration, thoughtful design and the relationship between fashion, culture and contemporary visual expression.',
                   'Her approach to fashion brings together creative thinking, craftsmanship and an appreciation for detail. Through teaching and design, she encourages experimentation while developing a strong understanding of material, form and construction.',
@@ -248,7 +248,7 @@ export default function AboutContent() {
                 className='md:col-span-4'
               >
                 <ParallaxFade>
-                  <span className='text-[10px] uppercase tracking-[0.2em] text-muted-foreground'>
+                  <span className='section-eyebrow uppercase text-muted-foreground'>
                     Approach
                   </span>
                 </ParallaxFade>
@@ -327,12 +327,12 @@ export default function AboutContent() {
                         </span>
 
                         {/* TITLE */}
-                        <h2 className='mt-3 text-[15px] font-medium leading-tight tracking-[-0.01em] text-black'>
+                        <h2 className='section-card-title mt-3 font-medium tracking-[-0.01em] text-black'>
                           {item.title}
                         </h2>
 
                         {/* DESCRIPTION */}
-                        <p className='mt-2 text-xs leading-[1.6] text-black/50 md:text-[13px]'>
+                        <p className='section-card-copy mt-2 text-black/50'>
                           {item.description}
                         </p>
                       </div>

@@ -75,7 +75,7 @@ const gridClasses = [
 
 export function DesignProjects() {
   return (
-    <article className='section-spacing relative overflow-hidden bg-neutral-50 text-black'>
+    <article className='section-spacing relative overflow-hidden bg-neutral-50 pb-8 text-black md:pb-10 lg:pb-12'>
       <div className='container relative'>
         <div className='grid grid-cols-1 gap-14 lg:grid-cols-[1.55fr_1fr] lg:gap-16 xl:gap-20'>
           {/* =====================================================
@@ -87,7 +87,7 @@ export function DesignProjects() {
               <div className='mb-8 flex items-end justify-between gap-6 md:mb-10'>
                 <div>
                   {/* SECTION LABEL */}
-                  <span className='mb-2 block text-[10px] uppercase tracking-[0.2em] text-black/40'>
+                  <span className='section-eyebrow mb-2 block uppercase text-black/40'>
                     Selected Work
                   </span>
 

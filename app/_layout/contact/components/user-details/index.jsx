@@ -25,11 +25,11 @@ export function UserDetails() {
               </div>
 
               <div>
-                <p className='text-[9px] font-medium uppercase tracking-[0.2em] text-black/40 dark:text-white/40'>
+                <p className='section-eyebrow font-medium uppercase text-black/40 dark:text-white/40'>
                   Available
                 </p>
 
-                <p className='mt-0.5 text-[11px] text-black/60 dark:text-white/60'>
+                <p className='section-card-copy mt-0.5 text-black/60 dark:text-white/60'>
                   For selected opportunities
                 </p>
               </div>
@@ -45,7 +45,7 @@ export function UserDetails() {
 
           {/* Right */}
           <div className='flex flex-col justify-end md:pb-0'>
-            <p className='mb-3 max-w-xs text-sm leading-6 text-black/50 dark:text-white/50'>
+            <p className='section-copy mb-3 max-w-xs text-black/50 dark:text-white/50'>
               Have a project, collaboration, or opportunity in mind? Feel free
               to get in touch.
             </p>
@@ -58,11 +58,11 @@ export function UserDetails() {
                 className='group flex items-center justify-between border-b border-black/10 py-3 transition-colors duration-300 hover:border-black/40 dark:border-white/10 dark:hover:border-white/40'
               >
                 <div>
-                  <p className='mb-1 text-[9px] font-medium uppercase tracking-[0.2em] text-black/35 dark:text-white/35'>
+                  <p className='section-eyebrow mb-1 font-medium uppercase text-black/35 dark:text-white/35'>
                     Email
                   </p>
 
-                  <p className='text-[13px] text-black dark:text-white'>
+                  <p className='section-card-title text-black dark:text-white'>
                     your@email.com
                   </p>
                 </div>
@@ -80,11 +80,11 @@ export function UserDetails() {
                 className='group flex items-center justify-between border-b border-black/10 py-3 transition-colors duration-300 hover:border-black/40 dark:border-white/10 dark:hover:border-white/40'
               >
                 <div>
-                  <p className='mb-1 text-[9px] font-medium uppercase tracking-[0.2em] text-black/35 dark:text-white/35'>
+                  <p className='section-eyebrow mb-1 font-medium uppercase text-black/35 dark:text-white/35'>
                     Phone
                   </p>
 
-                  <p className='text-[13px] text-black dark:text-white'>
+                  <p className='section-card-title text-black dark:text-white'>
                     +1 234 567 890
                   </p>
                 </div>
@@ -102,7 +102,7 @@ export function UserDetails() {
         {/* Bottom Footer */}
         <div className='mt-8 flex flex-col gap-4 border-t border-black/10 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/10'>
           {/* Copyright */}
-          <p className='text-[9px] uppercase tracking-[0.18em] text-black/35 dark:text-white/35'>
+          <p className='section-eyebrow uppercase text-black/35 dark:text-white/35'>
             © {new Date().getFullYear()} · All rights reserved
           </p>
 
@@ -113,7 +113,7 @@ export function UserDetails() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='Instagram'
-              className='group flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.18em] text-black/50 transition-colors duration-300 hover:text-black dark:text-white/50 dark:hover:text-white'
+              className='section-eyebrow group flex items-center gap-2 font-medium uppercase text-black/50 transition-colors duration-300 hover:text-black dark:text-white/50 dark:hover:text-white'
             >
               <FaInstagram
                 size={13}
@@ -127,7 +127,7 @@ export function UserDetails() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='Facebook'
-              className='group flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.18em] text-black/50 transition-colors duration-300 hover:text-black dark:text-white/50 dark:hover:text-white'
+              className='section-eyebrow group flex items-center gap-2 font-medium uppercase text-black/50 transition-colors duration-300 hover:text-black dark:text-white/50 dark:hover:text-white'
             >
               <FaFacebookF
                 size={12}
@@ -141,7 +141,7 @@ export function UserDetails() {
               target='_blank'
               rel='noopener noreferrer'
               aria-label='LinkedIn'
-              className='group flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.18em] text-black/50 transition-colors duration-300 hover:text-black dark:text-white/50 dark:hover:text-white'
+              className='section-eyebrow group flex items-center gap-2 font-medium uppercase text-black/50 transition-colors duration-300 hover:text-black dark:text-white/50 dark:hover:text-white'
             >
               <FaLinkedinIn
                 size={13}
@@ -155,7 +155,7 @@ export function UserDetails() {
           <button
             type='button'
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className='group flex items-center gap-2 self-start text-[9px] font-medium uppercase tracking-[0.18em] text-black/50 transition-colors duration-300 hover:text-black sm:self-auto dark:text-white/50 dark:hover:text-white'
+            className='section-eyebrow group flex items-center gap-2 self-start font-medium uppercase text-black/50 transition-colors duration-300 hover:text-black sm:self-auto dark:text-white/50 dark:hover:text-white'
           >
             Back to top
             <ArrowUpRight

@@ -15,29 +15,47 @@ export function Project() {
 
   const { transformX1, transformX2 } = useProjectSlider(containerRef);
 
-  const firstSlider = projectOptions.first.map(({ type, source }, index) => (
-    <ProjectSlider key={`${source}-${index}`} type={type} source={source} />
+  const repeatedFirst = [
+    ...projectOptions.first,
+    ...projectOptions.first,
+    ...projectOptions.first,
+  ];
+  const repeatedSecond = [
+    ...projectOptions.second,
+    ...projectOptions.second,
+    ...projectOptions.second,
+  ];
+
+  const firstSlider = repeatedFirst.map(({ type, source }, index) => (
+    <ProjectSlider
+      key={`first-${source}-${index}`}
+      type={type}
+      source={source}
+    />
   ));
 
-  const secondSlider = projectOptions.second.map(({ type, source }, index) => (
-    <ProjectSlider key={`${source}-${index}`} type={type} source={source} />
+  const secondSlider = repeatedSecond.map(({ type, source }, index) => (
+    <ProjectSlider
+      key={`second-${source}-${index}`}
+      type={type}
+      source={source}
+    />
   ));
 
   return (
     <section
       ref={containerRef}
-      className='relative z-10 overflow-hidden pb-5 pt-8 sm:pb-6 sm:pt-10 md:pb-8 md:pt-12'
+      className='relative z-10 overflow-hidden bg-neutral-50 pb-5 pt-3 sm:pb-6 sm:pt-4 md:pb-8 md:pt-5'
     >
       <div className='grid items-center'>
         {/* PROJECT SLIDERS */}
 
-        <div className='relative bg-background py-2 md:py-3'>
+        <div className='relative bg-neutral-50 py-2 md:py-3'>
           {/* FIRST ROW */}
 
           <motion.div
-            className='mb-2 flex gap-2 md:mb-3 md:gap-3'
+            className='mb-2 flex w-max gap-2 md:mb-3 md:gap-3'
             style={{
-              width: '120vw',
               x: transformX1,
             }}
           >
@@ -47,9 +65,8 @@ export function Project() {
           {/* SECOND ROW */}
 
           <motion.div
-            className='flex gap-2 md:gap-3'
+            className='flex w-max gap-2 md:gap-3'
             style={{
-              width: '120vw',
               x: transformX2,
             }}
           >

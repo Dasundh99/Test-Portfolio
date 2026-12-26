@@ -66,7 +66,7 @@ export function Description() {
           <div className='order-1 flex flex-col lg:order-2 lg:py-8'>
             {/* SECTION LABEL */}
             <ParallaxFade>
-              <p className='mb-3 text-[10px] font-medium uppercase tracking-[0.2em] text-black/40'>
+              <p className='section-eyebrow mb-3 font-medium uppercase text-black/40'>
                 Fashion design · Research · Education
               </p>
             </ParallaxFade>
@@ -90,11 +90,10 @@ export function Description() {
               <Balancer
                 as='p'
                 className='
+                section-copy
                 mt-7
                 max-w-xl
-                text-base
                 font-normal
-                leading-[1.75]
                 text-black/70
                 md:mt-8
               '
@@ -116,11 +115,11 @@ export function Description() {
               {/* SUPPORTING TEXT */}
               <ParallaxFade>
                 <div>
-                  <span className='mb-2 block text-[10px] font-medium uppercase tracking-[0.2em] text-black/60'>
+                  <span className='section-eyebrow mb-2 block font-medium uppercase text-black/60'>
                     More about my work
                   </span>
 
-                  <p className='max-w-[280px] text-xs leading-[1.65] text-black/55'>
+                  <p className='section-card-copy max-w-[280px] text-black/55'>
                     Read about my background, creative journey and approach to
                     design.
                   </p>

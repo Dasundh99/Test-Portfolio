@@ -1,28 +1,26 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  FlaskConical,
-  GraduationCap,
-  Palette,
-  Users,
-} from 'lucide-react';
+import { FlaskConical, GraduationCap, Palette, Users } from 'lucide-react';
+import Image from 'next/image';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
 
 const education = [
   {
     title: 'Bachelor of Design',
-    detail: 'Creative and academic foundation',
+    detail: 'Creative foundation',
+    institution: 'University of Moratuwa',
   },
   {
     title: "Master's Degree",
-    detail: 'Research-led study and critical inquiry',
+    detail: 'Research & inquiry',
+    institution: 'University of Moratuwa',
   },
   {
     title: 'Teaching Certificate',
-    detail: 'Professional teaching practice',
+    detail: 'Professional practice',
+    institution: 'Professional qualification',
   },
 ];
 
@@ -54,161 +52,175 @@ const experience = [
   },
 ];
 
-const forwardItems = [
-  'Deepen my research practice',
-  'Expand my teaching experience',
-  'Create work with meaningful impact',
+const aspirations = [
+  'Deepen research practice',
+  'Expand teaching experience',
+  'Create meaningful impact',
 ];
 
 export function Journey() {
   return (
-    <section className='section-spacing w-full overflow-hidden bg-white text-black'>
+    <section className='section-spacing w-full overflow-hidden bg-white text-[#222]'>
       <div className='container'>
-        <header className='grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(280px,.7fr)] md:items-end'>
+        {/* HEADER */}
+        <div className='mb-10 grid gap-5 md:grid-cols-[1.1fr_0.9fr] md:items-end'>
           <div>
             <ParallaxFade>
-              <span className='mb-4 block text-[10px] font-medium uppercase tracking-[0.25em] text-black/40'>
+              <span className='mb-3 block text-[9px] uppercase tracking-[0.24em] text-black/40'>
                 My Journey
               </span>
-            </ParallaxFade>
 
-            <ParallaxFade>
-              <h2 className='section-heading max-w-4xl overflow-visible py-[0.08em]'>
-                <ParallaxReveal paragraph='Where I started, what I have built, and where I am going.' />
+              <h2 className='section-heading max-w-2xl'>
+                <ParallaxReveal paragraph='A journey shaped by creativity and discovery.' />
               </h2>
             </ParallaxFade>
           </div>
 
           <ParallaxFade>
-            <p className='max-w-xl text-[13px] leading-[1.75] text-black/60 md:pb-1'>
-              A continuous path from academic study to creative practice,
-              research, and teaching.
+            <p className='max-w-md text-[12px] leading-[1.9] text-black/55 md:ml-auto md:pb-1'>
+              Every stage of my journey has contributed to the way I approach
+              fashion, education and creative research. From developing a
+              foundation in design to exploring new ideas through teaching and
+              academic practice, each experience continues to shape my
+              perspective, strengthen my curiosity and inspire the work I
+              pursue.
             </p>
           </ParallaxFade>
-        </header>
+        </div>
 
-        <div className='mt-12 grid grid-cols-1 lg:mt-16 lg:grid-cols-[1fr_24px_1.25fr_24px_1fr] lg:items-stretch'>
-          {/* LEARN */}
+        {/* TWO-COLUMN CONTENT */}
+        <div className='grid gap-10 md:grid-cols-2 md:gap-14'>
+          {/* EDUCATION */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55 }}
-            className='rounded-xl border border-black/[0.08] p-5 md:p-6'
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
           >
-            <div className='flex items-baseline justify-between border-b border-black/10 pb-4'>
-              <h3 className='text-[16px] font-medium'>Learn</h3>
-              <span className='text-[9px] uppercase tracking-[0.18em] text-black/35'>
-                Foundations
-              </span>
+            <div className='mb-6 flex items-center justify-between'>
+              <h3 className='text-[11px] font-medium uppercase tracking-[0.17em]'>
+                Education
+              </h3>
+              <GraduationCap
+                size={17}
+                strokeWidth={1.3}
+                className='text-black/40'
+              />
             </div>
 
-            <ol className='mt-5 space-y-5'>
-              {education.map((item, index) => (
-                <li
-                  key={item.title}
-                  className='grid grid-cols-[28px_1fr] gap-3'
-                >
-                  <span className='text-[10px] font-medium text-black/35'>
-                    0{index + 1}
-                  </span>
-                  <div>
-                    <h4 className='text-[13px] font-medium leading-tight'>
-                      {item.title}
-                    </h4>
-                    <p className='mt-1 text-[10.5px] leading-[1.55] text-black/50'>
-                      {item.detail}
-                    </p>
+            <div className='grid grid-cols-1 gap-5'>
+              <div className='relative aspect-[2/1] w-full overflow-hidden rounded-sm bg-neutral-100'>
+                <Image
+                  src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787821876/pexels-ketut-subiyanto-4965010.jpg'
+                  alt='Academic and creative journey'
+                  fill
+                  sizes='(max-width: 768px) 100vw, 45vw'
+                  className='object-cover'
+                />
+              </div>
+
+              <div className='grid gap-4 sm:grid-cols-3'>
+                {education.map((item, index) => (
+                  <div key={item.title} className='flex items-start gap-2'>
+                    <span className='pt-1 text-[9px] text-black/35'>
+                      0{index + 1}
+                    </span>
+
+                    <div className='min-w-0 flex-1'>
+                      <h4 className='text-[12px] font-medium tracking-tight'>
+                        {item.title}
+                      </h4>
+                      <p className='mt-1 text-[10px] leading-relaxed text-black/45'>
+                        {item.detail}
+                      </p>
+                      <p className='mt-2 text-[9px] font-medium leading-relaxed text-black/55'>
+                        {item.institution}
+                      </p>
+                    </div>
                   </div>
-                </li>
-              ))}
-            </ol>
+                ))}
+              </div>
+            </div>
           </motion.div>
 
-          <div className='hidden items-center justify-center lg:flex'>
-            <ArrowRight size={18} strokeWidth={1.2} className='text-black/25' />
-          </div>
-
-          {/* APPLY */}
+          {/* EXPERIENCE */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className='mt-4 rounded-xl bg-neutral-100 p-5 md:p-6 lg:mt-0'
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <div className='flex items-baseline justify-between border-b border-black/10 pb-4'>
-              <h3 className='text-[16px] font-medium'>Apply</h3>
-              <span className='text-[9px] uppercase tracking-[0.18em] text-black/35'>
-                Practice
-              </span>
+            <div className='mb-6 flex items-center justify-between'>
+              <h3 className='text-[11px] font-medium uppercase tracking-[0.17em]'>
+                Professional Experience
+              </h3>
+
+              <span className='text-[9px] text-black/35'>2021 — Present</span>
             </div>
 
-            <ol className='mt-5 divide-y divide-black/[0.08]'>
-              {experience.map(item => {
+            <div className='space-y-2'>
+              {experience.map((item, index) => {
                 const Icon = item.icon;
 
                 return (
-                  <li
-                    key={`${item.title}-${item.period}`}
-                    className='grid grid-cols-[32px_1fr] gap-3 py-3 first:pt-0 last:pb-0'
+                  <motion.div
+                    key={item.title}
+                    initial={{ opacity: 0, x: 12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.07 }}
+                    className='group flex items-center gap-4 rounded-sm px-3 py-4 transition-colors duration-300 hover:bg-[#f7f7f5]'
                   >
-                    <div className='flex size-8 items-center justify-center rounded-full border border-black/10 bg-white'>
-                      <Icon size={13} strokeWidth={1.5} aria-hidden='true' />
+                    <div className='flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f4f4f1]'>
+                      <Icon
+                        size={15}
+                        strokeWidth={1.4}
+                        className='text-black/55'
+                      />
                     </div>
-                    <div className='min-w-0'>
-                      <span className='block text-[8px] uppercase tracking-[0.14em] text-black/35'>
-                        {item.period}
-                      </span>
-                      <h4 className='mt-1 text-[12.5px] font-medium leading-tight'>
+
+                    <div className='min-w-0 flex-1'>
+                      <h4 className='text-[12px] font-medium tracking-tight'>
                         {item.title}
                       </h4>
+
+                      <span className='mt-1 block text-[9px] text-black/40'>
+                        {item.period}
+                      </span>
                     </div>
-                  </li>
+                  </motion.div>
                 );
               })}
-            </ol>
-          </motion.div>
-
-          <div className='hidden items-center justify-center lg:flex'>
-            <ArrowRight size={18} strokeWidth={1.2} className='text-black/25' />
-          </div>
-
-          {/* FORWARD */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className='mt-4 rounded-xl border border-black/[0.08] bg-neutral-50 p-5 md:p-6 lg:mt-0'
-          >
-            <div className='flex items-baseline justify-between border-b border-black/10 pb-4'>
-              <h3 className='text-[16px] font-medium'>Move forward</h3>
-              <span className='text-[9px] uppercase tracking-[0.18em] text-black/35'>
-                Next
-              </span>
             </div>
-
-            <ul className='mt-5 space-y-3'>
-              {forwardItems.map((item, index) => (
-                <li
-                  key={item}
-                  className='grid grid-cols-[24px_1fr] gap-2 rounded-lg border border-black/[0.06] bg-white p-3 text-[12px] leading-[1.45]'
-                >
-                  <span className='text-[9px] text-black/35'>0{index + 1}</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </motion.div>
         </div>
 
-        <div className='mt-5 flex items-center gap-3 text-[9px] uppercase tracking-[0.18em] text-black/35 lg:hidden'>
-          <span>Learn</span>
-          <ArrowRight size={12} />
-          <span>Apply</span>
-          <ArrowRight size={12} />
-          <span>Move forward</span>
+        {/* LOOKING AHEAD */}
+        <div className='mt-14 grid gap-6 border-t border-black/10 pt-8 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-14'>
+          <div>
+            <h3 className='mb-4 text-[11px] font-medium uppercase tracking-[0.17em]'>
+              Looking Ahead
+            </h3>
+            <p className='max-w-md text-[20px] font-light leading-snug tracking-tight'>
+              Exploring new possibilities through knowledge and creativity.
+            </p>
+          </div>
+
+          <div className='grid border-t border-black/10 sm:grid-cols-3 md:border-t-0'>
+            {aspirations.map((item, index) => (
+              <div
+                key={item}
+                className='border-b border-black/10 py-3 sm:border-b-0 sm:border-l sm:border-black/10 sm:px-4 md:py-0'
+              >
+                <span className='mb-3 block text-[8px] text-black/30'>
+                  0{index + 1}
+                </span>
+                <span className='text-[10.5px] leading-normal text-black/55'>
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

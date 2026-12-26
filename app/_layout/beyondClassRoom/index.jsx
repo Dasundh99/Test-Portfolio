@@ -100,13 +100,12 @@ export function BeyondClassRoom() {
           <ParallaxFade>
             <p
               className='
+                section-copy
                 mt-5
                 max-w-md
-                text-[11px]
                 leading-[1.65]
                 text-black/55
                 md:mt-6
-                md:text-[13px]
               '
             >
               Learning does not end when the classroom does. Every experience,

@@ -37,7 +37,9 @@ export function SocialInfo() {
         <div className='shrink-0'>
           <ListTitle>Version</ListTitle>
 
-          <p className='mt-3 text-sm'>{new Date().getFullYear()} © Edition</p>
+          <p className='section-card-copy mt-3'>
+            {new Date().getFullYear()} © Edition
+          </p>
         </div>
 
         {/* Socials */}

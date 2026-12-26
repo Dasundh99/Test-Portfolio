@@ -85,23 +85,20 @@ const gridClasses = [
 
 export function DesignProjectsTwo() {
   return (
-    <article className='section-spacing relative bg-neutral-50 pt-0 text-black'>
+    <article className='relative bg-neutral-50 pb-6 pt-0 text-black md:pb-8'>
       <div className='container relative'>
         {/* =====================================================
             PAGE TITLE
         ===================================================== */}
         <ParallaxFade>
-          <div className='mb-10 md:mb-14 lg:mb-16'>
+          <div className='mb-6 md:mb-8 lg:mb-10'>
             <h2
               className='
+                section-eyebrow
                 overflow-visible
                 py-2
-                text-[11px]
                 uppercase
-                leading-[1.1]
-                tracking-[0.2em]
                 text-black/50
-                md:text-xs
               '
             >
               <ParallaxReveal paragraph='Continues . . .' />
@@ -115,6 +112,7 @@ export function DesignProjectsTwo() {
         <div
           className='
             grid
+            grid-flow-dense
             auto-rows-[90px]
             grid-cols-2
             gap-2
@@ -248,10 +246,10 @@ export function DesignProjectsTwo() {
         ===================================================== */}
         <div
           className='
-            mt-12
+            mt-8
             text-center
-            md:mt-16
-            lg:mt-20
+            md:mt-10
+            lg:mt-12
           '
         >
           <div className='mx-auto flex max-w-2xl flex-col items-center'>

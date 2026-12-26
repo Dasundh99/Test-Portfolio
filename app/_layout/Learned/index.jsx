@@ -63,7 +63,7 @@ export function Learned() {
         {/* HEADER */}
         <header className='mb-16 md:mb-24'>
           <ParallaxFade>
-            <span className='mb-4 block text-[10px] font-medium uppercase tracking-[0.25em] text-black/40 sm:text-[11px]'>
+            <span className='section-eyebrow mb-4 block font-medium uppercase text-black/40'>
               Professional & Academic Journey
             </span>
           </ParallaxFade>

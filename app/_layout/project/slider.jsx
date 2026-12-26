@@ -25,9 +25,9 @@ export function ProjectSlider({ type, source }) {
 
   return (
     <Center
-      className='relative w-1/4 rounded'
+      className='relative shrink-0 rounded'
       style={{
-        minWidth: '150px',
+        width: 'clamp(150px, 24vw, 22rem)',
         height: 'clamp(10rem, 24vw, 22rem)',
       }}
     >

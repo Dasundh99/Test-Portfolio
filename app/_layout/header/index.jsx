@@ -67,7 +67,7 @@ export function Header() {
             <div className='flex flex-col justify-center'>
               {/* GREETING */}
               <ParallaxFade>
-                <p className='mb-3 text-sm font-medium tracking-[0.06em] text-black/55'>
+                <p className='section-eyebrow mb-3 font-medium uppercase text-black/55'>
                   <ParallaxReveal paragraph="Hello, I'm" />
                 </p>
               </ParallaxFade>
@@ -93,11 +93,11 @@ export function Header() {
               {/* IDENTITY */}
               <ParallaxFade>
                 <div className='mt-7 border-l border-black/20 pl-5'>
-                  <p className='text-xs font-semibold uppercase tracking-[0.16em]'>
+                  <p className='section-eyebrow font-semibold uppercase'>
                     Fashion Educator
                   </p>
 
-                  <p className='mt-2 text-xs font-normal uppercase tracking-[0.16em] text-black/55'>
+                  <p className='section-eyebrow mt-2 font-normal uppercase text-black/55'>
                     Researcher & Designer
                   </p>
                 </div>
@@ -105,7 +105,7 @@ export function Header() {
 
               {/* DESCRIPTION */}
               <ParallaxFade>
-                <p className='mt-5 max-w-[430px] text-base font-normal leading-[1.75] text-black/65'>
+                <p className='section-copy mt-5 max-w-[430px] font-normal text-black/65'>
                   Exploring the relationship between creative practice,
                   knowledge, culture, materials, and contemporary fashion
                   through education, research, and design.
@@ -115,13 +115,11 @@ export function Header() {
 
             {/* LOCATION */}
             <div className='mt-6'>
-              <p className='text-[11px] font-medium uppercase tracking-[0.16em] text-black/45'>
+              <p className='section-eyebrow font-medium uppercase text-black/45'>
                 Based in
               </p>
 
-              <p className='mt-1.5 text-xs uppercase tracking-[0.12em]'>
-                Sri Lanka
-              </p>
+              <p className='section-eyebrow mt-1.5 uppercase'>Sri Lanka</p>
             </div>
           </div>
 

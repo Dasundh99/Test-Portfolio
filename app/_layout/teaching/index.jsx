@@ -103,12 +103,11 @@ export function Teaching() {
             <ParallaxFade>
               <p
                 className='
+                  section-copy
                   mt-5
                   max-w-sm
-                  text-[13px]
                   leading-[1.65]
                   text-black/60
-                  md:text-[14px]
                 '
               >
                 Teaching is not simply about passing knowledge forward. It is a
@@ -219,13 +218,12 @@ export function Teaching() {
                       {/* TITLE */}
                       <h3
                         className='
+                          section-card-title
                           mt-3.5
-                          text-sm
                           uppercase
                           leading-tight
                           tracking-[-0.01em]
                           text-black
-                          md:text-[15px]
                         '
                       >
                         {item.title}
@@ -234,12 +232,11 @@ export function Teaching() {
                       {/* DESCRIPTION */}
                       <p
                         className='
+                          section-card-copy
                           mt-1.5
                           max-w-sm
-                          text-xs
                           leading-[1.6]
                           text-black/50
-                          md:text-[13px]
                         '
                       >
                         {item.description}

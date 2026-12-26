@@ -121,6 +121,27 @@
     text-transform: uppercase;
   }
 
+  .section-eyebrow {
+    font-size: 9px;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+  }
+
+  .section-copy {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .section-card-title {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .section-card-copy {
+    font-size: 10.5px;
+    line-height: 1.65;
+  }
+
   .surface {
     border: 1px solid rgb(23 23 23 / 8%);
     border-radius: 1.25rem;
