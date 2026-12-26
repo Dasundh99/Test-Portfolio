@@ -72,12 +72,15 @@ export function BeyondClassRoom() {
           className='
             flex
             aspect-[4/3]
+            min-h-[240px]
             flex-col
             items-center
             justify-center
             bg-white
             px-6
             text-center
+            sm:aspect-[4/3]
+            sm:min-h-0
             md:p-8
             lg:p-8
           '

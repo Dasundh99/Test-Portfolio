@@ -196,7 +196,7 @@ export function Journey() {
         </div>
 
         {/* LOOKING AHEAD */}
-        <div className='mt-14 grid gap-6 border-t border-black/10 pt-8 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-14'>
+        <div className='mt-10 grid gap-6 border-t border-black/10 pt-7 md:mt-14 md:grid-cols-[1fr_1.1fr] md:items-start md:gap-14 md:pt-8'>
           <div>
             <h3 className='mb-4 text-[11px] font-medium uppercase tracking-[0.17em]'>
               Looking Ahead

@@ -60,8 +60,8 @@ export function Header() {
       </nav>
 
       {/* HERO */}
-      <section className='section-spacing container relative py-10 pb-24'>
-        <div className='grid grid-cols-1 gap-7 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
+      <section className='section-spacing container relative py-8 pb-16 md:py-10 md:pb-24'>
+        <div className='grid grid-cols-1 gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
           {/* LEFT CONTENT */}
           <div className='flex flex-col justify-center'>
             <div className='flex flex-col justify-center'>
@@ -129,7 +129,7 @@ export function Header() {
               initial={{ opacity: 0, scale: 0.97, y: 25 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.2, delay: 0.2, ease }}
-              className='relative h-[380px] w-full overflow-hidden rounded-2xl bg-[#eeede9] shadow-sm sm:h-[460px] md:h-[540px] lg:h-[580px]'
+              className='relative h-[300px] w-full overflow-hidden rounded-2xl bg-[#eeede9] shadow-sm sm:h-[380px] md:h-[540px] lg:h-[580px]'
             >
               <Image
                 src='https://res.cloudinary.com/d2kn5xts/image/upload/v1787821876/pexels-ketut-subiyanto-4965010.jpg'

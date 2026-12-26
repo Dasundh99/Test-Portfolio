@@ -75,7 +75,7 @@ export function Research() {
     <section className='w-full overflow-hidden bg-neutral-50 py-8 text-black md:py-10'>
       <div className='container'>
         {/* INTRO */}
-        <header className='mb-6 grid gap-2 md:grid-cols-[1.2fr_.8fr] md:items-end'>
+        <header className='mb-6 grid gap-4 md:grid-cols-[1.2fr_.8fr] md:items-end md:gap-2'>
           <div>
             <ParallaxFade>
               <span className='mb-1 block text-[9px] uppercase tracking-[0.2em] text-black/40'>

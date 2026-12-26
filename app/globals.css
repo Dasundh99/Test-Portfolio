@@ -142,6 +142,40 @@
     line-height: 1.65;
   }
 
+  @media (max-width: 767px) {
+    :root {
+      --page-gutter: 1rem;
+      --section-space: 3rem;
+      --page-zoom: 1;
+    }
+
+    html {
+      zoom: 1;
+    }
+
+    .section-heading {
+      font-size: clamp(1.9rem, 9vw, 2.65rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .section-copy {
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .section-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  @media (max-width: 374px) {
+    :root {
+      --page-gutter: 0.75rem;
+    }
+  }
+
   .surface {
     border: 1px solid rgb(23 23 23 / 8%);
     border-radius: 1.25rem;

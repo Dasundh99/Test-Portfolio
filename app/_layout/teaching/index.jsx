@@ -80,7 +80,7 @@ export function Teaching() {
   return (
     <article className='section-spacing relative bg-neutral-50 text-black'>
       <div className='container relative'>
-        <div className='grid grid-cols-1 items-stretch gap-10 lg:grid-cols-[30%_70%] lg:gap-0'>
+        <div className='grid grid-cols-1 items-stretch gap-8 md:gap-10 lg:grid-cols-[30%_70%] lg:gap-0'>
           {/* =====================================================
               LEFT COLUMN
           ===================================================== */}
@@ -119,7 +119,7 @@ export function Teaching() {
             {/* =================================================
                 THREE TEACHING CARDS
             ================================================= */}
-            <div className='mt-8 space-y-2.5 md:mt-10'>
+            <div className='mt-6 space-y-2.5 md:mt-10'>
               {teachingItems.map((item, index) => {
                 const Icon = item.icon;
 

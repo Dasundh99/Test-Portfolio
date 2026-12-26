@@ -246,7 +246,7 @@ export function DesignProjectsTwo() {
         ===================================================== */}
         <div
           className='
-            mt-8
+            mt-7
             text-center
             md:mt-10
             lg:mt-12
