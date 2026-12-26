@@ -176,6 +176,99 @@
     }
   }
 
+  .fashion-thread {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: fashion-thread-draw 9s ease-in-out infinite;
+  }
+
+  .fashion-stitches {
+    opacity: 0.25;
+  }
+
+  .fashion-sketch-draw {
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    animation: fashion-thread-draw 10s ease-in-out infinite;
+  }
+
+  .textile-lines {
+    opacity: 0.22;
+    animation: textile-weave 8s ease-in-out infinite;
+  }
+
+  .pattern-lines {
+    opacity: 0.55;
+    stroke-dasharray: 4 5;
+    animation: pattern-flow 12s linear infinite;
+  }
+
+  .header-scissors {
+    transform-origin: 142px 35px;
+    animation: scissors-cut 3.2s ease-in-out infinite;
+  }
+
+  @keyframes scissors-cut {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes fashion-thread-draw {
+    0%,
+    12% {
+      stroke-dashoffset: 520;
+    }
+    55%,
+    78% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -520;
+    }
+  }
+
+  @keyframes textile-weave {
+    0%,
+    100% {
+      transform: translateX(-3px);
+      opacity: 0.16;
+    }
+    50% {
+      transform: translateX(3px);
+      opacity: 0.28;
+    }
+  }
+
+  @keyframes pattern-flow {
+    to {
+      stroke-dashoffset: -90;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fashion-thread,
+    .fashion-sketch-draw,
+    .textile-lines,
+    .pattern-lines,
+    .header-scissors {
+      animation: none;
+    }
+
+    .header-scissors {
+      animation: none;
+    }
+
+    .fashion-thread,
+    .fashion-sketch-draw {
+      stroke-dashoffset: 0;
+    }
+  }
+
   .surface {
     border: 1px solid rgb(23 23 23 / 8%);
     border-radius: 1.25rem;

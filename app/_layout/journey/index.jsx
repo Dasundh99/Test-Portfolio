@@ -60,7 +60,7 @@ const aspirations = [
 
 export function Journey() {
   return (
-    <section className='section-spacing w-full overflow-hidden bg-white text-[#222]'>
+    <section className='section-spacing relative w-full overflow-hidden bg-white text-[#222]'>
       <div className='container'>
         {/* HEADER */}
         <div className='mb-10 grid gap-5 md:grid-cols-[1.1fr_0.9fr] md:items-end'>

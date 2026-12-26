@@ -5,7 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ParallaxFade, ParallaxReveal } from '@/components';
+import { FashionDecoration, ParallaxFade, ParallaxReveal } from '@/components';
 import { Transition } from '@/layout';
 
 const approachItems = [
@@ -92,7 +92,7 @@ export default function AboutContent() {
             </ParallaxFade>
 
             {/* MAIN TITLE */}
-            <div className='max-w-5xl overflow-visible'>
+            <div className='relative max-w-5xl overflow-visible'>
               {titleLines.map((line, index) => (
                 <div key={line} className='overflow-visible'>
                   <motion.div
@@ -125,6 +125,10 @@ export default function AboutContent() {
                   </motion.div>
                 </div>
               ))}
+              <FashionDecoration
+                variant='sketch'
+                className='pointer-events-none absolute -right-8 top-1/2 hidden h-40 w-28 -translate-y-1/2 text-black/20 md:block lg:-right-16 lg:h-52 lg:w-36'
+              />
             </div>
           </div>
 

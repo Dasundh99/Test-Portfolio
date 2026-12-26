@@ -72,7 +72,7 @@ export function Research() {
   const activeResearch = researchAreas[activeIndex];
 
   return (
-    <section className='w-full overflow-hidden bg-neutral-50 py-8 text-black md:py-10'>
+    <section className='relative w-full overflow-hidden bg-neutral-50 py-8 text-black md:py-10'>
       <div className='container'>
         {/* INTRO */}
         <header className='mb-6 grid gap-4 md:grid-cols-[1.2fr_.8fr] md:items-end md:gap-2'>
