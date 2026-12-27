@@ -1,35 +1,25 @@
 'use client';
 
-import { useState } from 'react';
+import { createContext, useEffect, useState } from 'react';
 
-import { AnimatePresence } from 'framer-motion';
-import { usePathname } from 'next/navigation';
+import { useLenis } from '@/hooks';
 
-import { useLenis, useTimeOut } from '@/hooks';
-
-import { Preloader } from './preloader';
+export const InitialLoaderContext = createContext(false);
 
 /** @param {import('react').PropsWithChildren<unknown>} */
 export function Transition({ children }) {
-  const [isLoading, setLoading] = useState(true);
-  const pathname = usePathname();
+  const [initialLoaderFinished, setInitialLoaderFinished] = useState(false);
 
   useLenis();
-  useTimeOut({
-    callback: () => {
-      setLoading(false);
-      window.scrollTo(0, 0);
-    },
-    duration: 2000,
-    deps: [],
-  });
+  useEffect(() => {
+    const timer = setTimeout(() => setInitialLoaderFinished(true), 450);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <div key={pathname} className='overflow-hidden'>
-      <AnimatePresence mode='wait'>
-        {isLoading ? <Preloader /> : null}
-      </AnimatePresence>
+    <InitialLoaderContext.Provider value={initialLoaderFinished}>
       {children}
-    </div>
+    </InitialLoaderContext.Provider>
   );
 }

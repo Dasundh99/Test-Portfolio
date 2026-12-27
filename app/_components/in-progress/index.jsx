@@ -1,4 +1,5 @@
-import { Center, ParallaxSlider } from '@/components';
+import { ParallaxSlider } from '../parallax';
+import { Center } from '../stack';
 
 /** @param {import('react').PropsWithChildren<unknown>} */
 export function InProgress({ children }) {

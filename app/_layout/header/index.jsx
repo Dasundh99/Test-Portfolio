@@ -1,15 +1,48 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useContext, useEffect, useRef, useState } from 'react';
+
+import { motion, useInView } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
 
+import { InitialLoaderContext } from '../transition';
+
 const ease = [0.22, 1, 0.36, 0.6];
 
-function FashionSketch() {
+export function FashionSketch({
+  className = 'pointer-events-none absolute inset-0 z-0 flex items-center justify-end opacity-5 md:relative md:inset-auto md:mt-5 md:justify-center md:opacity-100',
+  svgClassName = 'h-[250px] w-[185px] overflow-visible sm:h-[205px] sm:w-[150px]',
+}) {
+  const sketchRef = useRef(null);
+  const [pageReady, setPageReady] = useState(false);
+  const initialLoaderFinished = useContext(InitialLoaderContext);
+
+  const isInView = useInView(sketchRef, {
+    once: false,
+    amount: 0.3,
+  });
+
+  // Wait until the browser page load is complete.
+  useEffect(() => {
+    const activateAnimation = () => setPageReady(true);
+
+    if (document.readyState === 'complete') {
+      activateAnimation();
+    } else {
+      window.addEventListener('load', activateAnimation, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener('load', activateAnimation);
+    };
+  }, []);
+
+  const shouldAnimate = pageReady && initialLoaderFinished && isInView;
+
   const stroke = {
     fill: 'none',
     stroke: '#292929',
@@ -19,11 +52,24 @@ function FashionSketch() {
   };
 
   const draw = (delay, duration = 1.8) => ({
-    initial: { pathLength: 0, opacity: 0 },
-    animate: { pathLength: 1, opacity: 1 },
+    initial: {
+      pathLength: 0,
+      opacity: 0,
+    },
+    animate: {
+      pathLength: 1,
+      opacity: 1,
+    },
     transition: {
-      pathLength: { duration, delay, ease: 'easeInOut' },
-      opacity: { duration: 0.3, delay },
+      pathLength: {
+        duration,
+        delay,
+        ease: 'easeInOut',
+      },
+      opacity: {
+        duration: 0.3,
+        delay,
+      },
     },
   });
 
@@ -40,12 +86,18 @@ function FashionSketch() {
       d: 'M68 38 C61 51 62 66 70 78 C74 84 76 89 76 95 M106 39 C115 53 113 68 105 80 C101 86 100 91 101 96',
       delay: 0.55,
     },
-    { d: 'M80 65 C80 76 78 82 73 88 M96 65 C96 76 99 82 104 87', delay: 0.75 },
+    {
+      d: 'M80 65 C80 76 78 82 73 88 M96 65 C96 76 99 82 104 87',
+      delay: 0.75,
+    },
     {
       d: 'M73 87 C63 88 53 94 47 103 C42 112 38 123 34 136 M104 87 C114 89 124 96 130 106 C135 116 140 126 144 136',
       delay: 0.95,
     },
-    { d: 'M73 87 C78 92 84 96 89 96 C95 96 100 92 104 87', delay: 1.1 },
+    {
+      d: 'M73 87 C78 92 84 96 89 96 C95 96 100 92 104 87',
+      delay: 1.1,
+    },
     {
       d: 'M47 103 C58 111 72 115 89 115 C107 115 120 111 130 106',
       delay: 1.25,
@@ -83,116 +135,171 @@ function FashionSketch() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, delay: 0.6 }}
-      className='pointer-events-none absolute inset-0 z-0 flex items-center justify-end opacity-5 md:relative md:inset-auto md:mt-5 md:justify-center md:opacity-100'
+      ref={sketchRef}
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: shouldAnimate ? 1 : 0,
+      }}
+      transition={{
+        duration: shouldAnimate ? 0.8 : 0,
+      }}
+      className={className}
     >
       <motion.div
-        animate={{ y: [0, -4, 0] }}
+        animate={shouldAnimate ? { y: [0, -4, 0] } : { y: 0 }}
         transition={{
           duration: 5,
-          repeat: Infinity,
+          repeat: shouldAnimate ? Infinity : 0,
           ease: 'easeInOut',
         }}
         className='relative'
       >
         <svg
+          key={shouldAnimate ? 'drawing' : 'reset'}
           viewBox='0 0 180 245'
           xmlns='http://www.w3.org/2000/svg'
           fill='none'
-          className='h-[250px] w-[185px] overflow-visible sm:h-[205px] sm:w-[150px]'
+          className={svgClassName}
           aria-hidden='true'
         >
-          {paths.map((path, index) => (
-            <motion.path
-              key={index}
-              d={path.d}
-              {...stroke}
-              {...draw(path.delay, path.duration)}
-            />
-          ))}
+          {/* MAIN SKETCH OUTLINE */}
+          {shouldAnimate &&
+            paths.map((path, index) => (
+              <motion.path
+                key={index}
+                d={path.d}
+                {...stroke}
+                {...draw(path.delay, path.duration || 1.8)}
+              />
+            ))}
 
+          {/* FACIAL DETAILS */}
           <motion.g
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.65 }}
-            transition={{ delay: 2.7, duration: 1 }}
+            animate={{ opacity: shouldAnimate ? 0.65 : 0 }}
+            transition={{
+              delay: shouldAnimate ? 2.7 : 0,
+              duration: shouldAnimate ? 1 : 0,
+            }}
             stroke='#292929'
             strokeWidth='0.75'
             strokeLinecap='round'
             fill='none'
           >
-            <path d='M78 43 Q81 45 84 43' />
-            <path d='M96 43 Q99 45 102 43' />
-            <path d='M89 46 L87 52' />
-            <path d='M84 57 Q90 60 96 56' />
+            {shouldAnimate && (
+              <>
+                <path d='M78 43 Q81 45 84 43' />
+                <path d='M96 43 Q99 45 102 43' />
+                <path d='M89 46 L87 52' />
+                <path d='M84 57 Q90 60 96 56' />
+              </>
+            )}
           </motion.g>
 
+          {/* HAIR DETAILS */}
           <motion.g
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.55 }}
-            transition={{ delay: 2.8, duration: 1.2 }}
+            animate={{ opacity: shouldAnimate ? 0.55 : 0 }}
+            transition={{
+              delay: shouldAnimate ? 2.8 : 0,
+              duration: shouldAnimate ? 1.2 : 0,
+            }}
             stroke='#555'
             strokeWidth='0.7'
             strokeLinecap='round'
             fill='none'
           >
-            <path d='M71 28 C79 17 96 16 106 29' />
-            <path d='M70 39 C73 25 82 19 89 17' />
-            <path d='M105 37 C109 50 108 64 102 74' />
-            <path d='M69 51 C67 65 70 75 76 83' />
+            {shouldAnimate && (
+              <>
+                <path d='M71 28 C79 17 96 16 106 29' />
+                <path d='M70 39 C73 25 82 19 89 17' />
+                <path d='M105 37 C109 50 108 64 102 74' />
+                <path d='M69 51 C67 65 70 75 76 83' />
+              </>
+            )}
           </motion.g>
 
+          {/* GARMENT CONSTRUCTION DETAILS */}
           <motion.g
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.65 }}
-            transition={{ delay: 3, duration: 1.5 }}
+            animate={{ opacity: shouldAnimate ? 0.65 : 0 }}
+            transition={{
+              delay: shouldAnimate ? 3 : 0,
+              duration: shouldAnimate ? 1.5 : 0,
+            }}
             stroke='#777'
             strokeWidth='0.65'
             strokeLinecap='round'
             fill='none'
           >
-            <path d='M73 91 Q89 105 105 91' />
-            <path d='M77 99 Q89 109 101 99' />
-            <path d='M89 116 C85 136 86 153 89 174' />
-            <path d='M96 119 C102 139 108 157 115 171' />
-            <path d='M68 130 C65 146 58 164 49 179' />
-            <path d='M110 132 C118 151 127 168 136 181' />
-            <path d='M82 184 C74 201 70 215 67 228' />
-            <path d='M99 184 C108 203 115 218 119 228' />
-            <path d='M39 222 Q89 241 141 222' />
+            {shouldAnimate && (
+              <>
+                <path d='M73 91 Q89 105 105 91' />
+                <path d='M77 99 Q89 109 101 99' />
+                <path d='M89 116 C85 136 86 153 89 174' />
+                <path d='M96 119 C102 139 108 157 115 171' />
+                <path d='M68 130 C65 146 58 164 49 179' />
+                <path d='M110 132 C118 151 127 168 136 181' />
+                <path d='M82 184 C74 201 70 215 67 228' />
+                <path d='M99 184 C108 203 115 218 119 228' />
+                <path d='M39 222 Q89 241 141 222' />
+              </>
+            )}
           </motion.g>
 
+          {/* FABRIC SHADING */}
           <motion.g
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.3 }}
-            transition={{ delay: 3.3, duration: 1.5 }}
+            animate={{ opacity: shouldAnimate ? 0.3 : 0 }}
+            transition={{
+              delay: shouldAnimate ? 3.3 : 0,
+              duration: shouldAnimate ? 1.5 : 0,
+            }}
             stroke='#777'
             strokeWidth='0.55'
             strokeLinecap='round'
+            fill='none'
           >
-            <path d='M47 191 L42 201' />
-            <path d='M52 194 L47 205' />
-            <path d='M57 197 L53 207' />
-            <path d='M125 194 L130 204' />
-            <path d='M130 191 L135 201' />
-            <path d='M135 188 L140 198' />
+            {shouldAnimate && (
+              <>
+                <path d='M47 191 L42 201' />
+                <path d='M52 194 L47 205' />
+                <path d='M57 197 L53 207' />
+                <path d='M125 194 L130 204' />
+                <path d='M130 191 L135 201' />
+                <path d='M135 188 L140 198' />
+              </>
+            )}
           </motion.g>
 
-          <motion.path
-            d='M22 229 Q89 247 157 227'
-            stroke='#999'
-            strokeWidth='0.65'
-            strokeLinecap='round'
-            fill='none'
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.6 }}
-            transition={{
-              delay: 3.5,
-              duration: 1.8,
-              ease: 'easeInOut',
-            }}
-          />
+          {/* FINAL SKETCH STROKE */}
+          {shouldAnimate && (
+            <motion.path
+              d='M22 229 Q89 247 157 227'
+              stroke='#999'
+              strokeWidth='0.65'
+              strokeLinecap='round'
+              fill='none'
+              initial={{
+                pathLength: 0,
+                opacity: 0,
+              }}
+              animate={{
+                pathLength: 1,
+                opacity: 0.6,
+              }}
+              transition={{
+                delay: 3.5,
+                pathLength: {
+                  duration: 1.8,
+                  ease: 'easeInOut',
+                },
+                opacity: {
+                  duration: 0.3,
+                },
+              }}
+            />
+          )}
         </svg>
       </motion.div>
     </motion.div>

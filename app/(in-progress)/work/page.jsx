@@ -1,5 +1,6 @@
 import { InProgress } from '@/components';
-import { Transition } from '@/layout';
+
+import { Transition } from '../../_layout/transition';
 
 /** @type {import('next').Metadata} */
 export const metadata = {

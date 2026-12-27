@@ -5,8 +5,10 @@ import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { FashionDecoration, ParallaxFade, ParallaxReveal } from '@/components';
-import { Transition } from '@/layout';
+import { ParallaxFade, ParallaxReveal } from '@/components';
+
+import { FashionSketch } from '../../_layout/header';
+import { Transition } from '../../_layout/transition';
 
 const approachItems = [
   {
@@ -125,9 +127,9 @@ export default function AboutContent() {
                   </motion.div>
                 </div>
               ))}
-              <FashionDecoration
-                variant='sketch'
-                className='pointer-events-none absolute -right-8 top-1/2 hidden h-40 w-28 -translate-y-1/2 text-black/20 md:block lg:-right-16 lg:h-52 lg:w-36'
+              <FashionSketch
+                className='pointer-events-none absolute -right-8 top-1/2 hidden -translate-y-1/2 md:block lg:-right-16'
+                svgClassName='h-40 w-28 overflow-visible text-black/20 lg:h-52 lg:w-36'
               />
             </div>
           </div>

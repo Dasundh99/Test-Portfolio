@@ -1,8 +1,73 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
+
+function ContactSketch() {
+  const paths = [
+    'M42 58 L130 58 L130 132 L42 132 Z',
+    'M42 58 L86 93 L130 58',
+    'M42 132 L75 99',
+    'M130 132 L97 99',
+    'M86 93 L42 58',
+    'M86 93 L130 58',
+    'M145 38 C171 46 166 83 145 96 C126 108 114 92 126 78 C137 65 166 66 174 49',
+    'M174 49 L181 43',
+    'M174 49 L181 55',
+  ];
+
+  return (
+    <motion.svg
+      aria-hidden='true'
+      viewBox='0 0 190 150'
+      fill='none'
+      className='pointer-events-none h-36 w-44 overflow-visible text-black/35 dark:text-white/35'
+      initial='hidden'
+      whileInView='visible'
+      viewport={{ once: true, amount: 0.35 }}
+    >
+      {paths.map((d, index) => (
+        <motion.path
+          key={d}
+          d={d}
+          stroke='currentColor'
+          strokeWidth={index >= 7 ? 1 : 0.85}
+          strokeLinecap='round'
+          strokeLinejoin='round'
+          variants={{
+            hidden: { pathLength: 0, opacity: 0 },
+            visible: {
+              pathLength: 1,
+              opacity: 1,
+              transition: {
+                duration: 1.2,
+                delay: index * 0.08,
+                ease: 'easeInOut',
+              },
+            },
+          }}
+        />
+      ))}
+      <motion.path
+        d='M154 94 C140 111 125 119 108 121'
+        stroke='currentColor'
+        strokeWidth='0.85'
+        strokeLinecap='round'
+        strokeDasharray='2 5'
+        variants={{
+          hidden: { pathLength: 0, opacity: 0 },
+          visible: {
+            pathLength: 1,
+            opacity: 0.7,
+            transition: { duration: 1, delay: 0.7 },
+          },
+        }}
+      />
+    </motion.svg>
+  );
+}
 
 export function UserDetails() {
   return (
@@ -11,7 +76,7 @@ export function UserDetails() {
         {/* Main Footer */}
         <div className='grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:gap-10'>
           {/* Left */}
-          <div>
+          <div className='relative'>
             {/* Availability */}
             <div className='mb-4 flex items-center gap-3'>
               <div className='relative size-10 overflow-hidden rounded-full ring-1 ring-black/10 dark:ring-white/10'>
@@ -41,6 +106,10 @@ export function UserDetails() {
               <br />
               <span className='ml-[7vw]'>together.</span>
             </h2>
+
+            <div className='mt-5 md:absolute md:right-4 md:top-14 md:mt-0 lg:right-12'>
+              <ContactSketch />
+            </div>
           </div>
 
           {/* Right */}

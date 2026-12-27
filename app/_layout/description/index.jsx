@@ -54,8 +54,6 @@ export function Description() {
             {/* INTRODUCTION */}
             <ParallaxFade>
               <div className='mb-5 flex items-center gap-3'>
-                <span className='size-1.5 rounded-full bg-black/50' />
-
                 <p className='section-eyebrow font-medium uppercase text-black/40'>
                   Fashion design · Research · Education
                 </p>

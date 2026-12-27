@@ -7,7 +7,8 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 
 import { ParallaxFade, ParallaxReveal } from '@/components';
-import { Transition } from '@/layout';
+
+import { Transition } from '../../_layout/transition';
 
 const contactItems = [
   {
@@ -29,6 +30,56 @@ const contactItems = [
     href: '#',
   },
 ];
+
+function HeaderSketch() {
+  const paths = [
+    'M26 50 H154 V126 H26 Z',
+    'M26 50 L90 104 L154 50',
+    'M26 126 L67 87',
+    'M154 126 L113 87',
+  ];
+
+  return (
+    <motion.div
+      className='h-32 w-44 md:h-40 md:w-52'
+      animate={{ y: [0, -8, 0], rotate: [0, -1.5, 0] }}
+      transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+    >
+      <motion.svg
+        aria-hidden='true'
+        viewBox='0 0 180 150'
+        fill='none'
+        className='size-full overflow-visible text-foreground/35'
+        initial='hidden'
+        whileInView='visible'
+        viewport={{ once: true, amount: 0.35 }}
+      >
+        {paths.map((d, index) => (
+          <motion.path
+            key={d}
+            d={d}
+            stroke='currentColor'
+            strokeWidth='1'
+            strokeLinecap='round'
+            strokeLinejoin='round'
+            variants={{
+              hidden: { pathLength: 0, opacity: 0 },
+              visible: {
+                pathLength: 1,
+                opacity: 1,
+                transition: {
+                  duration: 1,
+                  delay: index * 0.08,
+                  ease: 'easeInOut',
+                },
+              },
+            }}
+          />
+        ))}
+      </motion.svg>
+    </motion.div>
+  );
+}
 
 export default function Contact() {
   useEffect(() => {
@@ -149,6 +200,11 @@ export default function Contact() {
                     Connect
                   </motion.div>
                 </div>
+              </div>
+
+              {/* RIGHT-SIDE HEADER SKETCH */}
+              <div className='flex items-end justify-center md:mr-2 md:min-w-[220px] md:justify-end'>
+                <HeaderSketch />
               </div>
 
               {/* HEADER DESCRIPTION */}
