@@ -22,15 +22,8 @@ function FashionSketch() {
     initial: { pathLength: 0, opacity: 0 },
     animate: { pathLength: 1, opacity: 1 },
     transition: {
-      pathLength: {
-        duration,
-        delay,
-        ease: 'easeInOut',
-      },
-      opacity: {
-        duration: 0.3,
-        delay,
-      },
+      pathLength: { duration, delay, ease: 'easeInOut' },
+      opacity: { duration: 0.3, delay },
     },
   });
 
@@ -47,18 +40,12 @@ function FashionSketch() {
       d: 'M68 38 C61 51 62 66 70 78 C74 84 76 89 76 95 M106 39 C115 53 113 68 105 80 C101 86 100 91 101 96',
       delay: 0.55,
     },
-    {
-      d: 'M80 65 C80 76 78 82 73 88 M96 65 C96 76 99 82 104 87',
-      delay: 0.75,
-    },
+    { d: 'M80 65 C80 76 78 82 73 88 M96 65 C96 76 99 82 104 87', delay: 0.75 },
     {
       d: 'M73 87 C63 88 53 94 47 103 C42 112 38 123 34 136 M104 87 C114 89 124 96 130 106 C135 116 140 126 144 136',
       delay: 0.95,
     },
-    {
-      d: 'M73 87 C78 92 84 96 89 96 C95 96 100 92 104 87',
-      delay: 1.1,
-    },
+    { d: 'M73 87 C78 92 84 96 89 96 C95 96 100 92 104 87', delay: 1.1 },
     {
       d: 'M47 103 C58 111 72 115 89 115 C107 115 120 111 130 106',
       delay: 1.25,
@@ -99,7 +86,7 @@ function FashionSketch() {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: 0.6 }}
-      className='mx-auto mt-5 flex w-full justify-center'
+      className='pointer-events-none absolute inset-0 z-0 flex items-center justify-end opacity-5 md:relative md:inset-auto md:mt-5 md:justify-center md:opacity-100'
     >
       <motion.div
         animate={{ y: [0, -4, 0] }}
@@ -114,10 +101,9 @@ function FashionSketch() {
           viewBox='0 0 180 245'
           xmlns='http://www.w3.org/2000/svg'
           fill='none'
-          className='h-[180px] w-[135px] overflow-visible sm:h-[205px] sm:w-[150px]'
+          className='h-[250px] w-[185px] overflow-visible sm:h-[205px] sm:w-[150px]'
           aria-hidden='true'
         >
-          {/* MAIN FIGURE */}
           {paths.map((path, index) => (
             <motion.path
               key={index}
@@ -127,7 +113,6 @@ function FashionSketch() {
             />
           ))}
 
-          {/* FACE DETAILS */}
           <motion.g
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.65 }}
@@ -143,7 +128,6 @@ function FashionSketch() {
             <path d='M84 57 Q90 60 96 56' />
           </motion.g>
 
-          {/* HAIR DETAILS */}
           <motion.g
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.55 }}
@@ -159,7 +143,6 @@ function FashionSketch() {
             <path d='M69 51 C67 65 70 75 76 83' />
           </motion.g>
 
-          {/* GARMENT DETAILS */}
           <motion.g
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.65 }}
@@ -180,7 +163,6 @@ function FashionSketch() {
             <path d='M39 222 Q89 241 141 222' />
           </motion.g>
 
-          {/* LIGHT PENCIL HATCHING */}
           <motion.g
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.3 }}
@@ -197,7 +179,6 @@ function FashionSketch() {
             <path d='M135 188 L140 198' />
           </motion.g>
 
-          {/* ANIMATED FINAL SKETCH ACCENT */}
           <motion.path
             d='M22 229 Q89 247 157 227'
             stroke='#999'
@@ -221,7 +202,6 @@ function FashionSketch() {
 export function Header() {
   return (
     <header className='overflow-hidden bg-white text-[#171717]'>
-      {/* NAVIGATION */}
       <nav className='container relative z-30 flex items-center justify-between py-6'>
         <Link
           href='/'
@@ -232,7 +212,6 @@ export function Header() {
         </Link>
 
         <div className='flex shrink-0 items-center gap-3 sm:gap-10'>
-          {/* ABOUT */}
           <Link
             href='/about'
             aria-label='About'
@@ -246,7 +225,6 @@ export function Header() {
             </span>
           </Link>
 
-          {/* CONTACT */}
           <Link
             href='/contact'
             aria-label='Contact'
@@ -266,20 +244,17 @@ export function Header() {
         </div>
       </nav>
 
-      {/* HERO */}
       <section className='section-spacing container relative py-8 pb-16 md:py-10 md:pb-24'>
         <div className='grid grid-cols-1 gap-8 md:grid-cols-[0.9fr_1.1fr] md:items-stretch md:gap-10 lg:gap-16'>
           {/* LEFT CONTENT */}
-          <div className='flex flex-col justify-center'>
-            <div className='flex flex-col justify-center'>
-              {/* GREETING */}
+          <div className='relative isolate flex flex-col justify-center'>
+            <div className='relative z-10 flex flex-col justify-center'>
               <ParallaxFade>
                 <p className='section-eyebrow mb-3 font-medium uppercase text-black/55'>
                   <ParallaxReveal paragraph="Hello, I'm" />
                 </p>
               </ParallaxFade>
 
-              {/* NAME */}
               <div>
                 <h1 className='text-[clamp(3rem,16vw,4.25rem)] font-semibold uppercase leading-[0.82] -tracking-wide md:text-[clamp(4.25rem,8.5vw,8.5rem)]'>
                   <ParallaxReveal paragraph='Dulashi' />
@@ -297,7 +272,6 @@ export function Header() {
                 </div>
               </div>
 
-              {/* IDENTITY */}
               <ParallaxFade>
                 <div className='mt-7 border-l border-black/20 pl-5'>
                   <p className='section-eyebrow font-semibold uppercase'>
@@ -310,9 +284,8 @@ export function Header() {
                 </div>
               </ParallaxFade>
 
-              {/* DESCRIPTION */}
               <ParallaxFade>
-                <p className='section-copy mt-5 max-w-[430px] font-normal text-black/65'>
+                <p className='section-copy mt-5 max-w-[430px] bg-[white] bg-opacity-70 px-3 py-2.5 text-[13px] font-normal leading-[1.65] text-black/65'>
                   Exploring the relationship between creative practice,
                   knowledge, culture, materials, and contemporary fashion
                   through education, research, and design.
@@ -320,8 +293,7 @@ export function Header() {
               </ParallaxFade>
             </div>
 
-            {/* LOCATION */}
-            <div className='mt-6'>
+            <div className='relative z-10 mt-6'>
               <p className='section-eyebrow font-medium uppercase text-black/45'>
                 Based in
               </p>
@@ -329,7 +301,6 @@ export function Header() {
               <p className='section-eyebrow mt-1.5 uppercase'>Sri Lanka</p>
             </div>
 
-            {/* CENTERED FASHION SKETCH */}
             <FashionSketch />
           </div>
 
