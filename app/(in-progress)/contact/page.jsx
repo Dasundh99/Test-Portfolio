@@ -384,17 +384,6 @@ export default function Contact() {
                   </motion.a>
                 ))}
               </div>
-
-              {/* LOCATION */}
-              <ParallaxFade>
-                <div className='mt-5 flex items-center justify-between'>
-                  <span className='text-[10px] uppercase tracking-[0.2em] text-muted-foreground'>
-                    Based in
-                  </span>
-
-                  <span className='text-sm font-medium'>Sri Lanka</span>
-                </div>
-              </ParallaxFade>
             </div>
           </div>
 

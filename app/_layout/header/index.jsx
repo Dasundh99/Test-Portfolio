@@ -400,14 +400,6 @@ export function Header() {
               </ParallaxFade>
             </div>
 
-            <div className='relative z-10 mt-6'>
-              <p className='section-eyebrow font-medium uppercase text-black/45'>
-                Based in
-              </p>
-
-              <p className='section-eyebrow mt-1.5 uppercase'>Sri Lanka</p>
-            </div>
-
             <FashionSketch />
           </div>
 
